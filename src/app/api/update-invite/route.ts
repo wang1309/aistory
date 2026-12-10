@@ -12,13 +12,19 @@ import { respData, respErr } from "@/lib/resp";
 
 import { getIsoTimestr } from "@/lib/time";
 import { insertAffiliate } from "@/models/affiliate";
+import { getUserUuid } from "@/services/user";
 
 
 export async function POST(req: Request) {
   try {
-    const { invite_code, user_uuid } = await req.json();
-    if (!invite_code || !user_uuid) {
+    const { invite_code } = await req.json();
+    if (!invite_code) {
       return respErr("invalid params");
+    }
+
+    const user_uuid = await getUserUuid();
+    if (!user_uuid) {
+      return respErr("no auth");
     }
 
     // check invite user

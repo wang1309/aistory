@@ -1,7 +1,10 @@
 import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
 import { respErr } from "@/lib/resp";
+import { rateLimit } from "@/lib/rate-limit";
 import { buildPoemAnalysisPrompt } from "@/lib/poem-prompt-builder";
 import type { PoemAnalyzeOptions, PoemAnalysis } from "@/types/poem";
+
+const MAX_POEM_LENGTH = 5000;
 
 /**
  * Poem Analysis API
@@ -24,6 +27,16 @@ export async function POST(req: Request) {
       console.log("Validation failed: poemType is empty");
       return respErr("Please provide poem type");
     }
+
+    if (poemContent.length > MAX_POEM_LENGTH) {
+      return respErr("Poem content is too long");
+    }
+
+    const rl = await rateLimit("poem-analyze", 20, 3600);
+    if (!rl.ok) {
+      return respErr("too many requests");
+    }
+
     // 使用 poem-prompt-builder 构建分析提示词
     const analysisPrompt = buildPoemAnalysisPrompt(poemContent, poemType, locale || 'en');
     console.log("=== Generated Analysis Prompt ===", analysisPrompt.substring(0, 300) + "...");
