@@ -5,6 +5,7 @@ import { buildPoemAnalysisPrompt } from "@/lib/poem-prompt-builder";
 import type { PoemAnalyzeOptions, PoemAnalysis } from "@/types/poem";
 
 const MAX_POEM_LENGTH = 5000;
+const MAX_POEM_TYPE_LENGTH = 50;
 
 /**
  * Poem Analysis API
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
       return respErr("Please provide poem type");
     }
 
-    if (poemContent.length > MAX_POEM_LENGTH) {
+    if (poemContent.length > MAX_POEM_LENGTH || String(poemType).length > MAX_POEM_TYPE_LENGTH) {
       return respErr("Poem content is too long");
     }
 
