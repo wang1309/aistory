@@ -28,6 +28,7 @@ import {
   buildContinueIntentPayload,
   CONTINUE_INTENT_KEY,
   GENERATOR_PREFILL_KEY,
+  plainTextToEditorHtml,
 } from "@/components/ai-write/workbench/continue-intent";
 import { shouldGateAnonymousContinue } from "@/components/ai-write/workbench/_lib";
 import type { StoryContinuerPage } from "@/types/blocks/story-continuer";
@@ -48,6 +49,7 @@ interface StoryContinuerProps {
 
 const PAGE_KEY = "story-continuer";
 const STORY_TAIL_PREVIEW = 280;
+
 const LOADING_GLYPHS = ["✎", "…", "❝", "❞", "§", "¶", "—", "✦"];
 
 export default function StoryContinuer({ section }: StoryContinuerProps) {
@@ -146,24 +148,6 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
     return true;
   }, [storyText, nextBeat, keepConsistent, t]);
 
-  const handleGenerate = useCallback(() => {
-    if (!validateBeforeSubmit()) return;
-    if (
-      creativeQuota.guardAnonymousCreativeQuota({
-        selectedModel,
-        message: t("errors.generation_failed"),
-      }) ||
-      creativeQuota.guardCreativeCreditQuota({ selectedModel })
-    ) {
-      return;
-    }
-    setResult(null);
-    setCopied(false);
-    setIsGenerating(true);
-    track("story_continuer_generation_started", trackingPayload("generation_started"));
-    turnstileRef.current?.execute();
-  }, [validateBeforeSubmit, selectedModel, creativeQuota, t, track, trackingPayload]);
-
   const handleTurnstileSuccess = useCallback(
     async (turnstileToken: string) => {
       try {
@@ -213,6 +197,28 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
     [storyText, direction, length, nextBeat, keepConsistent, selectedModel, creativeQuota, t, track, trackingPayload]
   );
 
+  const handleGenerate = useCallback(() => {
+    if (!validateBeforeSubmit()) return;
+    if (
+      creativeQuota.guardAnonymousCreativeQuota({
+        selectedModel,
+        message: t("errors.generation_failed"),
+      }) ||
+      creativeQuota.guardCreativeCreditQuota({ selectedModel })
+    ) {
+      return;
+    }
+    setResult(null);
+    setCopied(false);
+    setIsGenerating(true);
+    track("story_continuer_generation_started", trackingPayload("generation_started"));
+    if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+      void handleTurnstileSuccess("");
+      return;
+    }
+    turnstileRef.current?.execute();
+  }, [validateBeforeSubmit, selectedModel, creativeQuota, t, track, trackingPayload, handleTurnstileSuccess]);
+
   const handleTurnstileError = useCallback(() => {
     setIsGenerating(false);
     toast.error(t("errors.generation_failed"));
@@ -234,22 +240,30 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
 
   const handleAppend = useCallback(() => {
     if (!result) return;
-    setStoryText(`${submittedStoryText}\n\n${result.continuation}`);
+    setStoryText(`${storyText.trim()}\n\n${result.continuation}`);
     setResult(null);
-    setSubmittedStoryText("");
     setCopied(false);
     toast.success(t("success.appended"));
     track("story_continuer_result_appended", trackingPayload("result_appended"));
-  }, [result, submittedStoryText, t, track, trackingPayload]);
+  }, [result, storyText, t, track, trackingPayload]);
+
+  // The draft is what the writer sees in the textarea, plus any continuation
+  // not yet appended. The handoff stays available even when the combined draft
+  // exceeds the input limit, so long stories can always leave for AI Write.
+  const handoffPlainText = useMemo(() => {
+    const draft = storyText.trim();
+    if (!draft) return "";
+    return result ? `${draft}\n\n${result.continuation}` : draft;
+  }, [storyText, result]);
 
   const handleContinueToAiWrite = useCallback(() => {
-    if (!result) return;
-    const firstLine = submittedStoryText.split("\n").find((line) => line.trim()) ?? "";
+    if (!handoffPlainText) return;
+    const firstLine = storyText.split("\n").find((line) => line.trim()) ?? "";
     const payload = buildContinueIntentPayload({
       source: PAGE_KEY,
       entryMode: user ? "direct" : "post_auth",
       title: firstLine,
-      content: `${submittedStoryText}\n\n${result.continuation}`,
+      content: plainTextToEditorHtml(handoffPlainText),
     });
 
     try {
@@ -265,7 +279,7 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
       cta_variant: "prefill_story_and_continuation",
     });
 
-    if (shouldGateAnonymousContinue({ hasUser: Boolean(user), hasGeneratedContent: true })) {
+    if (shouldGateAnonymousContinue({ hasUser: Boolean(user), hasGeneratedContent: Boolean(handoffPlainText) })) {
       setSignModalContext({
         mode: "continue-ai-write",
         source: payload.source,
@@ -280,7 +294,7 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
     }
 
     router.push(payload.redirectTo as never);
-  }, [result, submittedStoryText, user, track, setSignModalContext, requireAuth, router]);
+  }, [handoffPlainText, storyText, user, track, setSignModalContext, requireAuth, router]);
 
   const selectClassName = "h-11 w-full rounded-lg border-border/50 bg-background sm:pointer-fine:h-9";
   const guidanceClassName =
@@ -596,7 +610,7 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
                   <Button
                     type="button"
                     onClick={handleContinueToAiWrite}
-                    disabled={!result || isGenerating}
+                    disabled={!handoffPlainText || isGenerating}
                     className="min-h-11 w-full sm:ml-auto sm:w-auto"
                   >
                     {t("ui.continue_ai_write")}

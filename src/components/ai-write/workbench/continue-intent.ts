@@ -92,3 +92,21 @@ export function buildContinueTrackingPayload(
     ...payload,
   };
 }
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/**
+ * Converts pasted prose into the paragraph HTML the AI Write editor expects:
+ * blank lines become paragraphs, single newlines become line breaks, and
+ * literal angle brackets survive instead of being parsed as tags.
+ */
+export function plainTextToEditorHtml(text: string): string {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
