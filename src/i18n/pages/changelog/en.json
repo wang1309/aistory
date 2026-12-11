@@ -6,6 +6,20 @@
     "description": "Stay updated with our latest features, improvements, bug fixes, and security updates",
     "items": [
       {
+        "version": "v1.3.20",
+        "date": "2026-12-11",
+        "changes": [
+          {
+            "type": "feature",
+            "items": [
+              "Launched the Story Continuer landing page (/story-continuer): paste an existing story and continue the next scene from where it stopped",
+              "Supports five story directions, three continuation lengths, plot guidance, consistency notes, and fast/creative models in six languages",
+              "Added append-and-continue plus one-click handoff to AI Write so writers can keep extending the same draft"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.19",
         "date": "2026-09-30",
         "changes": [
