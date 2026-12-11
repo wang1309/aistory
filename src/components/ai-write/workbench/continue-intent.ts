@@ -20,6 +20,12 @@ export type ContinueIntentPayload = {
   prefill: {
     title: string;
     content: string;
+    /**
+     * Plain-prose version of `content`, used for word counts, LLM draft
+     * context, and txt/pdf exports. Required when `content` is editor HTML
+     * so exports never see markup.
+     */
+    plainText?: string;
     context?: BackstoryContinuationContext;
   };
 };
@@ -57,6 +63,7 @@ export function buildContinueIntentPayload({
   source,
   title,
   content,
+  plainText,
   storyUuid,
   entryMode = "direct",
   context,
@@ -64,6 +71,7 @@ export function buildContinueIntentPayload({
   source?: string;
   title: string;
   content: string;
+  plainText?: string;
   storyUuid?: string;
   entryMode?: ContinueEntryMode;
   context?: BackstoryContinuationContext;
@@ -75,6 +83,7 @@ export function buildContinueIntentPayload({
     prefill: {
       title: normalizeGeneratorPrefillTitle(title),
       content,
+      ...(plainText ? { plainText } : {}),
       ...(context ? { context } : {}),
     },
   };
@@ -91,4 +100,22 @@ export function buildContinueTrackingPayload(
     entry_point: "result_continue",
     ...payload,
   };
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/**
+ * Converts pasted prose into the paragraph HTML the AI Write editor expects:
+ * blank lines become paragraphs, single newlines become line breaks, and
+ * literal angle brackets survive instead of being parsed as tags.
+ */
+export function plainTextToEditorHtml(text: string): string {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`)
+    .join("");
 }

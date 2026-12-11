@@ -468,6 +468,10 @@
         "name": "Aufsatz-Erweiterer",
         "desc": "Erweitere einen Aufsatz auf die Zielwortanzahl – mit Tiefe, Beispielen und besserem Fluss, ohne den Sinn zu verlieren."
       },
+      "story_continuer": {
+        "name": "Geschichte weiterschreiben",
+        "desc": "Füge deine Geschichte ein und schreib dort weiter, wo du aufgehört hast – mit Wendung, Dialog oder Ende."
+      },
       "paragraph_rewriter": {
         "name": "Absatz-Umschreiber",
         "desc": "Schreibe einen Absatz für Klarheit, Ton oder Struktur um und prüfe die Änderungen."

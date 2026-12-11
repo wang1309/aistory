@@ -716,6 +716,11 @@
               "target": "_self"
             },
             {
+              "title": "物語の続き生成",
+              "url": "/story-continuer",
+              "target": "_self"
+            },
+            {
               "title": "ストーリーサマライザー",
               "url": "/story-summarizer",
               "target": "_self"

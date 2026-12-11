@@ -1,0 +1,204 @@
+{
+  "story_continuer": {
+    "metadata": {
+      "title": "KI-Geschichte weiterschreiben — kostenloser Story Continuer",
+      "description": "Kostenlos Geschichten mit KI weiterschreiben: Text einfügen und genau dort fortsetzen, wo du aufgehört hast. Wendung, Dialog, Spannung oder Ende wählen. Ohne Anmeldung.",
+      "keywords": "geschichte weiterschreiben, ki geschichte weiterschreiben, story continuer, geschichte fortsetzen, geschichte beenden, ki story schreiben, fortsetzung schreiben"
+    },
+    "ui": {
+      "eyebrow": "Kostenloses Tool zum Weiterschreiben",
+      "title": "Geschichte mit KI weiterschreiben – genau dort, wo du aufgehört hast",
+      "title_highlight": "genau dort, wo du aufgehört hast",
+      "subtitle": "Füge deine Geschichte ein, wähle eine Richtung und erhalte die nächste Szene in deinem Stil – gleiche Figuren, gleiche Zeitform, gleiche Regeln. Schreib Szene für Szene weiter oder übernimm den Entwurf in AI Write.",
+      "breadcrumb_home": "Startseite",
+      "breadcrumb_current": "Geschichte weiterschreiben",
+      "story_text_label": "Deine Geschichte bisher",
+      "story_text_hint": "Füge eine Szene, ein Kapitel oder die letzten Seiten ein. Dein Text wird nicht in unserer Datenbank gespeichert.",
+      "character_limit_hint": "Bis zu 12.000 Zeichen. Bei langen Entwürfen das neueste Kapitel einfügen.",
+      "direction_label": "Wie soll es weitergehen?",
+      "length_label": "Länge der Fortsetzung",
+      "next_beat_label": "Handlungsrichtung (optional)",
+      "next_beat_hint": "Beschreibe die nächste Wendung, die du im Kopf hast. Bis zu 500 Zeichen.",
+      "keep_consistent_label": "Konsistent halten (optional)",
+      "keep_consistent_hint": "Namen, Beziehungen oder Weltregeln, die die Fortsetzung nicht brechen darf. Bis zu 500 Zeichen.",
+      "ai_model_label": "KI-Modell",
+      "generate": "Geschichte weiterschreiben",
+      "generating": "Der nächste Teil entsteht...",
+      "sign_in_to_continue": "Anmelden, um fortzufahren",
+      "result_title": "Fortsetzung",
+      "output_empty": "Der nächste Teil deiner Geschichte erscheint hier.",
+      "output_empty_hint": "Er beginnt genau am Ende deines Textes und behält Perspektive und Zeitform bei.",
+      "story_so_far": "Hier hörte deine Geschichte auf",
+      "copy_result": "Fortsetzung kopieren",
+      "regenerate": "Andere Version",
+      "append_and_continue": "Anhängen & weiterschreiben",
+      "continue_ai_write": "In AI Write weiterschreiben",
+      "continue_hint": "AI Write öffnet deine Geschichte samt Fortsetzung, damit du mit Story Bible und Konsistenzprüfung weiterarbeiten kannst."
+    },
+    "placeholders": {
+      "story_text": "Füge die Geschichte ein, die du fortsetzen möchtest…",
+      "next_beat": "z. B. Mira öffnet endlich den versiegelten Brief und erkennt die Handschrift.",
+      "keep_consistent": "z. B. Mira ist Linkshänderin; Magie wirkt nur nach Sonnenuntergang; Tom lügt nie."
+    },
+    "directions": {
+      "natural": "Natürlich weiterschreiben",
+      "tension": "Spannung steigern",
+      "dialogue": "Mehr Dialog",
+      "twist": "Überraschende Wendung",
+      "ending": "Auf ein Ende zuschreiben"
+    },
+    "lengths": {
+      "short": "Kurz (~250 Wörter)",
+      "medium": "Mittel (~500 Wörter)",
+      "long": "Lang (~900 Wörter)"
+    },
+    "ai_models": {
+      "fast": "Schnell",
+      "fast_description": "Schnelle Fortsetzungen für den Schreiballtag.",
+      "creative": "Kreativ",
+      "creative_description": "Reichere Sprache und mutigere Ideen. Nutzt dein Kreativ-Kontingent."
+    },
+    "validation": {
+      "enter_story_text": "Bitte füge die Geschichte ein, die du fortsetzen möchtest.",
+      "story_text_too_long": "Der Text überschreitet das Limit von 12.000 Zeichen. Füge stattdessen das neueste Kapitel ein.",
+      "guidance_too_long": "Handlungsrichtung und Konsistenzhinweise dürfen jeweils höchstens 500 Zeichen lang sein."
+    },
+    "success": {
+      "result_copied": "Fortsetzung in die Zwischenablage kopiert.",
+      "appended": "Fortsetzung an deine Geschichte angehängt. Wähle eine Richtung und schreib weiter."
+    },
+    "errors": {
+      "generation_failed": "Die Geschichte konnte nicht fortgesetzt werden. Bitte versuche es erneut.",
+      "copy_failed": "Die Fortsetzung konnte nicht kopiert werden. Bitte versuche es erneut."
+    },
+    "feature_intro": {
+      "title": "Weiterschreiben, ohne deinen Stil zu verlieren",
+      "description": "Ein Story Continuer, der liest, was du bereits geschrieben hast, und die nächste Szene schreibt – keine neue Geschichte aus einem Prompt.",
+      "items": [
+        {
+          "title": "Beginnt, wo du aufgehört hast",
+          "description": "Die Fortsetzung knüpft an deinen letzten Satz an, statt das Bisherige nachzuerzählen oder zusammenzufassen."
+        },
+        {
+          "title": "Fünf Erzählrichtungen",
+          "description": "Natürlich weiterschreiben, Spannung steigern, auf Dialog setzen, eine Wendung einbauen oder auf ein Ende zuschreiben."
+        },
+        {
+          "title": "Deine Fakten bleiben fest",
+          "description": "Nenne wichtige Namen, Beziehungen und Weltregeln – die Fortsetzung wird angewiesen, ihnen nicht zu widersprechen."
+        }
+      ]
+    },
+    "how_to_use": {
+      "title": "So schreibst du eine Geschichte mit KI weiter",
+      "description": "In vier Schritten vom festgefahrenen Entwurf zur nächsten Szene.",
+      "items": [
+        {
+          "title": "Bisherige Geschichte einfügen",
+          "description": "Füge eine Szene, ein Kapitel oder die letzten Seiten ein – bis zu 12.000 Zeichen."
+        },
+        {
+          "title": "Wählen, was als Nächstes passiert",
+          "description": "Wähle Richtung und Länge und beschreibe optional die nächste Wendung."
+        },
+        {
+          "title": "Wichtige Fakten festlegen",
+          "description": "Ergänze Namen, Beziehungen oder Regeln, die konsistent bleiben müssen."
+        },
+        {
+          "title": "Weiterschreiben oder zu AI Write wechseln",
+          "description": "Hänge die Fortsetzung an und schreib erneut weiter oder öffne den ganzen Entwurf in AI Write."
+        }
+      ]
+    },
+    "feature_benefits": {
+      "title": "Warum Autorinnen und Autoren einen Story Continuer nutzen",
+      "description": "Schreibblockaden kommen meist zwischen zwei Szenen. Eine Fortsetzung gibt dir etwas Konkretes, auf das du reagieren kannst.",
+      "items": [
+        {
+          "title": "Über die leere Seite hinweg",
+          "description": "Lies eine mögliche nächste Szene, behalte, was funktioniert, und formuliere den Rest selbst."
+        },
+        {
+          "title": "Alternativen schnell testen",
+          "description": "Probiere an derselben Passage eine Wendung, eine Konfrontation oder ein ruhiges Ende aus und vergleiche."
+        },
+        {
+          "title": "Auf Kurs bleiben",
+          "description": "Perspektive, Zeitform und Ton folgen deinem Text, sodass sich die Fortsetzung wie dieselbe Geschichte liest."
+        }
+      ]
+    },
+    "feature_section": {
+      "title": "Was du weiterschreiben kannst",
+      "description": "Jede Fiktion, die du einfügen kannst – der Story Continuer arbeitet mit dem Text, den du ihm gibst.",
+      "items": [
+        {
+          "title": "Romane und Kapitel",
+          "description": "Bring ein Kapitel in Gang, das mitten in der Szene stockt, und überarbeite den Entwurf in AI Write."
+        },
+        {
+          "title": "Kurzgeschichten",
+          "description": "Finde einen Mittelteil oder ein Ende für eine angefangene Kurzgeschichte."
+        },
+        {
+          "title": "Fanfiction",
+          "description": "Setze eine Fanfiction-Szene fort und bewahre dabei Stimmen und Beziehungen deiner Figuren."
+        },
+        {
+          "title": "Schreibaufgaben",
+          "description": "Erkunde, wie eine Geschichte für den Unterricht weitergehen könnte – die Endfassung schreibst du selbst."
+        }
+      ]
+    },
+    "faq_section": {
+      "title": "FAQ zum Story Continuer",
+      "description": "Wie das Tool funktioniert, was mit deinem Text passiert und was du erwarten kannst.",
+      "items": [
+        {
+          "title": "Ist der Story Continuer kostenlos?",
+          "description": "Ja. Du kannst ohne Anmeldung innerhalb eines täglichen Fair-Use-Limits weiterschreiben. Das Kreativ-Modell nutzt ein separates Kontingent, und mit Anmeldung erhältst du mehr tägliche Nutzungen."
+        },
+        {
+          "title": "Wie setzt die KI meine Geschichte fort?",
+          "description": "Sie liest den eingefügten Text und schreibt nur den neuen Teil, beginnend am Ende deiner Geschichte. Sie soll Perspektive, Zeitform, Ton und etablierte Details übernehmen und dein Geschriebenes weder wiederholen noch zusammenfassen."
+        },
+        {
+          "title": "Was bewirken die Erzählrichtungen?",
+          "description": "Natürlich weiterschreiben treibt die aktuelle Szene voran; Spannung steigern verschärft den Konflikt; Mehr Dialog bewegt die Szene über Gespräche; Überraschende Wendung bringt eine unerwartete, aber plausible Entwicklung; Auf ein Ende zuschreiben löst den Hauptkonflikt."
+        },
+        {
+          "title": "In welcher Sprache wird fortgesetzt?",
+          "description": "Die Fortsetzung folgt der Sprache deiner Geschichte: Eine deutsche Geschichte geht auf Deutsch weiter, eine englische auf Englisch."
+        },
+        {
+          "title": "Bleibt meine Geschichte privat?",
+          "description": "Der Story Continuer sendet deinen Text zur Erzeugung der Fortsetzung und speichert ihn weder in deinem Konto noch in unserer Datenbank. Wählst du „In AI Write weiterschreiben“, wird der Entwurf über den lokalen Speicher deines Browsers an den Editor übergeben."
+        },
+        {
+          "title": "Kann ich dieselbe Geschichte immer weiter fortsetzen?",
+          "description": "Ja. Klicke auf „Anhängen & weiterschreiben“, um die Fortsetzung an deinen Text anzuhängen, wähle eine neue Richtung und schreib weiter. Für lange Projekte bündelt AI Write Manuskript, Story Bible und Konsistenzprüfung."
+        },
+        {
+          "title": "Was ist der Unterschied zu einem Geschichtengenerator?",
+          "description": "Ein Geschichtengenerator schreibt eine neue Geschichte aus einem Prompt. Der Story Continuer startet bei deiner bereits geschriebenen Geschichte und erweitert sie, sodass Figuren, Schauplatz und Stil erhalten bleiben."
+        }
+      ]
+    },
+    "cta_section": {
+      "title": "Aus der nächsten Szene einen ganzen Entwurf machen",
+      "description": "Öffne AI Write, um das ganze Manuskript an einem Ort zu halten, Figuren mit der Story Bible zu verfolgen und die Konsistenzprüfung zu nutzen.",
+      "buttons": [
+        {
+          "title": "AI Write öffnen",
+          "url": "/ai-write"
+        }
+      ]
+    },
+    "related_tools": {
+      "title": "Weitere Schreibtools für Geschichten",
+      "description": "Plot-Generator und Story-Outline-Generator planen, was als Nächstes kommt, der Dialog-Generator entwirft Gespräche und der Story Summarizer fasst Geschriebenes zusammen.",
+      "more_label": "Alle Tools ansehen"
+    }
+  }
+}

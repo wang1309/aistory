@@ -998,13 +998,18 @@ export default function AiWriteWorkbench({
       const parsed = JSON.parse(raw) as {
         title?: string;
         content?: string;
+        plainText?: string;
         context?: BackstoryContinuationContext;
       } | null;
 
       if (parsed?.title && !title.trim()) setTitle(parsed.title);
       if (parsed?.content && !content.trim()) {
         setContent(parsed.content);
-        setPlainText(parsed.content);
+        setPlainText(
+          typeof parsed.plainText === "string" && parsed.plainText.trim()
+            ? parsed.plainText
+            : parsed.content
+        );
       }
       if (parsed?.context) setGeneratorContext(parsed.context);
 

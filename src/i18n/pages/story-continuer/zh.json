@@ -1,0 +1,204 @@
+{
+  "story_continuer": {
+    "metadata": {
+      "title": "AI 故事续写器 — 免费帮你续写故事",
+      "description": "免费 AI 故事续写工具：粘贴你的故事，从停下的地方接着写。可选反转、更多对话、提升冲突或写向结局，无需注册。",
+      "keywords": "故事续写, AI 续写, AI 故事续写器, 小说续写, 续写故事, 帮我续写, 故事接龙, 结局生成"
+    },
+    "ui": {
+      "eyebrow": "免费故事续写工具",
+      "title": "AI 故事续写器：从你停下的地方接着写",
+      "title_highlight": "从你停下的地方接着写",
+      "subtitle": "粘贴你的故事，选择发展方向，用你自己的文风写出下一幕——人物、时态和设定保持不变。可以一幕一幕往下写，也可以把整份草稿带进 AI Write。",
+      "breadcrumb_home": "首页",
+      "breadcrumb_current": "故事续写器",
+      "story_text_label": "已有的故事内容",
+      "story_text_hint": "粘贴一个场景、一章或最后几页。你的文本不会保存到我们的数据库。",
+      "character_limit_hint": "最多 12,000 个字符。长篇草稿请粘贴最近的一章。",
+      "direction_label": "接下来怎么发展",
+      "length_label": "续写长度",
+      "next_beat_label": "情节方向（可选）",
+      "next_beat_hint": "描述你设想的下一个情节点，最多 500 个字符。",
+      "keep_consistent_label": "需要保持一致的设定（可选）",
+      "keep_consistent_hint": "续写不能违背的人名、人物关系或世界规则，最多 500 个字符。",
+      "ai_model_label": "AI 模型",
+      "generate": "续写我的故事",
+      "generating": "正在续写下一段...",
+      "sign_in_to_continue": "登录后继续",
+      "result_title": "续写内容",
+      "output_empty": "故事的下一段会显示在这里。",
+      "output_empty_hint": "续写会紧接你的最后一句开始，并保持原有的视角和时态。",
+      "story_so_far": "故事停在这里",
+      "copy_result": "复制续写内容",
+      "regenerate": "换一个版本",
+      "append_and_continue": "加入故事并继续写",
+      "continue_ai_write": "在 AI Write 中继续",
+      "continue_hint": "AI Write 会打开你的故事和这段续写，你可以配合故事圣经和一致性检查继续创作。"
+    },
+    "placeholders": {
+      "story_text": "粘贴你想续写的故事…",
+      "next_beat": "例如：米拉终于拆开那封上锁的信，认出了上面的笔迹。",
+      "keep_consistent": "例如：米拉是左撇子；魔法只在日落后生效；汤姆从不说谎。"
+    },
+    "directions": {
+      "natural": "自然续写",
+      "tension": "提升冲突",
+      "dialogue": "更多对话",
+      "twist": "加入反转",
+      "ending": "写向结局"
+    },
+    "lengths": {
+      "short": "短（约 500 字）",
+      "medium": "中（约 1,000 字）",
+      "long": "长（约 1,800 字）"
+    },
+    "ai_models": {
+      "fast": "快速",
+      "fast_description": "日常写作的快速续写。",
+      "creative": "创意",
+      "creative_description": "文笔更丰富、想法更大胆，会消耗创意额度。"
+    },
+    "validation": {
+      "enter_story_text": "请粘贴你想续写的故事。",
+      "story_text_too_long": "粘贴的文本超过 12,000 个字符上限，请改为粘贴最近的一章。",
+      "guidance_too_long": "情节方向和一致性设定各自不能超过 500 个字符。"
+    },
+    "success": {
+      "result_copied": "续写内容已复制到剪贴板。",
+      "appended": "续写已加入你的故事，选择一个方向再续一段吧。"
+    },
+    "errors": {
+      "generation_failed": "续写失败，请重试。",
+      "copy_failed": "复制失败，请重试。"
+    },
+    "feature_intro": {
+      "title": "续写故事，不丢掉你的文风",
+      "description": "这个故事续写器会阅读你已经写好的内容，然后写出下一幕——而不是根据提示词另起一个新故事。",
+      "items": [
+        {
+          "title": "从停下的地方开始",
+          "description": "续写紧接你的最后一句，不复述、不总结前文。"
+        },
+        {
+          "title": "五种发展方向",
+          "description": "自然续写、提升冲突、以对话推进、加入反转，或写向结局。"
+        },
+        {
+          "title": "关键设定不走样",
+          "description": "列出重要的人名、关系和世界规则，续写会被要求不与之矛盾。"
+        }
+      ]
+    },
+    "how_to_use": {
+      "title": "如何用 AI 续写故事",
+      "description": "四步从卡住的草稿走到下一幕。",
+      "items": [
+        {
+          "title": "粘贴已有内容",
+          "description": "粘贴一个场景、一章或最后几页，最多 12,000 个字符。"
+        },
+        {
+          "title": "选择接下来的发展",
+          "description": "选择方向和长度，也可以描述下一个情节点。"
+        },
+        {
+          "title": "锁定关键设定",
+          "description": "填写续写必须保持一致的人名、关系或规则。"
+        },
+        {
+          "title": "继续写或转到 AI Write",
+          "description": "把续写加入故事再续一段，或在 AI Write 中打开整份草稿。"
+        }
+      ]
+    },
+    "feature_benefits": {
+      "title": "为什么写作者需要故事续写器",
+      "description": "卡文常常发生在两个场景之间。一段具体的续写能给你可以回应的素材。",
+      "items": [
+        {
+          "title": "跨过空白页",
+          "description": "读一种可能的下一幕，保留有用的部分，其余用你自己的话重写。"
+        },
+        {
+          "title": "快速尝试不同走向",
+          "description": "对同一段文字分别试试反转、紧张对峙或平静收尾，再比较结果。"
+        },
+        {
+          "title": "不偏离你的故事",
+          "description": "视角、时态和语气都跟随原文，读起来仍是同一个故事。"
+        }
+      ]
+    },
+    "feature_section": {
+      "title": "可以续写什么",
+      "description": "任何你能粘贴的小说文本——故事续写器只基于你提供的内容工作。",
+      "items": [
+        {
+          "title": "长篇小说与章节",
+          "description": "让卡在半场的章节继续推进，再到 AI Write 中打磨草稿。"
+        },
+        {
+          "title": "短篇故事",
+          "description": "为开了头却没写完的短篇找到中段或结局。"
+        },
+        {
+          "title": "同人小说",
+          "description": "续写同人场景，同时保持角色既有的说话方式和关系。"
+        },
+        {
+          "title": "写作练习",
+          "description": "探索课堂故事接下来可能的走向，最终版本由你自己完成。"
+        }
+      ]
+    },
+    "faq_section": {
+      "title": "故事续写器常见问题",
+      "description": "工具如何工作、如何处理你的文本，以及可以期待怎样的结果。",
+      "items": [
+        {
+          "title": "故事续写器免费吗？",
+          "description": "免费。无需注册即可在每日公平使用额度内续写故事。创意模型使用单独的创意额度，登录后每天可获得更多次数。"
+        },
+        {
+          "title": "AI 是如何续写我的故事的？",
+          "description": "它会阅读你粘贴的文本，只写新的部分，从故事结束处开始。它被要求匹配你的视角、时态、语气和既有细节，并且不重复、不总结你已经写过的内容。"
+        },
+        {
+          "title": "各个发展方向有什么区别？",
+          "description": "自然续写推进当前场景；提升冲突让矛盾升级；更多对话通过人物交谈推进场景；加入反转引入一个出人意料但合理的发展；写向结局则解决主要冲突。"
+        },
+        {
+          "title": "续写用什么语言？",
+          "description": "续写会跟随故事的语言：中文故事用中文续写，英文故事用英文续写。"
+        },
+        {
+          "title": "我的故事会被保存吗？",
+          "description": "故事续写器会发送你的文本用于生成续写，但不会把它保存到你的账户或我们的数据库。如果你选择“在 AI Write 中继续”，草稿会通过浏览器本地存储传递给编辑器。"
+        },
+        {
+          "title": "可以一直续写同一个故事吗？",
+          "description": "可以。点击“加入故事并继续写”把续写追加到原文，再选择新的方向继续。长篇项目可以使用 AI Write，把完整稿件、故事圣经和一致性检查放在一起。"
+        },
+        {
+          "title": "它和故事生成器有什么不同？",
+          "description": "故事生成器根据提示词写一个新故事；故事续写器从你已经写好的故事出发进行扩展，人物、设定和文风都会延续下去。"
+        }
+      ]
+    },
+    "cta_section": {
+      "title": "把下一幕扩展成完整草稿",
+      "description": "打开 AI Write，把完整稿件放在一处，用故事圣经追踪人物，并随着故事推进运行一致性检查。",
+      "buttons": [
+        {
+          "title": "打开 AI Write",
+          "url": "/ai-write"
+        }
+      ]
+    },
+    "related_tools": {
+      "title": "更多故事写作工具",
+      "description": "情节生成器和故事大纲生成器帮你规划后续，对话生成器起草对白，故事总结器回顾已写内容。",
+      "more_label": "查看全部工具"
+    }
+  }
+}

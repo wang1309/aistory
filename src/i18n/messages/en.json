@@ -471,6 +471,10 @@
         "name": "Essay Extender",
         "desc": "Extend an essay to a target word count with depth, examples, and better flow — without losing your meaning."
       },
+      "story_continuer": {
+        "name": "Story Continuer",
+        "desc": "Paste your story and continue it where you stopped — with a twist, more dialogue, or an ending."
+      },
       "paragraph_rewriter": {
         "name": "Paragraph Rewriter",
         "desc": "Rewrite a paragraph for clarity, tone, or structure, then review the changes."

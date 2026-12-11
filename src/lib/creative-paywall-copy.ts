@@ -21,6 +21,7 @@ const STORY_GENERATORS = new Set<CreativePageKey>([
   "adventure-story-generator",
   "plot-generator",
   "romance-story-generator",
+  "story-continuer",
 ]);
 
 const WRITING_TOOLS = new Set<CreativePageKey>([

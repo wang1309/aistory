@@ -716,6 +716,11 @@
               "target": "_self"
             },
             {
+              "title": "이야기 이어쓰기",
+              "url": "/story-continuer",
+              "target": "_self"
+            },
+            {
               "title": "스토리 요약기",
               "url": "/story-summarizer",
               "target": "_self"
