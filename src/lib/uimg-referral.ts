@@ -26,24 +26,18 @@ export function buildUimgVisualPrompt({
 }
 
 export function buildUimgReferralUrl({
-  idea,
   kind,
   sourcePage,
   locale,
 }: {
-  idea: string;
   kind: UimgVisualKind;
   sourcePage: string;
   locale?: string;
 }): string {
-  const prompt = buildUimgVisualPrompt({ idea, kind });
   const url = new URL(UIMG_HOME_URL);
 
   if (locale?.toLowerCase().startsWith("zh")) {
     url.pathname = "/zh";
-  }
-  if (prompt) {
-    url.searchParams.set("prompt", prompt);
   }
   url.searchParams.set("utm_source", "aistory");
   url.searchParams.set("utm_medium", "cross_site");

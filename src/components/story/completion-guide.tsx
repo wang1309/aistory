@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Icon from "@/components/icon";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
-import { ArrowUpRight, ImagePlus, PartyPopper } from "lucide-react";
+import { ArrowUpRight, Check, Copy, ImagePlus, PartyPopper } from "lucide-react";
+import { toast } from "sonner";
 import {
     buildUimgReferralUrl,
+    buildUimgVisualPrompt,
     type UimgVisualKind,
 } from "@/lib/uimg-referral";
 
@@ -51,10 +54,13 @@ export default function CompletionGuide({
     visualSourcePage,
 }: CompletionGuideProps) {
     const locale = useLocale();
+    const [visualCopied, setVisualCopied] = useState(false);
     const showContinue = Boolean(continueHref || onContinue);
-    const visualHref = visualIdea?.trim() && visualSourcePage
+    const visualPrompt = visualIdea?.trim()
+        ? buildUimgVisualPrompt({ idea: visualIdea, kind: visualKind })
+        : "";
+    const visualHref = visualPrompt && visualSourcePage
         ? buildUimgReferralUrl({
-            idea: visualIdea,
             kind: visualKind,
             sourcePage: visualSourcePage,
             locale,
@@ -65,17 +71,28 @@ export default function CompletionGuide({
         ? {
             title: isZh ? "把漫画分镜视觉化" : "Turn this comic script into visuals",
             body: isZh
-                ? "已根据场景准备好图生图 Prompt。打开 uimg 后上传一张参考图，即可生成漫画风格画面。"
-                : "A panel-ready image-to-image prompt is prepared. Open uimg, upload one reference image, and create comic-style visuals.",
-            action: isZh ? "在 uimg 中生成画面" : "Visualize in uimg",
+                ? "先复制图生图 Prompt，再打开 uimg 上传一张参考图并粘贴，即可生成漫画风格画面。"
+                : "Copy the panel-ready image-to-image prompt, then open uimg, upload one reference image, and paste it to create comic-style visuals.",
+            action: isZh ? "打开 uimg" : "Open uimg",
         }
         : {
             title: isZh ? "把故事变成图片" : "Turn this story into an image",
             body: isZh
-                ? "已根据故事创意准备好图生图 Prompt。打开 uimg 后上传一张参考图，即可生成封面、角色或场景图。"
-                : "An image-to-image prompt is prepared from your story idea. Open uimg, upload one reference image, and create a cover, character, or scene visual.",
-            action: isZh ? "在 uimg 中生成图片" : "Visualize in uimg",
+                ? "先复制图生图 Prompt，再打开 uimg 上传一张参考图并粘贴，即可生成封面、角色或场景图。"
+                : "Copy the image-to-image prompt, then open uimg, upload one reference image, and paste it to create a cover, character, or scene visual.",
+            action: isZh ? "打开 uimg" : "Open uimg",
         };
+
+    const handleCopyVisualPrompt = async () => {
+        if (!visualPrompt) return;
+        try {
+            await navigator.clipboard.writeText(visualPrompt);
+            setVisualCopied(true);
+            window.setTimeout(() => setVisualCopied(false), 2000);
+        } catch {
+            toast.error(isZh ? "复制失败，请重试" : "Copy failed. Please try again.");
+        }
+    };
 
     const continueInner = (
         <>
@@ -148,15 +165,27 @@ export default function CompletionGuide({
                                 </p>
                             </div>
                         </div>
-                        <a
-                            href={visualHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[2px] bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-                        >
-                            {visualCopy.action}
-                            <ArrowUpRight className="size-3.5" />
-                        </a>
+                        <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
+                            <button
+                                type="button"
+                                onClick={handleCopyVisualPrompt}
+                                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[2px] border border-primary/30 bg-background px-4 text-xs font-semibold text-primary transition-colors hover:bg-accent-sage/40"
+                            >
+                                {visualCopied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                                {visualCopied
+                                    ? isZh ? "已复制" : "Copied"
+                                    : isZh ? "复制 Prompt" : "Copy prompt"}
+                            </button>
+                            <a
+                                href={visualHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[2px] bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                            >
+                                {visualCopy.action}
+                                <ArrowUpRight className="size-3.5" />
+                            </a>
+                        </div>
                     </div>
                 ) : null}
 

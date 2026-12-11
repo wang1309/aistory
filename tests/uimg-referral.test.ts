@@ -31,10 +31,9 @@ test("buildUimgVisualPrompt creates a comic panel prompt and normalizes whitespa
   assert.ok(prompt.length < 1000);
 });
 
-test("buildUimgReferralUrl carries the prompt and cross-site attribution", () => {
+test("buildUimgReferralUrl carries cross-site attribution without a prompt parameter", () => {
   const url = new URL(
     buildUimgReferralUrl({
-      idea: "A bedtime story about a small dragon afraid of the dark.",
       kind: "story",
       sourcePage: "bedtime-story-generator",
     })
@@ -48,13 +47,12 @@ test("buildUimgReferralUrl carries the prompt and cross-site attribution", () =>
   assert.equal(url.searchParams.get("utm_campaign"), "story_visuals");
   assert.equal(url.searchParams.get("utm_content"), "bedtime-story-generator");
   assert.equal(url.searchParams.get("utm_term"), "story");
-  assert.match(url.searchParams.get("prompt") || "", /small dragon/);
+  assert.equal(url.searchParams.has("prompt"), false);
 });
 
 test("buildUimgReferralUrl uses the Chinese uimg locale for Chinese users", () => {
   const url = new URL(
     buildUimgReferralUrl({
-      idea: "一个关于小龙的睡前故事。",
       kind: "story",
       sourcePage: "story-generator",
       locale: "zh",
