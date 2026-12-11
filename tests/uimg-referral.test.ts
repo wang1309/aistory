@@ -31,33 +31,19 @@ test("buildUimgVisualPrompt creates a comic panel prompt and normalizes whitespa
   assert.ok(prompt.length < 1000);
 });
 
-test("buildUimgReferralUrl carries cross-site attribution without a prompt parameter", () => {
-  const url = new URL(
-    buildUimgReferralUrl({
-      kind: "story",
-      sourcePage: "bedtime-story-generator",
-    })
-  );
+test("buildUimgReferralUrl only carries utm_source attribution", () => {
+  const url = new URL(buildUimgReferralUrl());
 
   assert.equal(url.origin, "https://uimg.app");
   assert.equal(url.pathname, "/");
   assert.equal(url.hash, "#generator");
   assert.equal(url.searchParams.get("utm_source"), "aistory");
-  assert.equal(url.searchParams.get("utm_medium"), "cross_site");
-  assert.equal(url.searchParams.get("utm_campaign"), "story_visuals");
-  assert.equal(url.searchParams.get("utm_content"), "bedtime-story-generator");
-  assert.equal(url.searchParams.get("utm_term"), "story");
+  assert.deepEqual(Array.from(url.searchParams.keys()), ["utm_source"]);
   assert.equal(url.searchParams.has("prompt"), false);
 });
 
 test("buildUimgReferralUrl uses the Chinese uimg locale for Chinese users", () => {
-  const url = new URL(
-    buildUimgReferralUrl({
-      kind: "story",
-      sourcePage: "story-generator",
-      locale: "zh",
-    })
-  );
+  const url = new URL(buildUimgReferralUrl({ locale: "zh" }));
 
   assert.equal(url.pathname, "/zh");
   assert.equal(url.searchParams.get("utm_source"), "aistory");

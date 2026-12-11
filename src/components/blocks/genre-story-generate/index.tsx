@@ -1028,7 +1028,6 @@ export default function GenreStoryGenerate({
               }}
               visualIdea={prompt}
               visualKind="story"
-              visualSourcePage={generator.pageKey}
             />
           </div>
         ) : null}

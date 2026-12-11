@@ -1686,7 +1686,6 @@ export default function TabbedFanficGenerate({ section }: { section: FanficGener
                               isSaveDisabled={isSavingStory || hasSavedCurrentStory}
                               visualIdea={prompt}
                               visualKind="story"
-                              visualSourcePage="fanfic-generator"
                             />
                           </div>
                         )}

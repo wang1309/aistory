@@ -1001,7 +1001,6 @@ export default function RomanceStoryGenerate({ section }: RomanceStoryGeneratePr
               isSaveDisabled={isSavingStory}
               visualIdea={prompt}
               visualKind="story"
-              visualSourcePage="romance-story-generator"
             />
           </motion.div>
         )}

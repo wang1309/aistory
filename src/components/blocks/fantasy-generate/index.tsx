@@ -1420,7 +1420,6 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
                       isSaveDisabled={isSavingStory || hasSavedCurrentStory}
                       visualIdea={generatedVisualIdea || visualIdea}
                       visualKind="story"
-                      visualSourcePage="fantasy-generator"
                     />
                   </div>
                 )}

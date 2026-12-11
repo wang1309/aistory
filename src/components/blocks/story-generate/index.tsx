@@ -1655,7 +1655,6 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
             isSaveDisabled={isSavingStory || hasSavedCurrentStory}
             visualIdea={prompt}
             visualKind="story"
-            visualSourcePage="story-generator"
           />
         )}
 

@@ -23,7 +23,6 @@ interface CompletionGuideProps {
     isSaveDisabled?: boolean;
     visualIdea?: string;
     visualKind?: UimgVisualKind;
-    visualSourcePage?: string;
     translations?: {
         title: string;
         subtitle: string;
@@ -51,7 +50,6 @@ export default function CompletionGuide({
     isSaveDisabled,
     visualIdea,
     visualKind = "story",
-    visualSourcePage,
 }: CompletionGuideProps) {
     const locale = useLocale();
     const [visualCopied, setVisualCopied] = useState(false);
@@ -59,12 +57,8 @@ export default function CompletionGuide({
     const visualPrompt = visualIdea?.trim()
         ? buildUimgVisualPrompt({ idea: visualIdea, kind: visualKind })
         : "";
-    const visualHref = visualPrompt && visualSourcePage
-        ? buildUimgReferralUrl({
-            kind: visualKind,
-            sourcePage: visualSourcePage,
-            locale,
-        })
+    const visualHref = visualPrompt
+        ? buildUimgReferralUrl({ locale })
         : null;
     const isZh = locale.startsWith("zh");
     const visualCopy = visualKind === "comic"
