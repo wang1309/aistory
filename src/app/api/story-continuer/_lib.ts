@@ -127,9 +127,36 @@ export function buildStoryContinuerPrompt(input: StoryContinuerInput): string {
   ].join("\n");
 }
 
+const ECHO_OVERLAP_MIN = 24;
+const ECHO_OVERLAP_SCAN_LIMIT = 400;
+
+/**
+ * Length of the longest suffix of `source` (up to the scan limit) that the
+ * output repeats verbatim at its start. Also treats a prefix echo — the
+ * output opening with the beginning of the source — as a full overlap.
+ */
+export function measureSourceEchoOverlap(source: string, output: string): number {
+  const trimmedSource = source.trim();
+  if (!trimmedSource || !output) return 0;
+
+  const headLength = Math.min(trimmedSource.length, ECHO_OVERLAP_SCAN_LIMIT);
+  if (output.startsWith(trimmedSource.slice(0, headLength))) {
+    return Math.max(headLength, ECHO_OVERLAP_MIN);
+  }
+
+  const maxOverlap = Math.min(trimmedSource.length, output.length, ECHO_OVERLAP_SCAN_LIMIT);
+  for (let k = maxOverlap; k >= ECHO_OVERLAP_MIN; k -= 1) {
+    if (output.startsWith(trimmedSource.slice(-k))) return k;
+  }
+  return 0;
+}
+
 /**
  * Strips at most one complete outer code fence, then validates the provider
- * continuation: rejects blank, over-limit, and verbatim-echo responses.
+ * continuation: rejects blank, over-limit, and verbatim-echo responses. An
+ * echo is either the output repeating the opening of the source or repeating
+ * a verbatim tail of the source before continuing, which would duplicate
+ * text when the continuation is appended to the draft.
  */
 export function parseStoryContinuerResult(raw: unknown, storyText: string): ParsedStoryContinuerResult {
   let text = typeof raw === "string" ? raw.trim() : "";
@@ -145,6 +172,9 @@ export function parseStoryContinuerResult(raw: unknown, storyText: string): Pars
     return { ok: false, error: "Continuation is too long" };
   }
   if (storyText.trim().includes(text)) {
+    return { ok: false, error: "AI service repeated the source text" };
+  }
+  if (measureSourceEchoOverlap(storyText, text) >= ECHO_OVERLAP_MIN) {
     return { ok: false, error: "AI service repeated the source text" };
   }
 
