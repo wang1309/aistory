@@ -44,6 +44,13 @@ test("Paragraph Rewriter uses a page-scoped creative quota key", () => {
     "free-quota:2026-09-21:visitor-123:paragraph-rewriter:creative"
   );
 });
+test("Story Continuer uses a page-scoped creative quota key", () => {
+  assert.ok(CREATIVE_PAGE_KEYS.includes("story-continuer"));
+  assert.equal(
+    buildCreativeQuotaKey("2026-12-11", "visitor-123", "story-continuer"),
+    "free-quota:2026-12-11:visitor-123:story-continuer:creative"
+  );
+});
 test("AI Humanizer uses a page-scoped creative quota key", () => {
   assert.ok(CREATIVE_PAGE_KEYS.includes("ai-humanizer"));
   assert.equal(

@@ -22,6 +22,7 @@ const TABS: NavTab[] = [
   { href: "/adventure-story-generator", labelKey: "ai_tools.tools.adventure_story_generator.name" },
   { href: "/plot-generator", labelKey: "ai_tools.tools.plot_generator.name" },
   { href: "/story-outline-generator", labelKey: "ai_tools.tools.story_outline_generator.name" },
+  { href: "/story-continuer", labelKey: "ai_tools.tools.story_continuer.name" },
   { href: "/story-summarizer", labelKey: "ai_tools.tools.story_summarizer.name" },
   { href: "/essay-extender", labelKey: "ai_tools.tools.essay_extender.name" },
   { href: "/poem-generator", labelKey: "ai_tools.tools.poem_generator.name" },

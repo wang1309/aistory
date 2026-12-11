@@ -716,6 +716,11 @@
               "target": "_self"
             },
             {
+              "title": "Story Continuer",
+              "url": "/story-continuer",
+              "target": "_self"
+            },
+            {
               "title": "Story Summarizer",
               "url": "/story-summarizer",
               "target": "_self"

@@ -20,6 +20,7 @@ export const CREATIVE_PAGE_KEYS = [
   "tiktok-comment-generator",
   "oc-generator",
   "story-summarizer",
+  "story-continuer",
   "story-prompt-generator",
   "essay-extender",
   "paragraph-rewriter",

@@ -53,6 +53,7 @@ const TOOL_ROUTES = new Set([
   '/ai-tools/npc-generator',
   '/ai-tools/rap-lyric-generator',
   '/story-summarizer',
+  '/story-continuer',
   '/essay-extender',
   '/paragraph-rewriter',
   '/ai-tools/ai-humanizer',
@@ -69,7 +70,7 @@ function lastModForTier(tier: RouteTier): Date {
       return new Date('2026-09-23')
     // tool: 上新/改版工具页时手动刷新（最近一次：2026-10-28 四个题材故事生成器上线）
     case 'tool':
-      return new Date('2026-10-28')
+      return new Date('2026-12-11')
     case 'legal':
       return new Date('2026-05-01')
     default:
@@ -159,6 +160,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   '/ai-tools/npc-generator',
   '/ai-tools/rap-lyric-generator',
   '/story-summarizer',
+  '/story-continuer',
   '/essay-extender',
   '/paragraph-rewriter',
   '/ai-tools/ai-humanizer',

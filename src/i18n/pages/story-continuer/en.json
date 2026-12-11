@@ -1,0 +1,204 @@
+{
+  "story_continuer": {
+    "metadata": {
+      "title": "AI Story Continuer — Continue Your Story Free",
+      "description": "Free AI story continuer: paste your story and continue it where you stopped. Choose a twist, more dialogue, higher stakes, or an ending. No sign-up needed.",
+      "keywords": "story continuer, ai story continuer, continue my story, continue story ai, story finisher, finish my story, what happens next generator, ai story writer"
+    },
+    "ui": {
+      "eyebrow": "Free story continuation tool",
+      "title": "AI Story Continuer: pick up right where you stopped",
+      "title_highlight": "right where you stopped",
+      "subtitle": "Paste your story, choose a direction, and get the next scene in your own voice — same characters, same tense, same rules. Keep going one scene at a time or move the draft into AI Write.",
+      "breadcrumb_home": "Home",
+      "breadcrumb_current": "Story Continuer",
+      "story_text_label": "Your story so far",
+      "story_text_hint": "Paste a scene, chapter, or the last few pages. Your text is not saved to our database.",
+      "character_limit_hint": "Up to 12,000 characters. For long drafts, paste the most recent chapter.",
+      "direction_label": "What should happen next",
+      "length_label": "Continuation length",
+      "next_beat_label": "Plot direction (optional)",
+      "next_beat_hint": "Describe the next beat you have in mind. Up to 500 characters.",
+      "keep_consistent_label": "Keep consistent (optional)",
+      "keep_consistent_hint": "Names, relationships, or world rules the continuation must not break. Up to 500 characters.",
+      "ai_model_label": "AI model",
+      "generate": "Continue my story",
+      "generating": "Writing the next part...",
+      "sign_in_to_continue": "Sign in to continue",
+      "result_title": "Continuation",
+      "output_empty": "The next part of your story will appear here.",
+      "output_empty_hint": "It starts exactly where your text ends and keeps your point of view and tense.",
+      "story_so_far": "Where your story stopped",
+      "copy_result": "Copy continuation",
+      "regenerate": "Try another version",
+      "append_and_continue": "Add to story & keep going",
+      "continue_ai_write": "Continue in AI Write",
+      "continue_hint": "AI Write opens your story with this continuation so you can keep drafting with Story Bible and Consistency Check."
+    },
+    "placeholders": {
+      "story_text": "Paste the story you want to continue…",
+      "next_beat": "e.g. Mira finally opens the locked letter and recognizes the handwriting.",
+      "keep_consistent": "e.g. Mira is left-handed; magic only works after sunset; Tom never lies."
+    },
+    "directions": {
+      "natural": "Continue naturally",
+      "tension": "Raise the stakes",
+      "dialogue": "More dialogue",
+      "twist": "Add a plot twist",
+      "ending": "Write toward an ending"
+    },
+    "lengths": {
+      "short": "Short (~250 words)",
+      "medium": "Medium (~500 words)",
+      "long": "Long (~900 words)"
+    },
+    "ai_models": {
+      "fast": "Fast",
+      "fast_description": "Quick continuations for everyday drafting.",
+      "creative": "Creative",
+      "creative_description": "Richer prose and bolder ideas. Uses your creative quota."
+    },
+    "validation": {
+      "enter_story_text": "Please paste the story you want to continue.",
+      "story_text_too_long": "The pasted text is over the 12,000-character limit. Paste the most recent chapter instead.",
+      "guidance_too_long": "Plot direction and consistency notes must each be under 500 characters."
+    },
+    "success": {
+      "result_copied": "Continuation copied to your clipboard.",
+      "appended": "Continuation added to your story. Choose a direction and continue again."
+    },
+    "errors": {
+      "generation_failed": "Could not continue the story. Please try again.",
+      "copy_failed": "Could not copy the continuation. Please try again."
+    },
+    "feature_intro": {
+      "title": "Continue your story without losing its voice",
+      "description": "A story continuer that reads what you have already written and writes the next scene — not a fresh story from a prompt.",
+      "items": [
+        {
+          "title": "Starts where you stopped",
+          "description": "The continuation picks up from your final sentence instead of retelling or summarizing what came before."
+        },
+        {
+          "title": "Five story directions",
+          "description": "Continue naturally, raise the stakes, lean on dialogue, add a plot twist, or write toward an ending."
+        },
+        {
+          "title": "Your facts stay fixed",
+          "description": "List the names, relationships, and world rules that matter, and the continuation is told not to contradict them."
+        }
+      ]
+    },
+    "how_to_use": {
+      "title": "How to continue a story with AI",
+      "description": "From a stalled draft to the next scene in four steps.",
+      "items": [
+        {
+          "title": "Paste your story so far",
+          "description": "Paste a scene, a chapter, or the last few pages — up to 12,000 characters."
+        },
+        {
+          "title": "Choose what happens next",
+          "description": "Pick a direction and a length, and optionally describe the next plot beat."
+        },
+        {
+          "title": "Lock in key facts",
+          "description": "Add any names, relationships, or rules the continuation must keep consistent."
+        },
+        {
+          "title": "Keep going or move to AI Write",
+          "description": "Add the continuation to your story and continue again, or open the whole draft in AI Write."
+        }
+      ]
+    },
+    "feature_benefits": {
+      "title": "Why writers use a story continuer",
+      "description": "Writer's block usually hits between scenes. A continuation gives you something concrete to react to.",
+      "items": [
+        {
+          "title": "Get past the blank page",
+          "description": "Read one possible next scene, keep what works, and rewrite the rest in your own words."
+        },
+        {
+          "title": "Explore alternatives fast",
+          "description": "Try a twist, a tense confrontation, or a quiet ending on the same passage and compare the results."
+        },
+        {
+          "title": "Stay on your story's track",
+          "description": "Point of view, tense, and tone follow your text, so the continuation reads like the same story."
+        }
+      ]
+    },
+    "feature_section": {
+      "title": "What you can continue",
+      "description": "Any fiction you can paste — the story continuer works with the text you give it.",
+      "items": [
+        {
+          "title": "Novels and chapters",
+          "description": "Unstick a chapter that stalls mid-scene, then refine the draft in AI Write."
+        },
+        {
+          "title": "Short stories",
+          "description": "Find a middle or an ending for a short story you started but never finished."
+        },
+        {
+          "title": "Fan fiction",
+          "description": "Continue a fanfic scene while keeping your characters' established voices and relationships."
+        },
+        {
+          "title": "Writing assignments",
+          "description": "Explore where a class story could go next — then write the final version yourself."
+        }
+      ]
+    },
+    "faq_section": {
+      "title": "Story Continuer FAQ",
+      "description": "How the tool works, what it does with your text, and what to expect from the results.",
+      "items": [
+        {
+          "title": "Is the story continuer free?",
+          "description": "Yes. You can continue a story without signing up within a daily fair-use limit. The Creative model uses a separate creative quota, and signing in gives you more daily uses."
+        },
+        {
+          "title": "How does the AI continue my story?",
+          "description": "It reads the text you paste and writes only the new part, starting where your story ends. It is instructed to match your point of view, tense, tone, and established details, and not to repeat or summarize what you already wrote."
+        },
+        {
+          "title": "What do the story directions do?",
+          "description": "Continue naturally advances the current scene; Raise the stakes escalates the conflict; More dialogue moves the scene through conversation; Add a plot twist introduces one surprising but plausible development; Write toward an ending resolves the main conflict."
+        },
+        {
+          "title": "Which language is the continuation in?",
+          "description": "The continuation follows the language of your story: an English story continues in English, a Japanese story in Japanese."
+        },
+        {
+          "title": "Is my story private?",
+          "description": "The story continuer sends your text to generate the continuation and does not save it to your account or our database. If you choose Continue in AI Write, the draft is passed to the editor through your browser's local storage."
+        },
+        {
+          "title": "Can I keep continuing the same story?",
+          "description": "Yes. Click Add to story & keep going to append the continuation to your text, then choose a new direction and continue again. For long projects, AI Write keeps the whole manuscript, a Story Bible, and continuity checks in one place."
+        },
+        {
+          "title": "How is this different from a story generator?",
+          "description": "A story generator writes a new story from a prompt. The story continuer starts from a story you have already written and extends it, so your characters, setting, and voice carry over."
+        }
+      ]
+    },
+    "cta_section": {
+      "title": "Turn the next scene into a full draft",
+      "description": "Open AI Write to keep the whole manuscript in one place, track characters with Story Bible, and run Consistency Check as the story grows.",
+      "buttons": [
+        {
+          "title": "Open AI Write",
+          "url": "/ai-write"
+        }
+      ]
+    },
+    "related_tools": {
+      "title": "More story writing tools",
+      "description": "Plot Generator and Story Outline Generator plan what comes next, Dialogue Generator drafts conversations, and Story Summarizer recaps what you have written.",
+      "more_label": "View all tools"
+    }
+  }
+}

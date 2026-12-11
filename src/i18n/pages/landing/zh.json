@@ -716,6 +716,11 @@
               "target": "_self"
             },
             {
+              "title": "故事续写器",
+              "url": "/story-continuer",
+              "target": "_self"
+            },
+            {
               "title": "故事总结器",
               "url": "/story-summarizer",
               "target": "_self"

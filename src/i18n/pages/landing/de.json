@@ -716,6 +716,11 @@
               "target": "_self"
             },
             {
+              "title": "Geschichte weiterschreiben",
+              "url": "/story-continuer",
+              "target": "_self"
+            },
+            {
               "title": "Geschichten-Zusammenfasser",
               "url": "/story-summarizer",
               "target": "_self"

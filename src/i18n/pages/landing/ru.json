@@ -716,6 +716,11 @@
               "target": "_self"
             },
             {
+              "title": "Продолжение истории",
+              "url": "/story-continuer",
+              "target": "_self"
+            },
+            {
               "title": "Краткое содержание историй",
               "url": "/story-summarizer",
               "target": "_self"
