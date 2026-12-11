@@ -4,6 +4,7 @@ import { Changelog as ChangelogType } from "@/types/blocks/changelog";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
+import { getChangelogChangeLink } from "@/lib/changelog-links";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Bug, Zap, Shield } from "lucide-react";
 
@@ -52,73 +53,6 @@ export default function Changelog({ changelog }: { changelog: ChangelogType }) {
           className: "",
         };
     }
-  };
-
-  const getChangeLink = (text: string) => {
-    const lower = text.toLowerCase();
-
-    // 故事广场 / Story Square -> 社区故事广场
-    if (text.includes("故事广场") || lower.includes("story square")) {
-      return "/community";
-    }
-
-    // 我的故事 / My Stories -> 用户中心我的故事
-    if (
-      text.includes("我的故事") ||
-      lower.includes("my stories") ||
-      lower.includes("my-stories") ||
-      lower.includes("meine geschichten") ||
-      lower.includes("мои истории")
-    ) {
-      return "/my-stories";
-    }
-
-    // 创作概览 / Creation Overview / 创作总览 / 创作サマリー / 창작 현황 / Schreibübersicht / Обзор творчества
-    if (
-      text.includes("创作概览") ||
-      text.includes("创作总览") ||
-      lower.includes("creation overview") ||
-      text.includes("創作サマリー") ||
-      text.includes("창작 현황") ||
-      lower.includes("schreibübersicht") ||
-      text.includes("Обзор творчества")
-    ) {
-      return "/creator-dashboard";
-    }
-
-    // Backstory Generator
-    if (
-      lower.includes("dnd backstory generator") ||
-      lower.includes("d&d backstory generator") ||
-      text.includes("dnd背景故事生成器")
-    ) {
-      return "/dnd-backstory-generator";
-    }
-
-    if (
-      lower.includes("backstory generator") ||
-      text.includes("背景故事生成器")
-    ) {
-      return "/backstory-generator";
-    }
-
-    // Story Prompt Generator
-    if (
-      lower.includes("story prompt generator") ||
-      text.includes("故事灵感生成器")
-    ) {
-      return "/story-prompt-generator";
-    }
-
-    // 诗歌标题生成器 / Poem Title Generator
-    if (
-      text.includes("诗歌标题生成器") ||
-      lower.includes("poem title generator")
-    ) {
-      return "/poem-title-generator";
-    }
-
-    return null;
   };
 
   return (
@@ -189,7 +123,7 @@ export default function Changelog({ changelog }: { changelog: ChangelogType }) {
                               </div>
                               <ul className="space-y-2 ml-1">
                                 {change.items.map((changeItem, itemIndex) => {
-                                  const href = getChangeLink(changeItem);
+                                  const href = getChangelogChangeLink(changeItem);
 
                                   const content = (
                                     <>
