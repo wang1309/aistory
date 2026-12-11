@@ -1080,7 +1080,6 @@ export default function BedtimeStoryGenerate({ section }: BedtimeStoryGeneratePr
               isSaveDisabled={isSavingStory}
               visualIdea={prompt}
               visualKind="story"
-              visualSourcePage="bedtime-story-generator"
             />
           </motion.div>
         )}

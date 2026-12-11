@@ -25,25 +25,13 @@ export function buildUimgVisualPrompt({
   return `Transform the reference image into a cinematic story cover or scene illustration inspired by this idea: "${normalizedIdea}". Emphasize mood, setting, character emotion, and visual symbolism while preserving the reference image's main subject.`;
 }
 
-export function buildUimgReferralUrl({
-  kind,
-  sourcePage,
-  locale,
-}: {
-  kind: UimgVisualKind;
-  sourcePage: string;
-  locale?: string;
-}): string {
+export function buildUimgReferralUrl({ locale }: { locale?: string } = {}): string {
   const url = new URL(UIMG_HOME_URL);
 
   if (locale?.toLowerCase().startsWith("zh")) {
     url.pathname = "/zh";
   }
   url.searchParams.set("utm_source", "aistory");
-  url.searchParams.set("utm_medium", "cross_site");
-  url.searchParams.set("utm_campaign", "story_visuals");
-  url.searchParams.set("utm_content", sourcePage);
-  url.searchParams.set("utm_term", kind);
   url.hash = "generator";
 
   return url.toString();

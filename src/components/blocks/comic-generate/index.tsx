@@ -1243,7 +1243,6 @@ export default function ComicGenerate({ section }: ComicGenerateProps) {
               }
               visualIdea={prompt}
               visualKind="comic"
-              visualSourcePage="comic-generator"
             />
           </div>
         ) : null}
