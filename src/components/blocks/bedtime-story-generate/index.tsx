@@ -1078,6 +1078,9 @@ export default function BedtimeStoryGenerate({ section }: BedtimeStoryGeneratePr
               onContinue={handleContinueInAiWrite}
               continueLabel={getContinueActionLabel({ hasUser: !!user, locale })}
               isSaveDisabled={isSavingStory}
+              visualIdea={prompt}
+              visualKind="story"
+              visualSourcePage="bedtime-story-generator"
             />
           </motion.div>
         )}

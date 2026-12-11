@@ -1684,6 +1684,9 @@ export default function TabbedFanficGenerate({ section }: { section: FanficGener
                               continueHint={completionGuideTranslations.continue_hint}
                               translations={completionGuideTranslations}
                               isSaveDisabled={isSavingStory || hasSavedCurrentStory}
+                              visualIdea={prompt}
+                              visualKind="story"
+                              visualSourcePage="fanfic-generator"
                             />
                           </div>
                         )}
