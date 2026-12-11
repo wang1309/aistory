@@ -1241,6 +1241,9 @@ export default function ComicGenerate({ section }: ComicGenerateProps) {
                   ? "保留当前内容与上下文，登录后直接继续生成"
                   : "Your content and context are preserved. Sign in to continue generating in AI Write."
               }
+              visualIdea={prompt}
+              visualKind="comic"
+              visualSourcePage="comic-generator"
             />
           </div>
         ) : null}

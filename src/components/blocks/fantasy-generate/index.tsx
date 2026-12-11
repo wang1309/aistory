@@ -1383,6 +1383,9 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
                       continueHint={completionGuideTranslations.continue_hint}
                       translations={completionGuideTranslations}
                       isSaveDisabled={isSavingStory || hasSavedCurrentStory}
+                      visualIdea={prompt}
+                      visualKind="story"
+                      visualSourcePage="fantasy-generator"
                     />
                   </div>
                 )}

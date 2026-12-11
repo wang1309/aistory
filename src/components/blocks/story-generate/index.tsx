@@ -1653,6 +1653,9 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
             }
             translations={section.completion_guide}
             isSaveDisabled={isSavingStory || hasSavedCurrentStory}
+            visualIdea={prompt}
+            visualKind="story"
+            visualSourcePage="story-generator"
           />
         )}
 

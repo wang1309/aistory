@@ -3,7 +3,12 @@
 import { motion } from "framer-motion";
 import Icon from "@/components/icon";
 import { Link } from "@/i18n/navigation";
-import { PartyPopper } from "lucide-react";
+import { useLocale } from "next-intl";
+import { ArrowUpRight, ImagePlus, PartyPopper } from "lucide-react";
+import {
+    buildUimgReferralUrl,
+    type UimgVisualKind,
+} from "@/lib/uimg-referral";
 
 interface CompletionGuideProps {
     onCreateAnother?: () => void;
@@ -13,6 +18,9 @@ interface CompletionGuideProps {
     continueHint?: string;
     onContinue?: () => void;
     isSaveDisabled?: boolean;
+    visualIdea?: string;
+    visualKind?: UimgVisualKind;
+    visualSourcePage?: string;
     translations?: {
         title: string;
         subtitle: string;
@@ -38,8 +46,36 @@ export default function CompletionGuide({
     onContinue,
     translations,
     isSaveDisabled,
+    visualIdea,
+    visualKind = "story",
+    visualSourcePage,
 }: CompletionGuideProps) {
+    const locale = useLocale();
     const showContinue = Boolean(continueHref || onContinue);
+    const visualHref = visualIdea?.trim() && visualSourcePage
+        ? buildUimgReferralUrl({
+            idea: visualIdea,
+            kind: visualKind,
+            sourcePage: visualSourcePage,
+            locale,
+        })
+        : null;
+    const isZh = locale.startsWith("zh");
+    const visualCopy = visualKind === "comic"
+        ? {
+            title: isZh ? "把漫画分镜视觉化" : "Turn this comic script into visuals",
+            body: isZh
+                ? "已根据场景准备好图生图 Prompt。打开 uimg 后上传一张参考图，即可生成漫画风格画面。"
+                : "A panel-ready image-to-image prompt is prepared. Open uimg, upload one reference image, and create comic-style visuals.",
+            action: isZh ? "在 uimg 中生成画面" : "Visualize in uimg",
+        }
+        : {
+            title: isZh ? "把故事变成图片" : "Turn this story into an image",
+            body: isZh
+                ? "已根据故事创意准备好图生图 Prompt。打开 uimg 后上传一张参考图，即可生成封面、角色或场景图。"
+                : "An image-to-image prompt is prepared from your story idea. Open uimg, upload one reference image, and create a cover, character, or scene visual.",
+            action: isZh ? "在 uimg 中生成图片" : "Visualize in uimg",
+        };
 
     const continueInner = (
         <>
@@ -94,6 +130,33 @@ export default function CompletionGuide({
                                 {continueHint}
                             </p>
                         ) : null}
+                    </div>
+                ) : null}
+
+                {visualHref ? (
+                    <div className="flex w-full max-w-2xl flex-col gap-4 rounded-[2px] border border-primary/20 bg-accent-sage/20 px-5 py-5 text-left sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                        <div className="flex items-start gap-3">
+                            <div className="mt-0.5 rounded-full border border-primary/20 bg-background p-2 text-primary">
+                                <ImagePlus className="size-4" />
+                            </div>
+                            <div>
+                                <h4 className="text-sm font-semibold text-foreground">
+                                    {visualCopy.title}
+                                </h4>
+                                <p className="mt-1 max-w-xl text-xs leading-5 text-muted-foreground sm:text-[13px]">
+                                    {visualCopy.body}
+                                </p>
+                            </div>
+                        </div>
+                        <a
+                            href={visualHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[2px] bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                        >
+                            {visualCopy.action}
+                            <ArrowUpRight className="size-3.5" />
+                        </a>
                     </div>
                 ) : null}
 

@@ -1026,6 +1026,9 @@ export default function GenreStoryGenerate({
                 create_another: section.completion_guide.create_another,
                 share_action: section.completion_guide.share_action,
               }}
+              visualIdea={prompt}
+              visualKind="story"
+              visualSourcePage={generator.pageKey}
             />
           </div>
         ) : null}

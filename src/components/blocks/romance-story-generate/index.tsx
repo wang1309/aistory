@@ -999,6 +999,9 @@ export default function RomanceStoryGenerate({ section }: RomanceStoryGeneratePr
               onContinue={handleContinueInAiWrite}
               continueLabel={getContinueActionLabel({ hasUser: !!user, locale })}
               isSaveDisabled={isSavingStory}
+              visualIdea={prompt}
+              visualKind="story"
+              visualSourcePage="romance-story-generator"
             />
           </motion.div>
         )}
