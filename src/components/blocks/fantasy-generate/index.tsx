@@ -115,6 +115,7 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
   // Generation state
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedStory, setGeneratedStory] = useState("");
+  const [generatedVisualIdea, setGeneratedVisualIdea] = useState("");
   const [generatedWorldview, setGeneratedWorldview] = useState("");
   const [generatedCharacters, setGeneratedCharacters] = useState("");
   const [generatedOutline, setGeneratedOutline] = useState("");
@@ -144,12 +145,12 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
         `${humanizeFantasyKey(wbSubgenre)} story`,
         `${humanizeFantasyKey(era)} setting`,
         `${humanizeFantasyKey(magicSource)} magic system`,
-        worldOverview,
-        factions,
         protagonistVisual,
         antagonistVisual,
         mainQuest,
         keyEvents,
+        worldOverview,
+        factions,
       ]
         .map((part) => part.trim())
         .filter(Boolean)
@@ -255,6 +256,7 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
     async (turnstileToken: string) => {
       try {
         setGeneratedStory("");
+        setGeneratedVisualIdea(visualIdea);
         setGeneratedWorldview("");
         setGeneratedCharacters("");
         setGeneratedOutline("");
@@ -413,6 +415,7 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
       locale,
       section,
       creativeQuota,
+      visualIdea,
     ]
   );
 
@@ -454,12 +457,14 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
     if (!resumedContent.trim()) return;
     if (typeof payload.prompt === "string") setPrompt(payload.prompt);
     if (typeof payload.mode === "string") setMode(payload.mode as "quick" | "worldbuilder");
+    setGeneratedVisualIdea(typeof payload.visualIdea === "string" ? payload.visualIdea : "");
     setGeneratedStory(resumedContent);
     setIsSaveDialogOpen(true);
   }, [user]);
 
   const handleCreateAnother = useCallback(() => {
     setGeneratedStory("");
+    setGeneratedVisualIdea("");
     setGeneratedWorldview("");
     setGeneratedCharacters("");
     setGeneratedOutline("");
@@ -481,13 +486,14 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
           prompt,
           generatedStory,
           mode,
+          visualIdea: generatedVisualIdea || visualIdea,
         },
       });
       requireAuth({ source: "story_save", action: "save_story", sourcePage: "fantasy-generator" });
       return;
     }
     setIsSaveDialogOpen(true);
-  }, [generatedStory, section, user, requireAuth, prompt, mode]);
+  }, [generatedStory, section, user, requireAuth, prompt, mode, generatedVisualIdea, visualIdea]);
 
   const handleContinueInAiWrite = useCallback(() => {
     if (!generatedStory.trim()) return;
@@ -1412,7 +1418,7 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
                       continueHint={completionGuideTranslations.continue_hint}
                       translations={completionGuideTranslations}
                       isSaveDisabled={isSavingStory || hasSavedCurrentStory}
-                      visualIdea={visualIdea}
+                      visualIdea={generatedVisualIdea || visualIdea}
                       visualKind="story"
                       visualSourcePage="fantasy-generator"
                     />
