@@ -12,7 +12,7 @@ import {
   parseStoryContinuerInput,
   parseStoryContinuerResult,
 } from "@/app/api/story-continuer/_lib";
-import { plainTextToEditorHtml } from "@/components/ai-write/workbench/continue-intent";
+import { buildContinueIntentPayload, plainTextToEditorHtml } from "@/components/ai-write/workbench/continue-intent";
 import { CREATIVE_PAGE_KEYS } from "@/lib/creative-quota-core";
 import { getCreativePaywallTask } from "@/lib/creative-paywall-copy";
 import { locales } from "@/i18n/locale";
@@ -128,6 +128,16 @@ test("measureSourceEchoOverlap measures verbatim tail overlap", () => {
   assert.equal(measureSourceEchoOverlap("short source", "anything"), 0);
 });
 
+test("measureSourceEchoOverlap does not flag coincidental openings of short drafts", () => {
+  // A 7-character draft: "She rang the bell" sharing characters with "She ran" is not an echo.
+  assert.equal(measureSourceEchoOverlap("She ran", "She rang the bell loudly."), 0);
+  // Sub-threshold overlaps are ignored even when verbatim.
+  assert.equal(measureSourceEchoOverlap("a".repeat(100) + "She ran home", "She ran home that night."), 0);
+  // A substantial verbatim opening repeat of a long draft is still an echo.
+  const longSource = "The lighthouse keeper climbed the stairs every evening at dusk. ".repeat(3);
+  assert.ok(measureSourceEchoOverlap(longSource, `${longSource}continued`) >= 24);
+});
+
 test("plainTextToEditorHtml preserves paragraphs and literal angle brackets", () => {
   assert.equal(
     plainTextToEditorHtml("First paragraph.\n\nSecond paragraph with <html>-like text & ampersands."),
@@ -135,6 +145,19 @@ test("plainTextToEditorHtml preserves paragraphs and literal angle brackets", ()
   );
   assert.equal(plainTextToEditorHtml("Line one\nLine two"), "<p>Line one<br>Line two</p>");
   assert.equal(plainTextToEditorHtml("  \n\n  "), "");
+});
+
+test("buildContinueIntentPayload carries plainText for exports when content is HTML", () => {
+  const payload = buildContinueIntentPayload({
+    source: "story-continuer",
+    title: "Draft",
+    content: "<p>One</p><p>Two</p>",
+    plainText: "One\n\nTwo",
+  });
+  assert.equal(payload.prefill.content, "<p>One</p><p>Two</p>");
+  assert.equal(payload.prefill.plainText, "One\n\nTwo");
+  const legacy = buildContinueIntentPayload({ source: "x", title: "t", content: "plain" });
+  assert.equal("plainText" in legacy.prefill, false);
 });
 
 test("Story Continuer uses a page-scoped creative quota and story paywall copy", () => {

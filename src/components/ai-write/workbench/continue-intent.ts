@@ -20,6 +20,12 @@ export type ContinueIntentPayload = {
   prefill: {
     title: string;
     content: string;
+    /**
+     * Plain-prose version of `content`, used for word counts, LLM draft
+     * context, and txt/pdf exports. Required when `content` is editor HTML
+     * so exports never see markup.
+     */
+    plainText?: string;
     context?: BackstoryContinuationContext;
   };
 };
@@ -57,6 +63,7 @@ export function buildContinueIntentPayload({
   source,
   title,
   content,
+  plainText,
   storyUuid,
   entryMode = "direct",
   context,
@@ -64,6 +71,7 @@ export function buildContinueIntentPayload({
   source?: string;
   title: string;
   content: string;
+  plainText?: string;
   storyUuid?: string;
   entryMode?: ContinueEntryMode;
   context?: BackstoryContinuationContext;
@@ -75,6 +83,7 @@ export function buildContinueIntentPayload({
     prefill: {
       title: normalizeGeneratorPrefillTitle(title),
       content,
+      ...(plainText ? { plainText } : {}),
       ...(context ? { context } : {}),
     },
   };

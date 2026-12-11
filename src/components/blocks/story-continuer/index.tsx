@@ -264,6 +264,7 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
       entryMode: user ? "direct" : "post_auth",
       title: firstLine,
       content: plainTextToEditorHtml(handoffPlainText),
+      plainText: handoffPlainText,
     });
 
     try {
