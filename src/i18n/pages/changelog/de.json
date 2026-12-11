@@ -6,6 +6,20 @@
     "description": "Bleiben Sie auf dem Laufenden über unsere neuesten Funktionen, Verbesserungen, Fehlerbehebungen und Sicherheitsupdates",
     "items": [
       {
+        "version": "v1.3.20",
+        "date": "2026-12-11",
+        "changes": [
+          {
+            "type": "feature",
+            "items": [
+              "Landingpage für den Story Continuer gestartet (/story-continuer): eine bestehende Geschichte einfügen und die nächste Szene genau dort fortsetzen, wo sie aufhört",
+              "Unterstützt fünf Entwicklungsrichtungen, drei Fortsetzungslängen, Plot-Hinweise, Konsistenzregeln sowie Schnell-/Kreativ-Modelle in sechs Sprachen",
+              "Fortsetzungen können zur Geschichte hinzugefügt oder per Klick an AI Write übergeben werden, um denselben Entwurf weiterzuschreiben"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.19",
         "date": "2026-09-30",
         "changes": [
