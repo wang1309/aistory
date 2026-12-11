@@ -139,9 +139,12 @@ export function measureSourceEchoOverlap(source: string, output: string): number
   const trimmedSource = source.trim();
   if (!trimmedSource || !output) return 0;
 
+  // Only a repeat of a substantial opening counts as an echo: when the draft
+  // itself is shorter than the threshold, coincidental openings like
+  // "She rang the bell" after "She ran" must not be rejected.
   const headLength = Math.min(trimmedSource.length, ECHO_OVERLAP_SCAN_LIMIT);
-  if (output.startsWith(trimmedSource.slice(0, headLength))) {
-    return Math.max(headLength, ECHO_OVERLAP_MIN);
+  if (headLength >= ECHO_OVERLAP_MIN && output.startsWith(trimmedSource.slice(0, headLength))) {
+    return headLength;
   }
 
   const maxOverlap = Math.min(trimmedSource.length, output.length, ECHO_OVERLAP_SCAN_LIMIT);
