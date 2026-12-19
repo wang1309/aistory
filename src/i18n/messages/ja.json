@@ -284,7 +284,8 @@
     "words": "語",
     "create_title": "あなた自身の物語を作成",
     "create_description": "AIを使って数秒でユニークで創造的な物語を生成します。さまざまなジャンル、長さ、スタイルを試してみましょう!",
-    "start_creating": "作成を開始"
+    "start_creating": "作成を開始",
+    "genre_cta": "{tool}で同じジャンルに挑戦"
   },
   "changelog": {
     "title": "変更履歴",
@@ -303,8 +304,8 @@
     "default_alt_text": "機能の画像"
   },
   "ai_tools": {
-    "section_title_home": "AI ライティング機能一覧",
-    "section_description_home": "ストーリー生成からタイトル、二次創作、プロット、詩まで、すべての AI ライティング機能をまとめてチェックできます。",
+    "section_title_home": "**AI ストーリー**制作ツール",
+    "section_description_home": "ジャンル別ストーリーの生成から、プロット・アウトライン作成、物語の続き、キャラクターのバックストーリー、同人小説、コミック、就寝前ストーリーまで。無料の AI ストーリー生成ツールで、アイデアを物語に仕上げましょう。",
     "section_title_hub": "AI ライティングツール集",
     "menu_title": "次の一文に合うツールを見つけよう。",
     "section_description_hub": "本サイトの AI ライティングツールを一覧で確認し、あなたの執筆シーンに合う機能へすぐに移動できます。",

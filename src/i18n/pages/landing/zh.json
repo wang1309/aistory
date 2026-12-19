@@ -67,7 +67,7 @@
     "name": "introduce",
     "title": "什么是 AI 故事生成器",
     "label": "介绍",
-    "description": "讲故事的世界已经被技术彻底改变，AI 故事生成器处于这一变革的最前沿。这些创新工具使用人工智能来创作叙事，为作家、营销人员和内容创作者提供创意解决方案。但 AI 故事生成器究竟是什么，它如何使您受益？AI 故事生成器是一种使用算法和机器学习来生成故事的软件应用程序。这些故事可以从简单的叙述到具有复杂角色发展的复杂情节。通过处理大量数据，包括语言模式和叙事结构，这些生成器可以根据用户输入或提示创建独特的内容。",
+    "description": "AI 故事生成器能把一个简短想法变成结构完整、可直接阅读的故事。你可以从题材工具开始，例如使用[奇幻故事生成器](/fantasy-generator)快速展开世界观与冒险，也可以直接描述自己的设定，让 AI 围绕人物、冲突和结局完成叙事。动笔前需要结构时，可先用[情节生成器](/plot-generator)梳理幕次与转折点，再进入故事工作台设置格式、篇幅、类型、叙事视角、目标读者和基调。生成结果实时流式输出，可继续续写、在阅读器中查看，或导出为 PDF。",
     "image": {
       "src": "/imgs/features/story2.avif"
     },
@@ -100,7 +100,7 @@
       {
         "title": "突破创作障碍，激发无限灵感",
         "description": "当您遇到写作瓶颈时，AI故事生成器为您提供创意火花，让AI成为您全天候的创意伙伴，帮您打破思维定式，探索意想不到的故事方向。",
-        "icon": "RiNextjsFill",
+        "icon": "RiLightbulbFlashLine",
         "image": {
           "src": "/imgs/features/story3.avif"
         }
@@ -116,7 +116,7 @@
       {
         "title": "智能角色与世界观构建",
         "description": "我们的AI不仅生成故事，更能帮您构建丰富的角色背景和世界观设定，确保故事的连贯性和深度。从角色性格到世界规则，让您的故事更加完整和专业。",
-        "icon": "RiCodeFill",
+        "icon": "RiUserStarLine",
         "image": {
           "src": "/imgs/features/story5.avif"
         }
@@ -126,7 +126,7 @@
   "usage": {
     "name": "usage",
     "title": "AI 故事生成器的工作原理",
-    "description": "AI 故事生成器依赖自然语言处理（NLP）来理解和生成文本。它们分析输入数据以识别语言模式，并使用这些信息创建连贯的叙述。机器学习算法使这些工具能够随着时间的推移而改进，从每次交互中学习，以产生越来越复杂的内容。",
+    "description": "多数故事工具只停留在单次提示词生成。这里的工作流覆盖从灵感到成稿的完整过程：先用提示词或类型预设确定方向，再用大纲整理结构，按选定的格式、篇幅、视角和基调完成正文，需要时继续续写。每个结果都实时流式生成，可在阅读视图中查看，并支持导出 PDF。",
     "image": {
       "src": "/imgs/features/1.png"
     },
@@ -157,18 +157,18 @@
     "items": [
       {
         "title": "创意写作",
-        "description": "作家可以使用 AI 故事生成器来克服写作障碍或探索新的故事想法。这些工具可以作为灵感来源，提供新鲜的视角和情节转折。",
-        "icon": "RiNextjsFill"
+        "description": "作家可以用 AI 故事生成器突破写作瓶颈或验证新点子。先用[角色背景生成器](/backstory-generator)勾勒主角，再写出开场场景，随后用[故事续写器](/story-continuer)延续草稿，同时保持文风与情节连贯。",
+        "icon": "RiQuillPenLine"
       },
       {
         "title": "营销和内容创作",
         "description": "营销人员和内容创作者可以利用 AI 故事生成器为博客、社交媒体和广告活动制作引人入胜的内容。快速生成独特故事的能力可以节省时间并提高生产力。",
-        "icon": "RiKey2Fill"
+        "icon": "RiMegaphoneLine"
       },
       {
         "title": "教育",
         "description": "在教育环境中，AI 故事生成器可以帮助教授创意写作和讲故事。学生可以使用这些工具来练习写作技能并探索不同的叙事技巧。",
-        "icon": "RiCloudy2Fill"
+        "icon": "RiGraduationCapLine"
       }
     ]
   },
@@ -322,11 +322,11 @@
       },
       {
         "title": "积分系统是如何工作的？",
-        "description": "我们的平台使用免费积分系统"
+        "description": "最快速模型免费且不限次数，不占用每日额度，也不消耗积分。Standard 与 Creative 两档模型则分别提供每日免费次数，无需注册即可使用；当日免费次数用完后，登录用户可使用积分继续生成：Standard 每次消耗 3 积分，Creative 每次消耗 5 积分，新注册账号赠送 50 积分。AI Write 长篇项目同样使用积分余额，按实际输入与输出 Token 数扣费。"
       },
       {
         "title": "这个 AI 故事生成器与其他的有什么不同？",
-        "description": "我们的平台提供：（1）三个针对不同需求的专业 Gemini 模型，（2）超过50种选项组合的全面自定义，（3）实时流式输出，（4）多语言支持，具有母语级别的写作质量，（5）内置专业写作指南的 AI 提示，（6）故事预设和灵感工具，（7）英语和中日韩语言的字数跟踪"
+        "description": "我们的差异在于完整的故事创作流程，而不只是一个输入框：先用故事灵感生成器或情节生成器确定方向，再用故事大纲生成器整理结构，在主故事生成器中完成正文，随后用故事续写器继续内容，或在 [AI Write 长篇写作工作台](/ai-write)中扩展章节，它会持续维护 Story Bible 与你的写作风格。你可以自定义格式、篇幅、类型、叙事视角、目标读者和基调，在阅读器中查看结果并导出 PDF；同时内置每日免费生成、多语言输出以及英文与中日韩字数统计。"
       }
     ]
   },
@@ -933,7 +933,7 @@
           }
         },
         {
-          "title": "ToolFame",
+          "title": "findly.tools",
           "url": "https://findly.tools/story-generator?utm_source=story-generator",
           "image": {
             "src": "https://findly.tools/badges/findly-tools-badge-light.svg",
@@ -954,14 +954,6 @@
           "image": {
             "src": "https://pitchwall.co/images/featured/pitchwall-light.png",
             "alt": "Featured on PitchWall"
-          }
-        },
-        {
-          "title": "Featured on DailyPings",
-          "url": "https://dailypings.com/p/ai-story-generator",
-          "image": {
-            "src": "https://dailypings.com/badge-light.svg",
-            "alt": "Featured on DailyPings"
           }
         },
         {

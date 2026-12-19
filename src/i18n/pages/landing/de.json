@@ -67,7 +67,7 @@
     "name": "introduce",
     "title": "Was ist ein KI-Geschichtengenerator",
     "label": "Einführung",
-    "description": "Die Welt des Geschichtenerzählens wurde durch Technologie revolutioniert, und KI-Geschichtengeneratoren stehen an der Spitze dieser Transformation. Diese innovativen Tools nutzen künstliche Intelligenz, um Erzählungen zu erstellen und bieten eine kreative Lösung für Autoren, Vermarkter und Content-Ersteller. Aber was genau ist ein KI-Geschichtengenerator und wie kann er Ihnen nützen? Ein KI-Geschichtengenerator ist eine Softwareanwendung, die Algorithmen und maschinelles Lernen verwendet, um Geschichten zu erstellen. Diese Geschichten können von einfachen Erzählungen bis zu komplexen Handlungen mit komplizierter Charakterentwicklung reichen. Durch die Verarbeitung riesiger Datenmengen, einschließlich Sprachmustern und Erzählstrukturen, können diese Generatoren einzigartige Inhalte basierend auf Benutzereingaben oder Aufforderungen erstellen.",
+    "description": "Ein KI-Geschichtengenerator verwandelt eine kurze Idee in eine strukturierte, lesbare Geschichte. Starten Sie mit einem Genre-Tool wie dem [Fantasy-Geschichtengenerator](/fantasy-generator) oder beschreiben Sie Ihre eigene Prämisse und lassen Sie die KI Charaktere, Konflikt und Ende darum aufbauen. Wenn Sie vor dem Schreiben Struktur brauchen, ordnen Sie Akte und Wendepunkte mit dem [Plot-Generator](/plot-generator) und öffnen Sie dann die Schreibwerkstatt, um Format, Länge, Genre, Perspektive, Zielgruppe und Ton zu wählen. Ergebnisse werden in Echtzeit gestreamt und lassen sich weiterschreiben, in der Leseansicht öffnen oder als PDF exportieren.",
     "image": {
       "src": "/imgs/features/story2.avif"
     },
@@ -100,7 +100,7 @@
       {
         "title": "Schreibblockaden durchbrechen, unbegrenzte Inspiration entfesseln",
         "description": "Wenn Sie auf eine Schreibblockade stoßen, liefert der KI-Geschichtengenerator den kreativen Funken, den Sie brauchen. Lassen Sie KI Ihr 24/7 kreativer Partner sein, der Ihnen hilft, gedankliche Blockaden zu überwinden und unerwartete Geschichtsrichtungen zu erkunden.",
-        "icon": "RiNextjsFill",
+        "icon": "RiLightbulbFlashLine",
         "image": {
           "src": "/imgs/features/story3.avif"
         }
@@ -116,7 +116,7 @@
       {
         "title": "Intelligenter Charakter- & Weltbau-Assistent",
         "description": "Unsere KI generiert nicht nur Geschichten – sie hilft Ihnen auch, reiche Charakterhintergründe und Weltelemente zu entwickeln und gewährleistet narrative Konsistenz und Tiefe in Ihrer kreativen Arbeit. Von Charakterpersönlichkeiten bis zu Weltregeln – machen Sie Ihre Geschichten vollständiger und professioneller.",
-        "icon": "RiCodeFill",
+        "icon": "RiUserStarLine",
         "image": {
           "src": "/imgs/features/story5.avif"
         }
@@ -126,7 +126,7 @@
   "usage": {
     "name": "usage",
     "title": "Wie KI-Geschichtengeneratoren funktionieren",
-    "description": "KI-Geschichtengeneratoren basieren auf der natürlichen Sprachverarbeitung (NLP), um Text zu verstehen und zu erzeugen. Sie analysieren Eingabedaten, um linguistische Muster zu identifizieren, und verwenden diese Informationen, um kohärente Erzählungen zu erstellen. Algorithmen des maschinellen Lernens ermöglichen es diesen Tools, sich im Laufe der Zeit zu verbessern und aus jeder Interaktion zu lernen, um zunehmend anspruchsvolle Inhalte zu produzieren.",
+    "description": "Die meisten Story-Tools enden bei einem einzelnen Prompt. Dieser Workflow führt von der Idee bis zum fertigen Entwurf: Beginnen Sie mit einem Prompt oder Genre-Preset, ordnen Sie die Struktur mit einer Outline, schreiben Sie die Geschichte mit dem gewählten Format, der Länge, Perspektive und dem Ton und schreiben Sie den Entwurf bei Bedarf weiter. Jedes Ergebnis wird live gestreamt, öffnet sich in der Leseansicht und kann als PDF exportiert werden.",
     "image": {
       "src": "/imgs/features/1.png"
     },
@@ -157,18 +157,18 @@
     "items": [
       {
         "title": "Kreatives Schreiben",
-        "description": "Autoren können KI-Geschichtengeneratoren verwenden, um Schreibblockaden zu überwinden oder neue Geschichtenideen zu erkunden. Diese Tools können als Inspirationsquelle dienen und neue Perspektiven und Handlungswendungen bieten.",
-        "icon": "RiNextjsFill"
+        "description": "Autoren nutzen KI-Geschichtengeneratoren, um Schreibblockaden zu überwinden oder neue Ideen zu testen. Skizzieren Sie eine Hauptfigur mit dem [Backstory-Generator](/backstory-generator), schreiben Sie eine Eröffnungsszene und erweitern Sie den Entwurf anschließend mit [Geschichte weiterschreiben](/story-continuer), damit Stimme und Handlung konsistent bleiben.",
+        "icon": "RiQuillPenLine"
       },
       {
         "title": "Marketing und Content-Erstellung",
         "description": "Vermarkter und Content-Ersteller können KI-Geschichtengeneratoren nutzen, um ansprechende Inhalte für Blogs, soziale Medien und Werbekampagnen zu produzieren. Die Fähigkeit, schnell einzigartige Geschichten zu generieren, kann Zeit sparen und die Produktivität steigern.",
-        "icon": "RiKey2Fill"
+        "icon": "RiMegaphoneLine"
       },
       {
         "title": "Bildung",
         "description": "In Bildungsumgebungen können KI-Geschichtengeneratoren beim Unterrichten von kreativem Schreiben und Geschichtenerzählen helfen. Studenten können diese Tools verwenden, um Schreibfähigkeiten zu üben und verschiedene Erzähltechniken zu erkunden.",
-        "icon": "RiCloudy2Fill"
+        "icon": "RiGraduationCapLine"
       }
     ]
   },
@@ -322,11 +322,11 @@
       },
       {
         "title": "Wie funktioniert das Guthabensystem?",
-        "description": "Unsere Plattform verwendet ein kostenloses Guthabensystem, bei dem die Geschichtengenerierung Guthaben von Ihrem Konto verbraucht."
+        "description": "Das schnellste Modell ist kostenlos und unbegrenzt – ohne Tageslimit und ohne Guthaben. Für die Stufen Standard und Creative erhält jeder Besucher tägliche kostenlose Generierungen ohne Konto; sind diese aufgebraucht, können angemeldete Nutzer mit Guthaben weitergenerieren (Standard 3 Guthaben, Creative 5 Guthaben pro Generierung), und neue Konten starten mit 50 kostenlosen Guthaben. Längere Projekte in AI Write nutzen dasselbe Guthaben und werden nach tatsächlichen Eingabe- und Ausgabe-Tokens abgerechnet."
       },
       {
         "title": "Was macht diesen KI-Geschichtengenerator anders als andere?",
-        "description": "Unsere Plattform bietet: (1) Drei spezialisierte Gemini-Modelle für unterschiedliche Bedürfnisse, (2) Umfassende Anpassung mit 50+ Optionskombinationen, (3) Echtzeit-Streaming-Ausgabe, (4) Mehrsprachige Unterstützung mit muttersprachlicher Schreibqualität, (5) Professionelle Schreibrichtlinien, die in KI-Eingaben integriert sind, (6) Geschichtenvorlagen und Inspirationstools, (7) Wortzählung für Englisch und CJK-Sprachen"
+        "description": "Unser Unterschied ist der durchgängige Story-Workflow statt eines einzelnen Textfelds: Starten Sie mit Story-Prompt-Generator oder Plot-Generator, ordnen Sie die Struktur mit dem Story-Outline-Generator, schreiben Sie den Entwurf im Haupt-Geschichtengenerator und erweitern Sie ihn mit Geschichte weiterschreiben oder in der [AI Write Workbench](/ai-write), die Story Bible und Schreibstil fortführt. Sie können Format, Länge, Genre, Perspektive, Zielgruppe und Ton anpassen, das Ergebnis in der Leseansicht prüfen und als PDF exportieren – inklusive kostenloser Tagesgenerierungen, mehrsprachiger Ausgabe und genauer Wortzählung für Englisch und CJK."
       }
     ]
   },
@@ -933,7 +933,7 @@
           }
         },
         {
-          "title": "ToolFame",
+          "title": "findly.tools",
           "url": "https://findly.tools/story-generator?utm_source=story-generator",
           "image": {
             "src": "https://findly.tools/badges/findly-tools-badge-light.svg",
@@ -954,14 +954,6 @@
           "image": {
             "src": "https://pitchwall.co/images/featured/pitchwall-light.png",
             "alt": "Featured on PitchWall"
-          }
-        },
-        {
-          "title": "Featured on DailyPings",
-          "url": "https://dailypings.com/p/ai-story-generator",
-          "image": {
-            "src": "https://dailypings.com/badge-light.svg",
-            "alt": "Featured on DailyPings"
           }
         },
         {

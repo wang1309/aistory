@@ -3,6 +3,7 @@
 import { Section as SectionType } from "@/types/blocks/section";
 import { getAccent, type AccentColor } from "./accent";
 import SectionHeader from "./section-header";
+import RichText from "./rich-text";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -65,7 +66,9 @@ export default function FAQ({ section, accent = "orange" }: Props) {
                   >
                     <div className="overflow-hidden">
                       <div className="pb-5 pr-8 sm:pl-9">
-                        <p className="text-[13.5px] leading-[1.75] text-muted-foreground">{item.description}</p>
+                        <p className="text-[13.5px] leading-[1.75] text-muted-foreground">
+                          <RichText text={item.description ?? ""} />
+                        </p>
                       </div>
                     </div>
                   </div>

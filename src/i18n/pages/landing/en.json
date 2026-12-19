@@ -67,7 +67,7 @@
     "name": "introduce",
     "title": "What is An **AI Story Generator**",
     "label": "Introduce",
-    "description": "The world of storytelling has been revolutionized by technology, and AI story generators are at the forefront of this transformation. These innovative tools use artificial intelligence to craft narratives, offering a creative solution for writers, marketers, and content creators. But what exactly is an AI story generator, and how can it benefit you? An AI story generator is a software application that uses algorithms and machine learning to produce stories. These stories can range from simple narratives to complex plots with intricate character development. By processing a vast array of data, including language patterns and narrative structures, these generators can create unique content based on user inputs or prompts.",
+    "description": "An AI story generator turns a short idea into a structured, readable story. Start with a genre-specific tool such as the [fantasy story generator](/fantasy-generator), or describe your own premise and let the AI build characters, conflict, and an ending around it. If you need structure before drafting, use the [plot generator](/plot-generator) to map acts and turning points, then open the story workbench to choose format, length, genre, perspective, audience, and tone. Results stream in real time and can be continued, read in reader view, or exported as a PDF.",
     "image": {
       "src": "/imgs/features/story2.avif"
     },
@@ -100,7 +100,7 @@
       {
         "title": "Break Through Writer's Block, Spark Unlimited Inspiration",
         "description": "When you hit writer's block, AI story generators provide that creative spark you need. Let AI be your 24/7 creative partner, helping you break through mental blocks and explore unexpected story directions.",
-        "icon": "RiNextjsFill",
+        "icon": "RiLightbulbFlashLine",
         "image": {
           "src": "/imgs/features/story3.avif"
         }
@@ -116,7 +116,7 @@
       {
         "title": "Smart Character & World-Building Assistant",
         "description": "Our AI doesn't just generate stories – it helps you build rich character backgrounds and world-building elements, ensuring narrative consistency and depth throughout your creative work. From character personalities to world rules, make your stories more complete and professional.",
-        "icon": "RiCodeFill",
+        "icon": "RiUserStarLine",
         "image": {
           "src": "/imgs/features/story5.avif"
         }
@@ -126,7 +126,7 @@
   "usage": {
     "name": "usage",
     "title": "How **AI Story Generators** Work",
-    "description": "AI story generators rely on natural language processing (NLP) to understand and produce text. They analyze input data to identify linguistic patterns and use this information to create coherent narratives. Machine learning algorithms enable these tools to improve over time, learning from each interaction to produce increasingly sophisticated content.",
+    "description": "Most story generators stop at a single prompt. This workflow takes you from idea to finished draft: start with a prompt or genre preset, shape the structure with an outline, write the story with your chosen format, length, perspective, and tone, then continue the draft if you want more. Every result streams live, opens in reader view, and can be exported as a PDF.",
     "image": {
       "src": "/imgs/features/1.png"
     },
@@ -157,18 +157,18 @@
     "items": [
       {
         "title": "Creative Writing",
-        "description": "Writers can use AI story generators to overcome writer's block or explore new story ideas. These tools can serve as a source of inspiration, providing fresh perspectives and plot twists.",
-        "icon": "RiNextjsFill"
+        "description": "Writers use AI story generators to break through writer's block or test new ideas. Sketch a protagonist with the [character backstory generator](/backstory-generator), draft an opening scene, then use the [story continuer](/story-continuer) to extend a draft while keeping the voice and plot consistent.",
+        "icon": "RiQuillPenLine"
       },
       {
         "title": "Marketing and Content Creation",
         "description": "Marketers and content creators can leverage AI story generators to produce engaging content for blogs, social media, and advertising campaigns. The ability to quickly generate unique stories can save time and enhance productivity.",
-        "icon": "RiKey2Fill"
+        "icon": "RiMegaphoneLine"
       },
       {
         "title": "Education",
         "description": "In educational settings, AI story generators can aid in teaching creative writing and storytelling. Students can use these tools to practice writing skills and explore different narrative techniques.",
-        "icon": "RiCloudy2Fill"
+        "icon": "RiGraduationCapLine"
       }
     ]
   },
@@ -322,11 +322,11 @@
       },
       {
         "title": "How does the credit system work?",
-        "description": "Our platform uses a free credit system where story generation consumes credits from your account. "
+        "description": "The Fastest model is free and unlimited — no daily cap and no credits. For the Standard and Creative tiers, every visitor gets separate free daily generations without an account; after those are used up, signed-in users continue with credits (Standard 3 credits, Creative 5 credits per generation), and new accounts start with 50 free credits. Longer projects in AI Write use the same credit balance, deducted by actual input and output tokens."
       },
       {
         "title": "What makes this AI Story Generator different from others?",
-        "description": "Our platform offers: (1) Three specialized Gemini models for different needs, (2) Comprehensive customization with 50+ option combinations, (3) Real-time streaming output, (4) Multi-language support with native-quality writing, (5)Professional writing guidelines built into AI prompts, (6) Story presets and inspiration tools, (7) Word count tracking for both English and CJK languages"
+        "description": "Our difference is the end-to-end story workflow, not just a single text box: start with the Story Prompt Generator or Plot Generator, shape the structure with the Story Outline Generator, write the draft in the main AI Story Generator, then continue it with Story Continuer or expand long-form chapters in the [AI Write workbench](/ai-write), which keeps a Story Bible and your writing style. You can customize format, length, genre, perspective, audience, and tone, read the result in reader view, and export it as a PDF — with free daily generations, multi-language output, and accurate English/CJK word counts built in."
       }
     ]
   },
@@ -933,7 +933,7 @@
           }
         },
         {
-          "title": "ToolFame",
+          "title": "findly.tools",
           "url": "https://findly.tools/story-generator?utm_source=story-generator",
           "image": {
             "src": "https://findly.tools/badges/findly-tools-badge-light.svg",
@@ -962,14 +962,6 @@
           "image": {
             "src": "https://pitchwall.co/images/featured/pitchwall-light.png",
             "alt": "Featured on PitchWall"
-          }
-        },
-        {
-          "title": "Featured on DailyPings",
-          "url": "https://dailypings.com/p/ai-story-generator",
-          "image": {
-            "src": "https://dailypings.com/badge-light.svg",
-            "alt": "Featured on DailyPings"
           }
         },
         {

@@ -3,6 +3,7 @@ import { Section as SectionType } from "@/types/blocks/section";
 import { getAccent, type AccentColor } from "./accent";
 import Icon from "@/components/icon";
 import SectionHeader from "./section-header";
+import RichText from "./rich-text";
 
 interface Props {
   section: SectionType;
@@ -21,7 +22,9 @@ export default function FeatureIntro({ section, accent = "orange" }: Props) {
       className="max-w-xl space-y-4 font-serif text-[17px] leading-[1.8] text-muted-foreground [&>p:first-of-type]:first-letter:float-left [&>p:first-of-type]:first-letter:mr-3 [&>p:first-of-type]:first-letter:mt-1.5 [&>p:first-of-type]:first-letter:font-display [&>p:first-of-type]:first-letter:text-[3.25rem] [&>p:first-of-type]:first-letter:font-normal [&>p:first-of-type]:first-letter:leading-[0.85] [&>p:first-of-type]:first-letter:text-accent-copper"
     >
       {section.description.split("\n\n").map((para, i) => (
-        <p key={i}>{para}</p>
+        <p key={i}>
+          <RichText text={para} />
+        </p>
       ))}
     </div>
   ) : null;
@@ -78,7 +81,7 @@ export default function FeatureIntro({ section, accent = "orange" }: Props) {
               </p>
               {item.description && (
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-                  {item.description}
+                  <RichText text={item.description} />
                 </p>
               )}
             </li>

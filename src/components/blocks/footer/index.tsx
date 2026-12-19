@@ -91,6 +91,7 @@ export default function Footer({ footer }: { footer: FooterType }) {
                       <a
                         href={item.url || ""}
                         target={item.target}
+                        rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
                         aria-label={item.title || item.icon}
                         className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-accent-copper/60 hover:text-accent-copper"
                       >
@@ -167,22 +168,14 @@ export default function Footer({ footer }: { footer: FooterType }) {
                   {footer.friendshipLinks.title}
                 </h3>
               )}
-              {/* 文本外链常驻，保证第三方抓取可见 */}
-              <div className="sr-only">
-                {footer.friendshipLinks.items.map((link, i) => (
-                  <a key={i} href={link.url} target={link.target || "_blank"} rel="noopener noreferrer">
-                    {link.title || link.image?.alt || link.url}
-                  </a>
-                ))}
-              </div>
-              {/* 图片徽章仍使用 lazy，减少带宽 */}
+              {/* 图片徽章仍使用 lazy，减少带宽；外链为交换/目录徽章，统一 nofollow */}
               <div className="flex flex-wrap items-center justify-center gap-6 lg:gap-8">
                 {footer.friendshipLinks.items.map((link, i) => (
                   <a
                     key={i}
                     href={link.url}
                     target={link.target || "_blank"}
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     className="transition-opacity hover:opacity-80"
                     title={link.title}
                   >

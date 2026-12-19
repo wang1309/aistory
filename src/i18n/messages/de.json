@@ -284,7 +284,8 @@
     "words": "Wörter",
     "create_title": "Erstelle deine eigene Geschichte",
     "create_description": "Generiere einzigartige, kreative Geschichten mit KI in Sekunden. Probiere verschiedene Genres, Längen und Stile!",
-    "start_creating": "Jetzt erstellen"
+    "start_creating": "Jetzt erstellen",
+    "genre_cta": "Eigene Geschichte mit {tool} erstellen"
   },
   "changelog": {
     "title": "Änderungsprotokoll",
@@ -303,8 +304,8 @@
     "default_alt_text": "Funktionsbild"
   },
   "ai_tools": {
-    "section_title_home": "AI-Schreibwerkzeuge",
-    "section_description_home": "Entdecken Sie alle KI-Schreibfunktionen an einem Ort – von Geschichten über Titel bis hin zu Fanfiction, Handlungen und Gedichten.",
+    "section_title_home": "Werkzeuge für **KI-Geschichten**",
+    "section_description_home": "Erstellen Sie komplette Geschichten – von Genre-Storys über Handlung und Fortsetzung bis hin zu Charakteren, Fanfiction, Comics und Gutenachtgeschichten – mit unserem kostenlosen KI-Geschichtengenerator.",
     "section_title_hub": "Sammlung der AI-Schreibwerkzeuge",
     "menu_title": "Finde das richtige Tool für den nächsten Satz.",
     "section_description_hub": "Durchsuchen Sie alle AI-Schreibwerkzeuge dieser Seite und springen Sie direkt zu dem Feature, das am besten zu Ihrem Schreibszenario passt.",

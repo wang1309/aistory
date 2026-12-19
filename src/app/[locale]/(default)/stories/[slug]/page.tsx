@@ -6,14 +6,44 @@ import { Button } from "@/components/ui/button";
 import Icon from "@/components/icon";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { locales } from "@/i18n/locale";
 
 type Props = {
   params: Promise<{ slug: string; locale: string }>;
 };
 
+const STORY_GENRE_GENERATORS: Record<
+  string,
+  { href: string; nameKey: string }
+> = {
+  "fantasy-quest-dragon-mountain": {
+    href: "/fantasy-generator",
+    nameKey: "ai_tools.tools.fantasy_generator.name",
+  },
+  "scifi-thriller-europa-signal": {
+    href: "/sci-fi-story-generator",
+    nameKey: "ai_tools.tools.sci_fi_story_generator.name",
+  },
+  "romance-coffee-midnight": {
+    href: "/romance-story-generator",
+    nameKey: "ai_tools.tools.romance_story_generator.name",
+  },
+  "mystery-vanishing-painter": {
+    href: "/mystery-story-generator",
+    nameKey: "ai_tools.tools.mystery_story_generator.name",
+  },
+  "horror-mirror-room-42": {
+    href: "/horror-story-generator",
+    nameKey: "ai_tools.tools.horror_story_generator.name",
+  },
+  "kids-story-lunas-star-garden": {
+    href: "/bedtime-story-generator",
+    nameKey: "ai_tools.tools.bedtime_story_generator.name",
+  },
+};
+
 // Generate static params for all stories in all locales
 export async function generateStaticParams() {
-  const locales = ['en', 'zh', 'ja', 'ko', 'de'];
   const slugs = getAllStorySlugs();
 
   return locales.flatMap((locale) =>
@@ -55,17 +85,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StoryPage({ params }: Props) {
   const { slug, locale } = await params;
   const story = getStoryBySlug(slug, locale);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
+  const localePrefix = locale === "en" ? "" : `/${locale}`;
 
   if (!story) {
     notFound();
   }
 
+  const genreGenerator = STORY_GENRE_GENERATORS[slug];
+
   return (
     <div className="container py-12">
       <div className="max-w-4xl mx-auto">
         {/* Back button */}
-        <Link href={`/${locale}`}>
+        <Link href={localePrefix || "/"}>
           <Button variant="ghost" className="mb-6">
             <Icon name="RiArrowLeftLine" className="size-4 mr-2" />
             {t('story_page.back_to_home')}
@@ -134,12 +167,28 @@ export default async function StoryPage({ params }: Props) {
           <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
             {t('story_page.create_description')}
           </p>
-          <Link href={`/${locale}/#craft_story`}>
-            <Button size="lg" className="rounded-full">
-              <Icon name="RiMagicLine" className="size-5 mr-2" />
-              {t('story_page.start_creating')}
-            </Button>
-          </Link>
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href={`${localePrefix}/#craft_story`}>
+              <Button size="lg" className="rounded-full">
+                <Icon name="RiMagicLine" className="size-5 mr-2" />
+                {t('story_page.start_creating')}
+              </Button>
+            </Link>
+            {genreGenerator && (
+              <Link href={`${localePrefix}${genreGenerator.href}`}>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-auto min-h-10 whitespace-normal rounded-full py-2.5 text-center"
+                >
+                  <Icon name="RiQuillPenLine" className="size-5 mr-2" />
+                  {t('story_page.genre_cta', {
+                    tool: t(genreGenerator.nameKey),
+                  })}
+                </Button>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </div>

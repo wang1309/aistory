@@ -40,6 +40,11 @@ interface AnimatedToolsGridProps {
    * compact: 无图紧凑卡(首页用,零图片请求)。
    */
   variant?: ToolCardVariant;
+  /**
+   * 是否启用滚动入场动画。默认 true;
+   * 需要常驻 SSR 且用 hidden 切换显隐的面板传 false,避免隐藏期间 whileInView 不触发。
+   */
+  animateIn?: boolean;
 }
 
 export function AnimatedToolsGrid({
@@ -47,6 +52,7 @@ export function AnimatedToolsGrid({
   accent = "orange",
   className,
   variant = "media",
+  animateIn = true,
 }: AnimatedToolsGridProps) {
   return (
     <div
@@ -57,27 +63,27 @@ export function AnimatedToolsGrid({
         className ?? "mt-16"
       )}
     >
-      {tools.map((tool, i) => (
-        <motion.div
-          key={tool.slug}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.55, delay: Math.min(i, 5) * 0.07, ease: [0.32, 0.72, 0, 1] }}
-        >
-          {variant === "compact" ? (
-            <CompactToolCard
-              tool={tool}
-              accent={accent}
-            />
+      {tools.map((tool, i) => {
+        const card =
+          variant === "compact" ? (
+            <CompactToolCard tool={tool} accent={accent} />
           ) : (
-            <ToolCard
-              tool={tool}
-              accent={accent}
-            />
-          )}
-        </motion.div>
-      ))}
+            <ToolCard tool={tool} accent={accent} />
+          );
+        return animateIn ? (
+          <motion.div
+            key={tool.slug}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.55, delay: Math.min(i, 5) * 0.07, ease: [0.32, 0.72, 0, 1] }}
+          >
+            {card}
+          </motion.div>
+        ) : (
+          <div key={tool.slug}>{card}</div>
+        );
+      })}
     </div>
   );
 }

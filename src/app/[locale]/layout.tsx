@@ -131,7 +131,6 @@ export default async function LocaleLayout({
   // 同上:静态渲染下 getMessages() 须显式传 locale,否则 client 侧翻译整体回落英文
   const messages = await getMessages({ locale });
   const googleAdsenseCode = process.env.NEXT_PUBLIC_GOOGLE_ADCODE || "";
-  const webUrl = process.env.NEXT_PUBLIC_WEB_URL || "https://storiesgenerator.org";
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || "";
 
   return (
@@ -152,31 +151,6 @@ export default async function LocaleLayout({
           paddingRight: "env(safe-area-inset-right)",
         }}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "Organization",
-                  "@id": `${webUrl}/#organization`,
-                  name: "AI Story",
-                  url: webUrl,
-                  logo: `${webUrl}/logo.avif`,
-                },
-                {
-                  "@type": "WebSite",
-                  "@id": `${webUrl}/#website`,
-                  url: webUrl,
-                  name: "AI Story",
-                  inLanguage: locale,
-                  publisher: { "@id": `${webUrl}/#organization` },
-                },
-              ],
-            }),
-          }}
-        />
         {clarityId && (
           <Script
             id="microsoft-clarity"

@@ -284,7 +284,8 @@
     "words": "단어",
     "create_title": "나만의 이야기 만들기",
     "create_description": "AI로 몇 초 안에 독특하고 창의적인 이야기를 생성하세요. 다양한 장르, 길이, 스타일을 시도해보세요!",
-    "start_creating": "시작하기"
+    "start_creating": "시작하기",
+    "genre_cta": "{tool}로 같은 장르 이야기 만들기"
   },
   "changelog": {
     "title": "변경 로그",
@@ -303,8 +304,8 @@
     "default_alt_text": "기능 이미지"
   },
   "ai_tools": {
-    "section_title_home": "AI 글쓰기 기능 모음",
-    "section_description_home": "스토리 생성부터 제목, 팬픽, 플롯, 시까지 모든 AI 글쓰기 기능을 한 번에 확인하세요.",
+    "section_title_home": "**AI 스토리** 제작 도구",
+    "section_description_home": "장르별 스토리 생성부터 플롯과 개요, 이야기 이어쓰기, 캐릭터 백스토리, 팬픽, 만화, 취침 이야기까지 — 무료 AI 스토리 생성기로 아이디어를 완성된 이야기로 만들어 보세요.",
     "section_title_hub": "AI 글쓰기 도구 모음",
     "menu_title": "다음 문장에 맞는 도구를 찾아보세요.",
     "section_description_hub": "사이트의 모든 AI 글쓰기 도구를 한눈에 보고, 글쓰기 상황에 맞는 기능으로 바로 이동할 수 있습니다.",

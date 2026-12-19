@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import nextDynamic from "next/dynamic";
 import { getLandingPage } from "@/services/page";
-import { HOME_STORY_TABS } from "@/services/tools";
+import { HOME_STORY_TABS, getToolsBySlugs } from "@/services/tools";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/lib/seo";
 // Shared section components (same as comic-generator page)
@@ -15,6 +15,15 @@ import Hero from "@/components/blocks/hero";
 
 export const revalidate = 3600; // 1 hour
 export const dynamic = "force-static";
+
+const SCHEMA_LOCALE_MAP: Record<string, string> = {
+  en: "en-US",
+  zh: "zh-CN",
+  de: "de-DE",
+  ko: "ko-KR",
+  ja: "ja-JP",
+  ru: "ru-RU",
+};
 
 // Dynamic imports for non-critical components
 const StoryGenerate = nextDynamic(() => import("@/components/blocks/story-generate"), {
@@ -112,18 +121,107 @@ export default async function LandingPage({
   const page = await getLandingPage(locale);
   const t = await getTranslations({ locale });
 
-  const webUrl = process.env.NEXT_PUBLIC_WEB_URL || "https://storiesgenerator.org";
-  const currentUrl = locale === "en" ? webUrl : `${webUrl}/${locale}`;
+  const webUrl = (process.env.NEXT_PUBLIC_WEB_URL || "https://storiesgenerator.org").replace(/\/$/, "");
+  const localePrefix = locale === "en" ? "" : `/${locale}`;
+  const currentUrl = `${webUrl}${localePrefix}`;
+  const toAbsoluteUrl = (path: string) =>
+    `${webUrl}${localePrefix}${path === "/" ? "" : path}`;
+  const schemaLocale = SCHEMA_LOCALE_MAP[locale] ?? "en-US";
 
-  const breadcrumbSchema = {
+  const siteName = t("metadata.siteName");
+  const organizationId = `${webUrl}/#organization`;
+  const websiteId = `${webUrl}/#website`;
+
+  const sameAs = (page.footer?.social?.items ?? [])
+    .map((item) => item.url)
+    .filter((url): url is string => Boolean(url && /^https?:\/\//.test(url)));
+
+  const featureList = HOME_STORY_TABS.map((tab) => {
+    const names = getToolsBySlugs(tab.slugs).map((tool) => t(tool.nameKey));
+    return `${t(tab.labelKey)}: ${names.join(", ")}`;
+  });
+
+  const coreStoryTools = getToolsBySlugs(
+    HOME_STORY_TABS.flatMap((tab) => tab.slugs)
+  );
+  const storyToolsTitle = t("ai_tools.section_title_home").replace(/\*\*/g, "");
+  const itemListElement = coreStoryTools.map((tool, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: t(tool.nameKey),
+    url: toAbsoluteUrl(tool.href),
+  }));
+
+  const faqEntities = (page.faq?.items ?? []).flatMap((item) =>
+    item.title && item.description
+      ? [
+          {
+            "@type": "Question",
+            name: item.title,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.description,
+            },
+          },
+        ]
+      : []
+  );
+
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+    "@graph": [
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: currentUrl,
+        "@type": "Organization",
+        "@id": organizationId,
+        name: siteName,
+        url: webUrl,
+        logo: `${webUrl}/logo.avif`,
+        sameAs,
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: webUrl,
+        name: siteName,
+        inLanguage: schemaLocale,
+        publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${currentUrl}#webapplication`,
+        name: siteName,
+        description: t("metadata.description"),
+        url: currentUrl,
+        applicationCategory: "CreativeWritingApplication",
+        operatingSystem: "Any",
+        inLanguage: schemaLocale,
+        isPartOf: { "@id": websiteId },
+        publisher: { "@id": organizationId },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        featureList,
+      },
+      ...(page.faq && !page.faq.disabled && faqEntities.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${currentUrl}#faq`,
+              inLanguage: schemaLocale,
+              mainEntity: faqEntities,
+            },
+          ]
+        : []),
+      {
+        "@type": "ItemList",
+        "@id": `${currentUrl}#story-tools`,
+        name: storyToolsTitle,
+        description: t("ai_tools.section_description_home"),
+        numberOfItems: itemListElement.length,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        itemListElement,
       },
     ],
   };
@@ -132,7 +230,9 @@ export default async function LandingPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
       {/* New visitor guide is intentionally disabled until it is enabled again. */}
       {page.hero && <Hero hero={page.hero} />}

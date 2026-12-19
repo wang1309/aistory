@@ -287,7 +287,8 @@
     "words": "words",
     "create_title": "Create Your Own Story",
     "create_description": "Generate unique, creative stories with AI in seconds. Try different genres, lengths, and styles!",
-    "start_creating": "Start Creating"
+    "start_creating": "Start Creating",
+    "genre_cta": "Generate your own story with {tool}"
   },
   "changelog": {
     "title": "Changelog",
@@ -306,8 +307,8 @@
     "default_alt_text": "Feature image"
   },
   "ai_tools": {
-    "section_title_home": "AI Writing Tools",
-    "section_description_home": "Discover all AI writing features in one place – from story generation to titles, fanfic, plots and poems.",
+    "section_title_home": "**AI Story** Creation Tools",
+    "section_description_home": "Build a complete story from first idea to final draft — generate genre stories, outline plots, continue where you left off, and create characters, fanfic, comics, and bedtime tales with our free AI story generator.",
     "section_title_hub": "AI Writing Tools Collection",
     "menu_title": "Find the right tool for the next sentence.",
     "section_description_hub": "Browse all AI writing tools on this site and jump directly into the feature that best matches your writing scenario.",

@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { getLandingPage } from '@/services/page'
 
 interface StructuredDataProps {
   locale: string
@@ -6,7 +7,7 @@ interface StructuredDataProps {
 }
 
 export default async function StructuredData({ locale, type }: StructuredDataProps) {
-  const t = await getTranslations()
+  const t = await getTranslations({ locale })
   const webUrl = process.env.NEXT_PUBLIC_WEB_URL || "https://storiesgenerator.org"
   const canonicalUrl = `${webUrl}${locale === "en" ? "" : `/${locale}`}`
 
@@ -34,35 +35,33 @@ export default async function StructuredData({ locale, type }: StructuredDataPro
         priceCurrency: "USD",
         availability: "https://schema.org/InStock"
       },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        ratingCount: "1250",
-        bestRating: "5",
-        worstRating: "1"
-      },
       creator: {
         "@type": "Organization",
-        name: "AI Story Generator",
+        name: t("metadata.siteName"),
         url: webUrl
-      },
-      datePublished: "2024-01-01",
-      dateModified: new Date().toISOString().split('T')[0]
+      }
     }
   } else if (type === 'FAQPage') {
-    const faqs = t.raw("structured_data_faq") as Array<{ question: string; answer: string }>
+    const page = await getLandingPage(locale)
+    const faqs = (page.faq?.items ?? []).flatMap((item) =>
+      item.title && item.description
+        ? [
+            {
+              "@type": "Question",
+              name: item.title,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: item.description
+              }
+            }
+          ]
+        : []
+    )
 
     structuredData = {
       ...baseStructuredData,
       "@type": "FAQPage",
-      mainEntity: faqs.map(faq => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer
-        }
-      }))
+      mainEntity: faqs
     }
   }
 

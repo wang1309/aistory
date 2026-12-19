@@ -287,7 +287,8 @@
     "words": "字",
     "create_title": "创建你自己的故事",
     "create_description": "使用AI在几秒钟内生成独特、创意的故事。尝试不同的类型、长度和风格!",
-    "start_creating": "开始创作"
+    "start_creating": "开始创作",
+    "genre_cta": "用{tool}创作同款故事"
   },
   "changelog": {
     "title": "更新日志",
@@ -306,8 +307,8 @@
     "default_alt_text": "功能图片"
   },
   "ai_tools": {
-    "section_title_home": "AI 写作功能合集",
-    "section_description_home": "在一个模块中浏览本站所有 AI 写作功能，从故事生成到书名、同人文、情节与诗歌，一键直达。",
+    "section_title_home": "**AI 故事**创作工具",
+    "section_description_home": "从灵感开始生成奇幻、科幻、悬疑、言情等类型故事，梳理情节与大纲、续写故事，还能创作角色背景、同人文、漫画和睡前故事——一站式免费 AI 故事生成器。",
     "section_title_hub": "AI 写作工具大全",
     "menu_title": "为下一句话，找到合适的工具。",
     "section_description_hub": "在这里集中查看并使用所有与 AI 写作相关的功能，根据你的创作场景快速跳转到对应工具。",

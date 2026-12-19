@@ -105,15 +105,22 @@ export function ToolsExplorer({
     return counts;
   }, [tools, groupedChips]);
 
+  // curatedTabs 模式下每个 Tab 的面板都常驻渲染(非激活面板用 hidden 隐藏),
+  // 确保所有工具链接都进入 SSR HTML,不依赖客户端点击 Tab 后才挂载。
+  const curatedPanels = useMemo(() => {
+    if (!curatedTabs?.length) return [];
+    const bySlug = new Map(tools.map((tool) => [tool.slug, tool]));
+    return curatedTabs
+      .map((tab) => ({
+        id: tab.id,
+        tools: tab.slugs
+          .map((slug) => bySlug.get(slug))
+          .filter((tool): tool is ToolCardData => Boolean(tool)),
+      }))
+      .filter((panel) => panel.tools.length > 0);
+  }, [curatedTabs, tools]);
+
   const filteredTools = useMemo(() => {
-    if (curatedTabs?.length) {
-      const activeTab = curatedTabs.find((tab) => tab.id === activeCategory);
-      if (!activeTab) return tools;
-      const bySlug = new Map(tools.map((tool) => [tool.slug, tool]));
-      return activeTab.slugs
-        .map((slug) => bySlug.get(slug))
-        .filter((tool): tool is ToolCardData => Boolean(tool));
-    }
     const q = query.trim().toLowerCase();
     return tools.filter((tool) => {
       if (
@@ -128,7 +135,7 @@ export function ToolsExplorer({
       }
       return true;
     });
-  }, [tools, query, activeCategory, groupedChips, curatedTabs]);
+  }, [tools, query, activeCategory, groupedChips]);
 
   return (
     <div className="mt-10">
@@ -148,6 +155,7 @@ export function ToolsExplorer({
           labelFor={(key) => t(key)}
           onSelect={setSelectedId}
           showCounts={!isCurated}
+          idPrefix={isCurated ? "home-story" : undefined}
         />
       )}
 
@@ -182,28 +190,49 @@ export function ToolsExplorer({
         </div>
       )}
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`${activeCategory}-${query.trim()}`}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
-        >
-          {filteredTools.length > 0 ? (
-            <AnimatedToolsGrid tools={filteredTools} accent={accent} variant={variant} />
-          ) : (
-            <EmptyState
-              message={t("ai_tools.no_results")}
-              onReset={() => {
-                setQuery("");
-                setSelectedId(fallbackTabId);
-              }}
-              resetLabel={t("ai_tools.clear_filters")}
-            />
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {isCurated ? (
+        <div className="relative">
+          {curatedPanels.map((panel) => (
+            <div
+              key={panel.id}
+              id={`home-story-panel-${panel.id}`}
+              role="tabpanel"
+              aria-labelledby={`home-story-tab-${panel.id}`}
+              hidden={panel.id !== activeCategory}
+            >
+              <AnimatedToolsGrid
+                tools={panel.tools}
+                accent={accent}
+                variant={variant}
+                animateIn={false}
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${activeCategory}-${query.trim()}`}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
+          >
+            {filteredTools.length > 0 ? (
+              <AnimatedToolsGrid tools={filteredTools} accent={accent} variant={variant} />
+            ) : (
+              <EmptyState
+                message={t("ai_tools.no_results")}
+                onReset={() => {
+                  setQuery("");
+                  setSelectedId(fallbackTabId);
+                }}
+                resetLabel={t("ai_tools.clear_filters")}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      )}
 
       {/* Hub entry: standalone centered button below the grid */}
       <div className="mt-10 flex justify-center">
@@ -311,6 +340,7 @@ function CategoryTabs({
   labelFor,
   onSelect,
   showCounts = true,
+  idPrefix,
 }: {
   tabs: { id: string; labelKey: string }[];
   activeId: string;
@@ -318,6 +348,8 @@ function CategoryTabs({
   labelFor: (labelKey: string) => string;
   onSelect: (id: string) => void;
   showCounts?: boolean;
+  /** 传入后为 tab 与对应 panel 生成关联 id(aria-controls / aria-labelledby)。 */
+  idPrefix?: string;
 }) {
   return (
     <div className="mt-5 flex justify-center">
@@ -335,7 +367,9 @@ function CategoryTabs({
                 key={tab.id}
                 type="button"
                 role="tab"
+                id={idPrefix ? `${idPrefix}-tab-${tab.id}` : undefined}
                 aria-selected={isActive}
+                aria-controls={idPrefix ? `${idPrefix}-panel-${tab.id}` : undefined}
                 onClick={() => onSelect(tab.id)}
                 className={cn(
                   "group relative inline-flex shrink-0 items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors duration-300 sm:px-4 sm:text-[12px]",

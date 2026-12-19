@@ -147,6 +147,8 @@ function LinkList({
         // next-intl Link 会给非默认语言加 locale 前缀(/de/llms.txt → 404)。
         const isFileHref =
           !!item.url && /^\/[^/]+\.[^/]+$/.test(item.url);
+        // Footer 中的站外链接(如 Friend 友链)按交换链接处理,统一 nofollow。
+        const isExternal = !!item.url && /^https?:\/\//.test(item.url);
         return (
           <li key={i} className="transition-colors hover:text-accent-copper">
             {isFileHref ? (
@@ -160,6 +162,7 @@ function LinkList({
               <Link
                 href={item.url || ""}
                 target={item.target}
+                rel={isExternal ? "noopener noreferrer nofollow" : undefined}
                 className="[overflow-wrap:anywhere]"
               >
                 {item.title}

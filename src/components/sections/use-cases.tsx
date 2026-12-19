@@ -2,6 +2,7 @@ import { Section as SectionType } from "@/types/blocks/section";
 import { getAccent, type AccentColor } from "./accent";
 import Icon from "@/components/icon";
 import SectionHeader from "./section-header";
+import RichText from "./rich-text";
 
 interface Props {
   section: SectionType;
@@ -55,7 +56,7 @@ export default function UseCases({ section, accent = "orange" }: Props) {
                 </h3>
                 {item.description && (
                   <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted-foreground">
-                    {item.description}
+                    <RichText text={item.description} />
                   </p>
                 )}
               </article>
