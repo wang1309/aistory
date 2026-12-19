@@ -28,6 +28,11 @@ const GENRE_STORY_TOOL_SLUGS = [
 
 export default function Footer({ footer }: { footer: FooterType }) {
   const t = useTranslations();
+  const currentYear = new Date().getFullYear();
+  const copyright = footer.copyright?.replace(
+    /\{year\}/g,
+    String(currentYear)
+  );
 
   if (footer.disabled) {
     return null;
@@ -250,8 +255,8 @@ export default function Footer({ footer }: { footer: FooterType }) {
           )}
 
           <div className="mt-10 flex flex-col justify-between gap-4 border-t border-border pt-8 text-center text-[11px] uppercase tracking-[0.06em] text-muted-foreground lg:flex-row lg:items-center lg:text-left">
-            {footer.copyright && (
-              <p>{footer.copyright}</p>
+            {copyright && (
+              <p>{copyright}</p>
             )}
 
             {footer.agreement && (

@@ -673,7 +673,7 @@
       },
       "url": "/"
     },
-    "copyright": "© 2025 • 스토리 생성기 All rights reserved.",
+    "copyright": "© {year} • 스토리 생성기 All rights reserved.",
     "nav": {
       "items": [
         {

@@ -673,7 +673,7 @@
       },
       "url": "/"
     },
-    "copyright": "© 2025 • Geschichtengenerator Alle Rechte vorbehalten.",
+    "copyright": "© {year} • Geschichtengenerator Alle Rechte vorbehalten.",
     "nav": {
       "items": [
         {
