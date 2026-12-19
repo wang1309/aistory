@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import Icon from "@/components/icon";
@@ -19,7 +19,13 @@ export interface AiWriteHeroCopy {
   ink_marks?: string[];
 }
 
-export default function AiWriteHero({ hero }: { hero: AiWriteHeroCopy }) {
+export default function AiWriteHero({
+  hero,
+  breadcrumb,
+}: {
+  hero: AiWriteHeroCopy;
+  breadcrumb?: ReactNode;
+}) {
   const router = useRouter();
   const copy = {
     eyebrow: hero?.eyebrow ?? "",
@@ -108,6 +114,11 @@ export default function AiWriteHero({ hero }: { hero: AiWriteHeroCopy }) {
 
   return (
     <section className="relative flex min-h-[92vh] items-center overflow-hidden py-[68px] sm:py-[100px]">
+      {breadcrumb ? (
+        <div className="absolute inset-x-0 top-6 z-20 sm:top-8">
+          <div className="container px-4 sm:px-6 lg:px-8">{breadcrumb}</div>
+        </div>
+      ) : null}
       <div className="container relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-12">
           {/* Left column — editorial headline */}

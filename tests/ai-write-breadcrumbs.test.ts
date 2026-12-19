@@ -83,6 +83,27 @@ test("fantasy and genre generators render the AI Write breadcrumb visibly", () =
   }
 });
 
+test("AI Write Tools and All Tools hub pages render breadcrumbs", () => {
+  const cases = [
+    ["src/app/[locale]/(default)/ai-write-tool/page.tsx", "write_tools_hub"],
+    ["src/app/[locale]/(default)/ai-tools/page.tsx", "tools_hub_nav"],
+  ] as const;
+
+  for (const [file, labelKey] of cases) {
+    const source = readFileSync(file, "utf8");
+    assert.match(source, /PageBreadcrumb/);
+    assert.match(source, /BreadcrumbList/);
+    assert.match(source, new RegExp(labelKey));
+  }
+
+  for (const locale of LOCALES) {
+    const messages = JSON.parse(
+      readFileSync(`src/i18n/messages/${locale}.json`, "utf8")
+    );
+    assert.equal(typeof messages.common.home, "string");
+  }
+});
+
 test("non AI Write tool pages keep their All Tools breadcrumb", () => {
   const source = readFileSync(
     "src/app/[locale]/(default)/ai-tools/npc-generator/page.tsx",

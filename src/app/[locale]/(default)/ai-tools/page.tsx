@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { buildLanguageAlternates } from "@/lib/seo";
 import ModuleToolsSection from "@/components/blocks/module-tools";
+import PageBreadcrumb from "@/components/blocks/breadcrumb";
 import { getAllTools } from "@/services/tools";
 
 export const revalidate = 60;
@@ -47,6 +48,25 @@ export default async function AiToolsPage({
     process.env.NEXT_PUBLIC_WEB_URL || "https://storiesgenerator.org";
   const baseUrl = locale === "en" ? webUrl : `${webUrl}/${locale}`;
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: t("common.home"),
+        item: baseUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("ai_tools.tools_hub_nav"),
+        item: `${baseUrl}/ai-tools`,
+      },
+    ],
+  };
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -75,6 +95,12 @@ export default async function AiToolsPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData),
         }}
       />
@@ -88,6 +114,12 @@ export default async function AiToolsPage({
         groupedChips
         locale={locale}
         variant="compact"
+        breadcrumb={
+          <PageBreadcrumb
+            homeText={t("common.home")}
+            currentText={t("ai_tools.tools_hub_nav")}
+          />
+        }
       />
     </>
   );

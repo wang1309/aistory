@@ -3,7 +3,7 @@
 import { Check, Loader, ArrowRight, ChevronDown } from "lucide-react";
 import { PricingItem, Pricing as PricingType } from "@/types/blocks/pricing";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Icon from "@/components/icon";
@@ -21,7 +21,13 @@ import {
   getPricingCreditUsageCounts,
 } from "@/lib/pricing-credit-usage";
 
-export default function Pricing({ pricing }: { pricing: PricingType }) {
+export default function Pricing({
+  pricing,
+  breadcrumb,
+}: {
+  pricing: PricingType;
+  breadcrumb?: ReactNode;
+}) {
   const locale = useLocale();
   const { user, requireAuth } = useAppContext();
   const { track } = useOpenPanel();
@@ -161,6 +167,8 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
   return (
     <section id={pricing.name} className="relative py-[68px] sm:py-[100px]">
       <div className="container max-w-6xl">
+        {breadcrumb ? <div className="mb-10">{breadcrumb}</div> : null}
+
         {/* Header */}
         <div className="mx-auto mb-14 max-w-2xl text-center md:mb-16">
           <div className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.19em] text-accent-copper">

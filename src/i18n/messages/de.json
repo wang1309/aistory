@@ -21,7 +21,8 @@
   "common": {
     "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.",
     "quick_try": "Schnellstart",
-    "read_story": "Geschichte lesen"
+    "read_story": "Geschichte lesen",
+    "home": "Startseite"
   },
   "footer": {
     "name_generator": "Namensgeneratoren",

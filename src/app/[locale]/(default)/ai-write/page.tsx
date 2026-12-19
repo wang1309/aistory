@@ -5,6 +5,7 @@ import Benefits from "@/components/sections/benefits";
 import FAQ from "@/components/sections/faq";
 import CTA from "@/components/sections/cta";
 import ModuleToolsSection from "@/components/blocks/module-tools";
+import PageBreadcrumb from "@/components/blocks/breadcrumb";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/lib/seo";
 
@@ -83,7 +84,7 @@ export default async function AiWriteLandingPage({
     section = messages.default.ai_write_landing;
   }
 
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const {
     pain_points,
     how_to_use,
@@ -92,8 +93,10 @@ export default async function AiWriteLandingPage({
     cta_section,
   } = section;
 
-  const homeUrl = process.env.NEXT_PUBLIC_WEB_URL || "";
-  const currentUrl = `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write`;
+  const homeUrl = (process.env.NEXT_PUBLIC_WEB_URL || "https://storiesgenerator.org").replace(/\/$/, "");
+  const localePrefix = locale === "en" ? "" : `/${locale}`;
+  const currentUrl = `${homeUrl}${localePrefix}/ai-write`;
+  const breadcrumbCurrent = section.ui?.breadcrumb_current || "AI Write";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -102,13 +105,13 @@ export default async function AiWriteLandingPage({
       {
         "@type": "ListItem",
         position: 1,
-        name: "Home",
-        item: homeUrl,
+        name: t("common.home"),
+        item: `${homeUrl}${localePrefix}`,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: section.ui?.breadcrumb_current || "AI Write",
+        name: breadcrumbCurrent,
         item: currentUrl,
       },
     ],
@@ -174,7 +177,15 @@ export default async function AiWriteLandingPage({
         />
       )}
 
-      <AiWriteHero hero={section.hero} />
+      <AiWriteHero
+        hero={section.hero}
+        breadcrumb={
+          <PageBreadcrumb
+            homeText={t("common.home")}
+            currentText={breadcrumbCurrent}
+          />
+        }
+      />
       {pain_points && (
         <FeatureIntro section={pain_points} accent="orange" />
       )}

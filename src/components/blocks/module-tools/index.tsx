@@ -57,6 +57,8 @@ interface ModuleToolsSectionProps {
   hubHref?: string;
   /** explorer 布局底部聚合页入口文案,默认 ai_tools.tools_hub_nav。 */
   hubLabel?: string;
+  /** 可选顶部面包屑节点,渲染在标题上方。 */
+  breadcrumb?: React.ReactNode;
 }
 
 export default async function ModuleToolsSection({
@@ -74,6 +76,7 @@ export default async function ModuleToolsSection({
   curatedTabs,
   hubHref,
   hubLabel,
+  breadcrumb,
 }: ModuleToolsSectionProps) {
   const t = locale
     ? await getTranslations({ locale })
@@ -146,6 +149,8 @@ export default async function ModuleToolsSection({
   return (
     <section className="relative overflow-hidden py-[68px] sm:py-[100px]">
       <div className="relative mx-auto max-w-[1210px] px-4 sm:px-6 lg:px-8">
+        {breadcrumb ? <div className="mb-10">{breadcrumb}</div> : null}
+
         {/* Header */}
         <SectionHeader
           label={label}

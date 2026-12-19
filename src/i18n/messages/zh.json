@@ -21,7 +21,8 @@
   "common": {
     "error": "发生错误，请稍后重试。",
     "quick_try": "快速体验",
-    "read_story": "阅读故事"
+    "read_story": "阅读故事",
+    "home": "首页"
   },
   "footer": {
     "name_generator": "名字生成器",

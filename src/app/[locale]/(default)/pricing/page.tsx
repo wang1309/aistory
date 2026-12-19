@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Pricing from "@/components/blocks/pricing";
+import PageBreadcrumb from "@/components/blocks/breadcrumb";
 import { buildLanguageAlternates } from "@/lib/seo";
 import { getPricingPage } from "@/services/page";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 const OG_LOCALE_MAP: Record<string, string> = {
   en: "en_US",
@@ -75,6 +76,52 @@ export default async function PricingPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const page = await getPricingPage(locale);
+  const t = await getTranslations({ locale });
 
-  return <>{page.pricing && <Pricing pricing={page.pricing} />}</>;
+  const webUrl = (
+    process.env.NEXT_PUBLIC_WEB_URL || "https://storiesgenerator.org"
+  ).replace(/\/$/, "");
+  const baseUrl = locale === "en" ? webUrl : `${webUrl}/${locale}`;
+  const pricingTitle = page.pricing?.title || "Pricing";
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: t("common.home"),
+        item: baseUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: pricingTitle,
+        item: `${baseUrl}/pricing`,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+      {page.pricing && (
+        <Pricing
+          pricing={page.pricing}
+          breadcrumb={
+            <PageBreadcrumb
+              homeText={t("common.home")}
+              currentText={pricingTitle}
+            />
+          }
+        />
+      )}
+    </>
+  );
 }

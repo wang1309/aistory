@@ -21,7 +21,8 @@
   "common": {
     "error": "エラーが発生しました。しばらくしてからもう一度お試しください。",
     "quick_try": "クイック体験",
-    "read_story": "物語を読む"
+    "read_story": "物語を読む",
+    "home": "ホーム"
   },
   "footer": {
     "name_generator": "ネームジェネレーター",
