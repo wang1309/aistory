@@ -4,6 +4,14 @@
     "label": "定价",
     "title": "定价",
     "description": "选择适合你创作需求的方案，用 AI 生成无限故事。",
+    "credit_price": "{price} / credit",
+    "credit_usage": {
+      "title": "积分可用次数",
+      "standard": "基础模型约 {count} 次",
+      "creative": "创意模型约 {count} 次",
+      "ai_writing": "AI Writing 根据实际输入/输出 Token 扣减积分，详情见 {link}",
+      "ai_writing_link": "计费 FAQ"
+    },
     "metadata": {
       "title": "定价 — AI 故事生成器套餐，¥105/月起",
       "description": "对比 AI 故事生成器定价：一次性积分包 $2 起、永久有效，月付套餐 ¥105 起，年付最高省 40%，随时可取消。",
@@ -266,8 +274,13 @@
     ],
     "faq": [
       {
-        "question": "如何计费？",
-        "answer": "根据实际 Token 消耗扣减积分。每次 AI 生成会根据输入和输出的 Token 数量消耗对应积分，生成前你可以看到预估的积分消耗。"
+        "question": "生成器工具如何计费？",
+        "answer": "大多数 AI 生成器按固定积分扣减：基础模型每次 3 积分，创意模型每次 5 积分，快速模型免费；故事大纲扩展为每次 5 积分。基础/创意模型每天还有免费使用额度，超出后才会扣减积分。"
+      },
+      {
+        "id": "ai-writing-billing",
+        "question": "AI Writing 如何计费？",
+        "answer": "AI Writing 的续写、摘要、一致性检查、行内建议等按输入和输出 Token 扣减积分：输入 $0.15/百万 tokens，输出 $0.30/百万 tokens（约 0.15 / 0.30 积分每 1K tokens），每次向上取整、最低 1 积分。对话历史越长、输出越长，单次消耗越高。"
       },
       {
         "question": "可以随时取消订阅吗？",

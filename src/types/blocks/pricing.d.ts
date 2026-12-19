@@ -33,8 +33,17 @@ export interface PricingItem {
 }
 
 export interface PricingFAQ {
+  id?: string;
   question: string;
   answer: string;
+}
+
+export interface PricingCreditUsage {
+  title?: string;
+  standard?: string;
+  creative?: string;
+  ai_writing?: string;
+  ai_writing_link?: string;
 }
 
 export interface Pricing {
@@ -43,6 +52,8 @@ export interface Pricing {
   label?: string;
   title?: string;
   description?: string;
+  credit_price?: string;
+  credit_usage?: PricingCreditUsage;
   items?: PricingItem[];
   groups?: PricingGroup[];
   faq?: PricingFAQ[];

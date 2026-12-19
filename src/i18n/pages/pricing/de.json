@@ -4,6 +4,14 @@
     "label": "Preise",
     "title": "Preise",
     "description": "Wählen Sie den Plan, der zu Ihren kreativen Bedürfnissen passt. Generieren Sie unbegrenzte AI-Geschichten.",
+    "credit_price": "{price} pro Credit",
+    "credit_usage": {
+      "title": "Geschätzte Generierungen",
+      "standard": "ca. {count}× mit dem Standardmodell",
+      "creative": "ca. {count}× mit dem Kreativmodell",
+      "ai_writing": "AI Writing zieht Credits basierend auf tatsächlichen Input- und Output-Tokens ab. Siehe {link}",
+      "ai_writing_link": "Abrechnungs-FAQ"
+    },
     "metadata": {
       "title": "Preise — KI-Geschichtengenerator: Tarife ab $15/Monat",
       "description": "Vergleiche die Preise des KI-Geschichtengenerators: Credit-Pakete ab $2 und Abos ab $15/Monat. 7.500–45.000 Credits monatlich, jederzeit kündbar.",
@@ -266,8 +274,13 @@
     ],
     "faq": [
       {
-        "question": "Wie funktioniert die Abrechnung?",
-        "answer": "Credits werden basierend auf dem tatsächlichen Token-Verbrauch abgezogen. Jede AI-Generierung verbraucht Credits proportional zu den Input- und Output-Tokens. Sie sehen immer die Credit-Kosten, bevor Sie eine Generierung bestätigen."
+        "question": "Wie werden die Generator-Tools abgerechnet?",
+        "answer": "Die meisten KI-Generatoren nutzen feste Credit-Preise: 3 Credits pro Generierung mit dem Standardmodell, 5 Credits mit dem Kreativmodell, das schnelle Modell ist kostenlos. Die Erweiterung einer Story-Gliederung kostet 5 Credits pro Erweiterung. Für Standard- und Kreativmodell gibt es täglich ein kostenloses Kontingent, bevor Credits abgezogen werden."
+      },
+      {
+        "id": "ai-writing-billing",
+        "question": "Wie wird AI Writing abgerechnet?",
+        "answer": "AI-Writing-Aktionen wie Weiterschreiben, Zusammenfassungen, Konsistenzprüfungen und Inline-Vorschläge werden nach Eingabe- und Ausgabe-Tokens abgerechnet: $0.15 pro Million Eingabe-Tokens und $0.30 pro Million Ausgabe-Tokens (ca. 0.15 bzw. 0.30 Credits pro 1K Tokens). Jede Anfrage wird aufgerundet, mindestens 1 Credit. Längere Gesprächsverläufe und längere Ausgaben kosten mehr."
       },
       {
         "question": "Kann ich mein Abonnement jederzeit kündigen?",

@@ -13,6 +13,13 @@ import { useAppContext } from "@/contexts/app";
 import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
 import { useOpenPanel } from "@openpanel/nextjs";
+import { DEFAULT_QUOTA_CREDIT_COSTS } from "@/lib/creative-quota-client";
+import {
+  formatCreditPrice,
+  getCreditPrice,
+  getMonthlyCreditEquivalent,
+  getPricingCreditUsageCounts,
+} from "@/lib/pricing-credit-usage";
 
 export default function Pricing({ pricing }: { pricing: PricingType }) {
   const locale = useLocale();
@@ -218,6 +225,18 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
             if (item.group && item.group !== group) return null;
 
             const isFeatured = item.is_featured;
+            const creditUsageCounts = getPricingCreditUsageCounts(
+              getMonthlyCreditEquivalent(item.credits, item.valid_months),
+              DEFAULT_QUOTA_CREDIT_COSTS
+            );
+            const creditPrice = getCreditPrice(item.amount, item.credits);
+            const creditPriceNote =
+              creditPrice !== null && pricing.credit_price
+                ? pricing.credit_price.replace(
+                    "{price}",
+                    formatCreditPrice(creditPrice)
+                  )
+                : null;
 
             return (
               <div
@@ -277,6 +296,12 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
                         )}
                       </div>
 
+                      {creditPriceNote && (
+                        <p className="text-xs font-medium text-muted-foreground">
+                          {creditPriceNote}
+                        </p>
+                      )}
+
                       {/* Description */}
                       {item.description && (
                         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -314,6 +339,47 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
                               </li>
                             ))}
                           </ul>
+                        </div>
+                      )}
+
+                      {/* Credit usage estimate */}
+                      {creditUsageCounts && pricing.credit_usage && (
+                        <div className="mt-5 rounded-[2px] border border-border/70 bg-muted/40 px-4 py-3">
+                          {pricing.credit_usage.title && (
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/70">
+                              {pricing.credit_usage.title}
+                            </p>
+                          )}
+                          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+                            {pricing.credit_usage.standard && (
+                              <CreditUsageEstimate
+                                template={pricing.credit_usage.standard}
+                                count={formatUsageCount(
+                                  creditUsageCounts.standard,
+                                  locale
+                                )}
+                                dotClassName="bg-primary/70"
+                              />
+                            )}
+                            {pricing.credit_usage.creative && (
+                              <CreditUsageEstimate
+                                template={pricing.credit_usage.creative}
+                                count={formatUsageCount(
+                                  creditUsageCounts.creative,
+                                  locale
+                                )}
+                                dotClassName="bg-accent-copper/70"
+                              />
+                            )}
+                          </div>
+                          {pricing.credit_usage.ai_writing && (
+                            <p className="mt-2.5 border-t border-border/60 pt-2.5 text-[11px] leading-relaxed text-muted-foreground/80">
+                              <AiWritingUsageNote
+                                template={pricing.credit_usage.ai_writing}
+                                linkLabel={pricing.credit_usage.ai_writing_link}
+                              />
+                            </p>
+                          )}
                         </div>
                       )}
                     </div>
@@ -392,7 +458,12 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
             </h3>
             <div className="border-t border-border">
               {pricing.faq.map((item, i) => (
-                <FAQItem key={i} question={item.question} answer={item.answer} />
+                <FAQItem
+                  key={i}
+                  id={item.id}
+                  question={item.question}
+                  answer={item.answer}
+                />
               ))}
             </div>
           </div>
@@ -402,11 +473,87 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
   );
 }
 
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
+function formatUsageCount(count: number, locale: string) {
+  try {
+    return new Intl.NumberFormat(locale).format(count);
+  } catch {
+    return count.toLocaleString();
+  }
+}
+
+function CreditUsageEstimate({
+  template,
+  count,
+  dotClassName,
+}: {
+  template: string;
+  count: string;
+  dotClassName: string;
+}) {
+  const [before, after = ""] = template.split("{count}");
 
   return (
-    <div className="border-b border-border">
+    <span className="inline-flex items-center gap-1.5">
+      <span className={cn("size-1.5 shrink-0 rounded-full", dotClassName)} />
+      <span>
+        {before}
+        <span className="font-semibold text-foreground">{count}</span>
+        {after}
+      </span>
+    </span>
+  );
+}
+
+function AiWritingUsageNote({
+  template,
+  linkLabel,
+}: {
+  template: string;
+  linkLabel?: string;
+}) {
+  const [before, after = ""] = template.split("{link}");
+
+  return (
+    <>
+      {before}
+      {linkLabel && (
+        <a
+          href="#ai-writing-billing"
+          className="font-medium text-foreground underline decoration-border underline-offset-2 transition-colors hover:text-primary"
+        >
+          {linkLabel}
+        </a>
+      )}
+      {after}
+    </>
+  );
+}
+
+function FAQItem({
+  id,
+  question,
+  answer,
+}: {
+  id?: string;
+  question: string;
+  answer: string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!id) return;
+    const syncFromHash = () => {
+      if (window.location.hash === `#${id}`) {
+        setOpen(true);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [id]);
+
+  return (
+    <div id={id} className="scroll-mt-24 border-b border-border">
       <button
         className="flex w-full items-center justify-between gap-4 py-5 text-left"
         onClick={() => setOpen(!open)}

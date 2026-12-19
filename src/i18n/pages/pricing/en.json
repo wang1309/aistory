@@ -4,6 +4,14 @@
     "label": "Pricing",
     "title": "Pricing",
     "description": "Choose the plan that fits your creative needs. Generate unlimited AI stories.",
+    "credit_price": "{price} / credit",
+    "credit_usage": {
+      "title": "Estimated generations",
+      "standard": "~{count} with the Standard model",
+      "creative": "~{count} with the Creative model",
+      "ai_writing": "AI Writing deducts credits based on actual input and output tokens. See {link}",
+      "ai_writing_link": "billing FAQ"
+    },
     "metadata": {
       "title": "Pricing — AI Story Generator Plans from $15/mo",
       "description": "Compare AI Story Generator plans: credit packs from $2, subscriptions from $15/mo, or save up to 40% yearly. 7,500–45,000 credits, cancel anytime.",
@@ -266,8 +274,13 @@
     ],
     "faq": [
       {
-        "question": "How does billing work?",
-        "answer": "Credits are deducted based on actual token usage. Each AI generation consumes credits proportional to the input and output tokens. You'll always see the credit cost before confirming a generation."
+        "question": "How are generator tools billed?",
+        "answer": "Most AI generators use flat credit pricing: 3 credits per generation with the Standard model, 5 credits with the Creative model, and the Fast model is free. Story outline expansion costs 5 credits per expansion. Standard and Creative models also include a daily free allowance before credits are deducted."
+      },
+      {
+        "id": "ai-writing-billing",
+        "question": "How is AI Writing billed?",
+        "answer": "AI Writing actions such as continue writing, summaries, consistency checks, and inline suggestions are billed by input and output tokens: $0.15 per million input tokens and $0.30 per million output tokens (about 0.15 and 0.30 credits per 1K tokens). Each request is rounded up to the nearest credit with a 1-credit minimum. Longer conversation history and longer outputs cost more."
       },
       {
         "question": "Can I cancel my subscription anytime?",
