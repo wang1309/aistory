@@ -94,6 +94,13 @@
         "bullet1": "登录后继续安全结账",
         "bullet2": "新用户另送 {credits} 积分",
         "bullet3": "云端故事库，跨设备随时续写"
+      },
+      "export_file": {
+        "title": "登录后免费导出 PDF / DOCX / EPUB",
+        "description": "登录即可免费下载排版精美的 PDF、DOCX 或 EPUB 文件；新用户首次登录还送 50 积分，可用于续写和高级模型。",
+        "bullet1": "登录后免费导出 PDF / DOCX / EPUB",
+        "bullet2": "50 新人积分自动到账（有效期 1 年）",
+        "bullet3": "云端故事库，跨设备继续创作"
       }
     },
     "terms": "点击继续即表示您同意我们的 <terms>服务条款</terms> 和 <privacy>隐私政策</privacy>。"
@@ -627,7 +634,7 @@
     },
     {
       "question": "我可以导出或保存生成的故事吗？",
-      "answer": "可以！您可以轻松复制生成的故事，并以您喜欢的格式保存。我们还支持PDF导出，方便您使用。"
+      "answer": "可以！您可以免费复制生成的故事，并保存为 TXT 或 Markdown。登录后还可免费导出排版精美的 PDF、DOCX 或 EPUB。"
     }
   ],
   "share_dialog": {

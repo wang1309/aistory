@@ -96,6 +96,9 @@ export interface DndBackstoryGenerate {
     copy: string;
     export: string;
     exporting: string;
+    continue_short: string;
+    save_cloud: string;
+    export_login_hint: string;
     generating_message: string;
     empty_message: string;
   };

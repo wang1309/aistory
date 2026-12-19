@@ -102,7 +102,7 @@ type RichTextEditorProps = {
   title?: string;
   plainText?: string;
   isAuthenticated?: boolean;
-  onSignIn?: () => void;
+  onSignIn?: (context?: "export") => void;
   reviewLabels?: {
     processing?: string;
     accept?: string;

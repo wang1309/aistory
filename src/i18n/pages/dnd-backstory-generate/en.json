@@ -44,7 +44,12 @@
       "generate_button": "Generate DnD Backstory",
       "generating": "Generating...",
       "output_title": "Generated DnD Backstory",
-      "theme_pills": ["Heroic Fantasy", "Grim Adventure", "Political Intrigue", "Dark Fantasy"]
+      "theme_pills": [
+        "Heroic Fantasy",
+        "Grim Adventure",
+        "Political Intrigue",
+        "Dark Fantasy"
+      ]
     },
     "placeholders": {
       "character_concept": "Describe the D&D character you want to build... (e.g. 'A tiefling warlock hiding a pact debt from the party')",
@@ -182,7 +187,10 @@
       "export": "Export",
       "exporting": "Exporting...",
       "generating_message": "Forging your playable DnD backstory...",
-      "empty_message": "Your structured DnD backstory will appear here with traits, flaws, bonds, secrets, and DM hooks."
+      "empty_message": "Your structured DnD backstory will appear here with traits, flaws, bonds, secrets, and DM hooks.",
+      "continue_short": "Continue",
+      "save_cloud": "Save to cloud",
+      "export_login_hint": "Sign in to export"
     },
     "random_prompts": [
       "A tiefling warlock who owes a debt to a cursed archfey and hides it from the party",

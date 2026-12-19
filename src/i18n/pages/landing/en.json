@@ -67,7 +67,7 @@
     "name": "introduce",
     "title": "What is An **AI Story Generator**",
     "label": "Introduce",
-    "description": "An AI story generator turns a short idea into a structured, readable story. Start with a genre-specific tool such as the [fantasy story generator](/fantasy-generator), or describe your own premise and let the AI build characters, conflict, and an ending around it. If you need structure before drafting, use the [plot generator](/plot-generator) to map acts and turning points, then open the story workbench to choose format, length, genre, perspective, audience, and tone. Results stream in real time and can be continued, read in reader view, or exported as a PDF.",
+    "description": "An AI story generator turns a short idea into a structured, readable story. Start with a genre-specific tool such as the [fantasy story generator](/fantasy-generator), or describe your own premise and let the AI build characters, conflict, and an ending around it. If you need structure before drafting, use the [plot generator](/plot-generator) to map acts and turning points, then open the story workbench to choose format, length, genre, perspective, audience, and tone. Results stream in real time and can be continued, read in reader view, or exported as a PDF after signing in.",
     "image": {
       "src": "/imgs/features/story2.avif"
     },
@@ -126,7 +126,7 @@
   "usage": {
     "name": "usage",
     "title": "How **AI Story Generators** Work",
-    "description": "Most story generators stop at a single prompt. This workflow takes you from idea to finished draft: start with a prompt or genre preset, shape the structure with an outline, write the story with your chosen format, length, perspective, and tone, then continue the draft if you want more. Every result streams live, opens in reader view, and can be exported as a PDF.",
+    "description": "Most story generators stop at a single prompt. This workflow takes you from idea to finished draft: start with a prompt or genre preset, shape the structure with an outline, write the story with your chosen format, length, perspective, and tone, then continue the draft if you want more. Every result streams live, opens in reader view, and can be exported as a PDF after signing in.",
     "image": {
       "src": "/imgs/features/1.png"
     },
@@ -326,7 +326,7 @@
       },
       {
         "title": "What makes this AI Story Generator different from others?",
-        "description": "Our difference is the end-to-end story workflow, not just a single text box: start with the Story Prompt Generator or Plot Generator, shape the structure with the Story Outline Generator, write the draft in the main AI Story Generator, then continue it with Story Continuer or expand long-form chapters in the [AI Write workbench](/ai-write), which keeps a Story Bible and your writing style. You can customize format, length, genre, perspective, audience, and tone, read the result in reader view, and export it as a PDF — with free daily generations, multi-language output, and accurate English/CJK word counts built in."
+        "description": "Our difference is the end-to-end story workflow, not just a single text box: start with the Story Prompt Generator or Plot Generator, shape the structure with the Story Outline Generator, write the draft in the main AI Story Generator, then continue it with Story Continuer or expand long-form chapters in the [AI Write workbench](/ai-write), which keeps a Story Bible and your writing style. You can customize format, length, genre, perspective, audience, and tone, read the result in reader view, and export it as a PDF after signing in — with free daily generations, multi-language output, and accurate English/CJK word counts built in."
       }
     ]
   },
@@ -599,7 +599,14 @@
       "reader_title": "Reading View",
       "button_close": "Close",
       "button_continue": "Continue Writing",
-      "loading": "AI is crafting your story..."
+      "loading": "AI is crafting your story...",
+      "button_continue_short": "Continue",
+      "button_save_cloud": "Save to cloud",
+      "button_saved_cloud": "Saved",
+      "button_export": "Export",
+      "button_export_txt": "TXT",
+      "button_export_markdown": "Markdown",
+      "button_export_login_hint": "Sign in to export"
     },
     "pdf": {
       "generated_at": "Generated at",
@@ -634,7 +641,9 @@
       "success_pdf_exported": "PDF exported successfully!",
       "creative_limit_reached": "Today's free uses are used up. New users get 50 credits on first sign-in.",
       "insufficient_credits": "Insufficient credits",
-      "rate_limited": "Too many requests today. Please try again later."
+      "rate_limited": "Too many requests today. Please try again later.",
+      "success_exported": "Exported successfully!",
+      "error_export_failed": "Export failed. Please try again."
     },
     "quota": {
       "remaining_today": "Today's uses",

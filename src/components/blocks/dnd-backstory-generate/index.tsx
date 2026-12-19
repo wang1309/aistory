@@ -10,6 +10,7 @@ import {
   AlignLeft,
   BookOpen,
   ChevronDown,
+  CloudUpload,
   Copy,
   Download,
   Eraser,
@@ -17,6 +18,7 @@ import {
   FileText,
   FileType,
   Loader2,
+  Lock,
   Palette,
   RefreshCw,
   ScrollText,
@@ -50,6 +52,7 @@ import { useGeneratorShortcuts } from "@/hooks/useGeneratorShortcuts";
 import { StoryStorage } from "@/lib/story-storage";
 import { LANGUAGE_OPTIONS } from "@/lib/language-options";
 import { cn } from "@/lib/utils";
+import { downloadTextFile, sanitizeExportFilename } from "@/lib/download";
 import type { StoryStatus } from "@/models/story";
 import type { DndBackstoryGenerate as DndBackstoryGenerateType } from "@/types/blocks/dnd-backstory-generate";
 import type { StoryMetadata } from "@/lib/pdf-export";
@@ -94,18 +97,6 @@ function calculateWordCount(text: string): number {
 function resolveKnownOption(options: ReadonlyArray<[string, unknown]>, value: string): string {
   const normalized = value.trim().toLowerCase().replace(/[\s-]+/g, "_");
   return options.some(([key]) => key === normalized) ? normalized : "custom";
-}
-
-function downloadTextFile(text: string, filename: string, mime: string) {
-  const blob = new Blob([text], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
 }
 
 interface DndBackstoryGenerateProps {
@@ -243,6 +234,8 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
   const [isSavingStory, setIsSavingStory] = useState(false);
   const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [pendingExportFormat, setPendingExportFormat] = useState<"pdf" | "docx" | "epub" | null>(null);
+  const [exportHighlight, setExportHighlight] = useState(false);
 
   const turnstileRef = useRef<TurnstileInvisibleHandle>(null);
   const promptRef = useRef<HTMLTextAreaElement | null>(null);
@@ -292,6 +285,31 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
     if (typeof payload.selectedLanguage === "string") setSelectedLanguage(payload.selectedLanguage);
 
     setIsSaveDialogOpen(true);
+    track("post_auth_action_resumed", buildPostAuthResumeTrackingPayload(resume));
+  }, [track, user]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const resume = consumePendingAuthResume("export_file", {
+      sourcePage: "dnd-backstory-generator",
+    });
+    if (!resume || resume.source !== "story_export") return;
+
+    const payload = resume.payload;
+    const resumedContent =
+      typeof payload.generatedBackstory === "string" ? payload.generatedBackstory : "";
+    if (!resumedContent.trim()) return;
+
+    if (typeof payload.prompt === "string") setPrompt(payload.prompt);
+    setGeneratedBackstory(resumedContent);
+    if (typeof payload.selectedModel === "string") setSelectedModel(payload.selectedModel);
+    if (typeof payload.campaignTone === "string") setCampaignTone(payload.campaignTone);
+
+    const exportFormat = payload.exportFormat;
+    if (exportFormat === "pdf" || exportFormat === "docx" || exportFormat === "epub") {
+      setPendingExportFormat(exportFormat);
+    }
     track("post_auth_action_resumed", buildPostAuthResumeTrackingPayload(resume));
   }, [track, user]);
 
@@ -578,19 +596,49 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
   const wordCount = useMemo(() => calculateWordCount(generatedBackstory), [generatedBackstory]);
 
   const handleExport = useCallback(
-    async (format: "pdf" | "docx" | "epub" | "markdown" | "txt") => {
+    async (format: "pdf" | "docx" | "epub" | "markdown" | "txt"): Promise<boolean> => {
       const content = generatedBackstory.trim();
       if (!content) {
         toast.error(t("errors.no_content_to_export"));
-        return;
+        return false;
+      }
+
+      track("export_clicked", {
+        format,
+        source_page: "dnd-backstory-generator",
+        logged_in: !!user,
+      });
+
+      if (
+        !user &&
+        (format === "pdf" || format === "docx" || format === "epub")
+      ) {
+        writePendingAuthResume({
+          source: "story_export",
+          action: "export_file",
+          sourcePage: "dnd-backstory-generator",
+          startedAt: Date.now(),
+          payload: {
+            exportFormat: format,
+            prompt,
+            generatedBackstory,
+            selectedModel,
+            campaignTone,
+          },
+        });
+        requireAuth({
+          source: "story_export",
+          action: "export_file",
+          sourcePage: "dnd-backstory-generator",
+        });
+        return false;
       }
 
       setIsExporting(true);
 
       try {
         const rawTitle = prompt.trim() || t("output.title");
-        const safeTitle =
-          rawTitle.replace(/[^\w一-鿿]/g, "_").slice(0, 30) || "DnD_Backstory";
+        const safeTitle = sanitizeExportFilename(rawTitle, "DnD_Backstory");
         const modelName =
           AI_MODELS.find((item) => item.id === selectedModel)?.name || "";
 
@@ -637,9 +685,11 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
         }
 
         toast.success(t("success.backstory_exported"));
+        return true;
       } catch (error) {
         console.error("Export failed:", error);
         toast.error(t("errors.export_failed"));
+        return false;
       } finally {
         setIsExporting(false);
       }
@@ -651,11 +701,29 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
       generatedBackstory,
       locale,
       prompt,
+      requireAuth,
       selectedModel,
       t,
+      track,
+      user,
       wordCount,
     ]
   );
+
+  useEffect(() => {
+    if (!user || !pendingExportFormat || !generatedBackstory.trim()) return;
+
+    const format = pendingExportFormat;
+    setPendingExportFormat(null);
+
+    void (async () => {
+      const ok = await handleExport(format);
+      if (!ok) {
+        setExportHighlight(true);
+        window.setTimeout(() => setExportHighlight(false), 5000);
+      }
+    })();
+  }, [user, pendingExportFormat, generatedBackstory, handleExport]);
 
   const handleSaveClick = useCallback(() => {
     const content = generatedBackstory.trim();
@@ -1504,22 +1572,50 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
                   : "bg-card/40 shadow-xl border-dashed"
               )}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-4 border-b border-border/50 bg-muted/20">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                    <ScrollText className="w-5 h-5" />
+              <div className="border-b border-border/50 bg-muted/20">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                      <ScrollText className="w-5 h-5" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-semibold text-foreground">{t("output.title")}</span>
+                      {generatedBackstory && (
+                        <span className="text-[10px] text-muted-foreground uppercase tracking-wide font-medium">
+                          {wordCount} {t("output.words")}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex flex-col">
-                    <span className="text-sm font-semibold text-foreground">{t("output.title")}</span>
-                    {generatedBackstory && (
-                      <span className="text-[10px] text-muted-foreground uppercase tracking-wide font-medium">
-                        {wordCount} {t("output.words")}
-                      </span>
-                    )}
-                  </div>
+                  {generatedBackstory && !isGenerating && (
+                    <div className="flex shrink-0 items-center gap-2">
+                      <Button
+                        size="sm"
+                        onClick={handleContinueInAiWrite}
+                        className="h-8 gap-1.5 rounded-[2px] text-xs"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">
+                          {getContinueActionLabel({ hasUser: !!user, locale })}
+                        </span>
+                        <span className="sm:hidden">{t("output.continue_short")}</span>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={handleSaveClick}
+                        disabled={isSavingStory}
+                        aria-label={t("output.save_cloud")}
+                        title={t("output.save_cloud")}
+                        className="h-8 w-8 rounded-[2px]"
+                      >
+                        <CloudUpload className="w-3.5 h-3.5" />
+                      </Button>
+                    </div>
+                  )}
                 </div>
                 {generatedBackstory && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-border/40 px-4 py-2.5 sm:px-6">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -1541,7 +1637,10 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
                           variant="ghost"
                           size="sm"
                           disabled={isExporting}
-                          className="h-8 text-xs gap-1.5 text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10"
+                          className={cn(
+                            "h-8 text-xs gap-1.5 text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10",
+                            exportHighlight && "ring-2 ring-accent-copper ring-offset-2 ring-offset-card"
+                          )}
                         >
                           {isExporting ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1553,33 +1652,51 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
                           </span>
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="min-w-[160px]">
+                      <DropdownMenuContent align="end" className="min-w-[190px]">
                         <DropdownMenuItem
-                          onClick={() => handleExport("pdf")}
+                          onClick={() => void handleExport("pdf")}
                           disabled={isExporting}
                         >
                           <FileText className="mr-2 h-4 w-4" /> PDF
+                          {!user && (
+                            <span className="ml-auto flex items-center gap-1 text-[10px] text-muted-foreground">
+                              <Lock className="w-3 h-3" />
+                              {t("output.export_login_hint")}
+                            </span>
+                          )}
                         </DropdownMenuItem>
                         <DropdownMenuItem
-                          onClick={() => handleExport("docx")}
+                          onClick={() => void handleExport("docx")}
                           disabled={isExporting}
                         >
                           <FileType className="mr-2 h-4 w-4" /> DOCX
+                          {!user && (
+                            <span className="ml-auto flex items-center gap-1 text-[10px] text-muted-foreground">
+                              <Lock className="w-3 h-3" />
+                              {t("output.export_login_hint")}
+                            </span>
+                          )}
                         </DropdownMenuItem>
                         <DropdownMenuItem
-                          onClick={() => handleExport("epub")}
+                          onClick={() => void handleExport("epub")}
                           disabled={isExporting}
                         >
                           <BookOpen className="mr-2 h-4 w-4" /> EPUB
+                          {!user && (
+                            <span className="ml-auto flex items-center gap-1 text-[10px] text-muted-foreground">
+                              <Lock className="w-3 h-3" />
+                              {t("output.export_login_hint")}
+                            </span>
+                          )}
                         </DropdownMenuItem>
                         <DropdownMenuItem
-                          onClick={() => handleExport("markdown")}
+                          onClick={() => void handleExport("markdown")}
                           disabled={isExporting}
                         >
                           <FileCode className="mr-2 h-4 w-4" /> Markdown
                         </DropdownMenuItem>
                         <DropdownMenuItem
-                          onClick={() => handleExport("txt")}
+                          onClick={() => void handleExport("txt")}
                           disabled={isExporting}
                         >
                           <AlignLeft className="mr-2 h-4 w-4" /> TXT

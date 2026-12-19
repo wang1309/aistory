@@ -1,9 +1,17 @@
 "use client";
 
-import { Zap, Sparkles, Palette, Castle, Rocket, Heart, Search, PenTool, Maximize2 } from "lucide-react";
+import { Zap, Sparkles, Palette, Castle, Rocket, Heart, Search, PenTool, Maximize2, Check, ChevronDown, CloudUpload, FileCode, FileText, Lock } from "lucide-react";
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+import { downloadTextFile, sanitizeExportFilename } from "@/lib/download";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import Icon from "@/components/icon";
@@ -305,6 +313,8 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
 
   // PDF export state
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [pendingExportFormat, setPendingExportFormat] = useState<"pdf" | "txt" | "markdown" | null>(null);
+  const [exportHighlight, setExportHighlight] = useState(false);
 
   const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
   const [isSavingStory, setIsSavingStory] = useState(false);
@@ -336,6 +346,36 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
     setHasSavedCurrentStory(false);
     setSavedStoryUuid(null);
     setIsSaveDialogOpen(true);
+    track("post_auth_action_resumed", buildPostAuthResumeTrackingPayload(resume));
+  }, [track, user]);
+
+  useEffect(() => {
+    if (!user || typeof window === "undefined") return;
+
+    const resume = consumePendingAuthResume("export_file", {
+      sourcePage: "story-generator",
+    });
+    if (!resume || resume.source !== "story_export") return;
+
+    const payload = resume.payload;
+    const resumedStory = typeof payload.generatedStory === "string" ? payload.generatedStory : "";
+    if (!resumedStory.trim()) return;
+
+    if (typeof payload.prompt === "string") setPrompt(payload.prompt);
+    setGeneratedStory(resumedStory);
+    if (typeof payload.selectedModel === "string") setSelectedModel(payload.selectedModel);
+    if (typeof payload.selectedFormat === "string") setSelectedFormat(payload.selectedFormat);
+    if (typeof payload.selectedLength === "string") setSelectedLength(payload.selectedLength);
+    if (typeof payload.selectedGenre === "string") setSelectedGenre(payload.selectedGenre);
+    if (typeof payload.selectedPerspective === "string") setSelectedPerspective(payload.selectedPerspective);
+    if (typeof payload.selectedAudience === "string") setSelectedAudience(payload.selectedAudience);
+    if (typeof payload.selectedTone === "string") setSelectedTone(payload.selectedTone);
+    if (typeof payload.selectedLanguage === "string") setSelectedLanguage(payload.selectedLanguage);
+
+    const exportFormat = payload.exportFormat;
+    if (exportFormat === "pdf" || exportFormat === "txt" || exportFormat === "markdown") {
+      setPendingExportFormat(exportFormat);
+    }
     track("post_auth_action_resumed", buildPostAuthResumeTrackingPayload(resume));
   }, [track, user]);
 
@@ -815,10 +855,44 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
   }, [RANDOM_PROMPTS, selectedModel]); // Dependencies needed for the logic inside
 
   // PDF export handler
-  const handleExportPdf = useCallback(async () => {
+  const handleExportPdf = useCallback(async (): Promise<boolean> => {
     if (!generatedStory.trim()) {
       toast.error(section.toasts.error_no_content);
-      return;
+      return false;
+    }
+
+    track("export_clicked", {
+      format: "pdf",
+      source_page: "story-generator",
+      logged_in: !!user,
+    });
+
+    if (!user) {
+      writePendingAuthResume({
+        source: "story_export",
+        action: "export_file",
+        sourcePage: "story-generator",
+        startedAt: Date.now(),
+        payload: {
+          exportFormat: "pdf",
+          prompt,
+          generatedStory,
+          selectedModel,
+          selectedFormat,
+          selectedLength,
+          selectedGenre,
+          selectedPerspective,
+          selectedAudience,
+          selectedTone,
+          selectedLanguage,
+        },
+      });
+      requireAuth({
+        source: "story_export",
+        action: "export_file",
+        sourcePage: "story-generator",
+      });
+      return false;
     }
 
     try {
@@ -860,14 +934,85 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
       });
 
       toast.success(section.toasts.success_pdf_exported);
-
+      return true;
     } catch (error) {
       devLog('PDF export failed:', error);
       toast.error(section.toasts.error_pdf_export_failed);
+      return false;
     } finally {
       setIsExportingPdf(false);
     }
-  }, [generatedStory, prompt, wordCount, selectedModel, selectedFormat, selectedGenre, selectedTone, locale, section]);
+  }, [
+    generatedStory,
+    prompt,
+    wordCount,
+    selectedModel,
+    selectedFormat,
+    selectedLength,
+    selectedGenre,
+    selectedPerspective,
+    selectedAudience,
+    selectedTone,
+    selectedLanguage,
+    locale,
+    section,
+    user,
+    requireAuth,
+    track,
+  ]);
+
+  const handleExportText = useCallback(
+    async (format: "txt" | "markdown"): Promise<boolean> => {
+      if (!generatedStory.trim()) {
+        toast.error(section.toasts.error_no_content);
+        return false;
+      }
+
+      track("export_clicked", {
+        format,
+        source_page: "story-generator",
+        logged_in: !!user,
+      });
+
+      try {
+        const safeTitle = sanitizeExportFilename(
+          prompt.trim() || section.output.title,
+          "story"
+        );
+        const ext = format === "markdown" ? "md" : "txt";
+        const mime =
+          format === "markdown"
+            ? "text/markdown;charset=utf-8"
+            : "text/plain;charset=utf-8";
+        downloadTextFile(generatedStory, `${safeTitle}.${ext}`, mime);
+        toast.success(section.toasts.success_exported);
+        return true;
+      } catch (error) {
+        devLog("Text export failed:", error);
+        toast.error(section.toasts.error_export_failed);
+        return false;
+      }
+    },
+    [generatedStory, prompt, section, track, user]
+  );
+
+  useEffect(() => {
+    if (!user || !pendingExportFormat || !generatedStory.trim()) return;
+
+    const format = pendingExportFormat;
+    setPendingExportFormat(null);
+
+    void (async () => {
+      const ok =
+        format === "pdf"
+          ? await handleExportPdf()
+          : await handleExportText(format);
+      if (!ok) {
+        setExportHighlight(true);
+        window.setTimeout(() => setExportHighlight(false), 5000);
+      }
+    })();
+  }, [user, pendingExportFormat, generatedStory, handleExportPdf, handleExportText]);
 
   // Load story from history
   const handleLoadStory = useCallback((story: SavedStory) => {
@@ -1550,7 +1695,7 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
 
                 {generatedStory && (
                   <div className="flex h-[560px] flex-col overflow-hidden rounded-[2px] border border-border bg-card lg:h-auto lg:min-h-0 lg:flex-1">
-                    <div className="flex items-start justify-between gap-3 border-b border-border/70 p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/70 p-4">
                       <div className="min-w-0">
                         <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-copper">
                           {section.output.title}
@@ -1559,20 +1704,46 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
                           {section.output.word_count.replace("{count}", wordCount.toLocaleString())} · {isGenerating ? section.output.status_writing : section.output.status_complete}
                         </p>
                       </div>
+                      {!isGenerating && (
+                        <div className="flex shrink-0 items-center gap-2">
+                          <Button
+                            size="sm"
+                            onClick={handleContinueInAiWrite}
+                            className="h-8 gap-1.5 rounded-[2px] text-[11px]"
+                          >
+                            <Sparkles className="size-3.5" />
+                            <span className="hidden sm:inline">{section.output.button_continue}</span>
+                            <span className="sm:hidden">{section.output.button_continue_short}</span>
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            onClick={handleSaveClick}
+                            disabled={isSavingStory || hasSavedCurrentStory}
+                            aria-label={
+                              hasSavedCurrentStory
+                                ? section.output.button_saved_cloud
+                                : section.output.button_save_cloud
+                            }
+                            title={
+                              hasSavedCurrentStory
+                                ? section.output.button_saved_cloud
+                                : section.output.button_save_cloud
+                            }
+                            className="size-8 rounded-[2px]"
+                          >
+                            {hasSavedCurrentStory ? (
+                              <Check className="size-3.5 text-primary" />
+                            ) : (
+                              <CloudUpload className="size-3.5" />
+                            )}
+                          </Button>
+                        </div>
+                      )}
                     </div>
 
                     {!isGenerating && (
                       <div className="flex flex-wrap gap-1.5 border-b border-border/70 p-3">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={handleGenerateClick}
-                          className="gap-1.5 text-[11px]"
-                        >
-                          <Icon name="refresh-cw" className="size-3.5" />
-                          {locale === 'zh' ? '重新生成' : 'Regenerate'}
-                        </Button>
-
                         <Button
                           variant="ghost"
                           size="sm"
@@ -1602,16 +1773,43 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
                           {section.output.button_copy}
                         </Button>
 
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={handleExportPdf}
-                          disabled={isExportingPdf}
-                          className="gap-1.5 text-[11px]"
-                        >
-                          <Icon name="download" className="size-3.5" />
-                          PDF
-                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              disabled={isExportingPdf}
+                              className={cn(
+                                "gap-1.5 text-[11px]",
+                                exportHighlight && "ring-2 ring-accent-copper ring-offset-2 ring-offset-card"
+                              )}
+                            >
+                              <Icon name="download" className="size-3.5" />
+                              {isExportingPdf ? section.output.button_exporting_pdf : section.output.button_export}
+                              <ChevronDown className="size-3 opacity-70" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="min-w-[190px]">
+                            <DropdownMenuItem onClick={() => void handleExportText("txt")}>
+                              <FileText className="mr-2 size-4" />
+                              {section.output.button_export_txt}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => void handleExportText("markdown")}>
+                              <FileCode className="mr-2 size-4" />
+                              {section.output.button_export_markdown}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => void handleExportPdf()}>
+                              <Icon name="download" className="mr-2 size-4" />
+                              {section.output.button_export_pdf}
+                              {!user && (
+                                <span className="ml-auto flex items-center gap-1 text-[10px] text-muted-foreground">
+                                  <Lock className="size-3" />
+                                  {section.output.button_export_login_hint}
+                                </span>
+                              )}
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
 
                         <Button
                           variant="ghost"

@@ -94,6 +94,13 @@
         "bullet1": "Continue secure checkout",
         "bullet2": "New users also get {credits} free credits",
         "bullet3": "Cloud story library across devices"
+      },
+      "export_file": {
+        "title": "Sign in to export your story — free with an account",
+        "description": "Create a free account to download a polished PDF, DOCX, or EPUB. New users also get 50 free credits on first sign-in.",
+        "bullet1": "Free PDF / DOCX / EPUB export after sign-in",
+        "bullet2": "50 free credits for new users (valid 1 year)",
+        "bullet3": "Cloud story library — continue on any device"
       }
     },
     "terms": "By clicking continue, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
@@ -627,7 +634,7 @@
     },
     {
       "question": "Can I export or save my generated stories?",
-      "answer": "Yes! You can easily copy your generated stories and save them in your preferred format. We also support PDF export for your convenience."
+      "answer": "Yes! You can copy your generated stories for free and save them as TXT or Markdown. Sign in to export a polished PDF, DOCX, or EPUB for free."
     }
   ],
   "share_dialog": {

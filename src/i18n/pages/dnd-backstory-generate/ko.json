@@ -43,7 +43,12 @@
       "generate_button": "DnD 배경 생성",
       "generating": "생성 중...",
       "output_title": "생성된 DnD 배경",
-      "theme_pills": ["영웅 판타지", "암울한 모험", "정치적 음모", "다크 판타지"]
+      "theme_pills": [
+        "영웅 판타지",
+        "암울한 모험",
+        "정치적 음모",
+        "다크 판타지"
+      ]
     },
     "placeholders": {
       "character_concept": "만들고 싶은 D&D 캐릭터를 설명하세요",
@@ -181,7 +186,10 @@
       "export": "내보내기",
       "exporting": "내보내는 중...",
       "generating_message": "플레이에 바로 쓸 수 있는 DnD 배경을 만드는 중...",
-      "empty_message": "여기에 traits, flaws, bonds, secrets, DM hooks가 포함된 DnD 배경이 표시됩니다."
+      "empty_message": "여기에 traits, flaws, bonds, secrets, DM hooks가 포함된 DnD 배경이 표시됩니다.",
+      "continue_short": "계속",
+      "save_cloud": "클라우드에 저장",
+      "export_login_hint": "내보내려면 로그인"
     },
     "random_prompts": [
       "파티에 숨긴 계약의 빚을 진 티플링 워락",

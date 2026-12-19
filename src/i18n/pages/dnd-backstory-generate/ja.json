@@ -43,7 +43,12 @@
       "generate_button": "DnD 背景を生成",
       "generating": "生成中...",
       "output_title": "生成された DnD 背景",
-      "theme_pills": ["英雄譚", "シリアス", "政治劇", "ダークファンタジー"]
+      "theme_pills": [
+        "英雄譚",
+        "シリアス",
+        "政治劇",
+        "ダークファンタジー"
+      ]
     },
     "placeholders": {
       "character_concept": "作りたい D&D キャラクターを説明してください",
@@ -181,7 +186,10 @@
       "export": "エクスポート",
       "exporting": "エクスポート中...",
       "generating_message": "卓で使える DnD 背景を作成中...",
-      "empty_message": "ここに traits、flaws、bonds、secrets、DM hooks を含む DnD 背景が表示されます。"
+      "empty_message": "ここに traits、flaws、bonds、secrets、DM hooks を含む DnD 背景が表示されます。",
+      "continue_short": "続き",
+      "save_cloud": "クラウドに保存",
+      "export_login_hint": "書き出すにはログイン"
     },
     "random_prompts": [
       "仲間に隠れて契約の借りを背負うティーフリングのウォーロック",

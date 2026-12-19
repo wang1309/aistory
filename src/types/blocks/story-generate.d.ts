@@ -205,6 +205,13 @@ export interface StoryGenerate {
     reader_title: string;
     button_close: string;
     button_continue: string;
+    button_continue_short: string;
+    button_save_cloud: string;
+    button_saved_cloud: string;
+    button_export: string;
+    button_export_txt: string;
+    button_export_markdown: string;
+    button_export_login_hint: string;
     loading: string;
   };
   pdf: {
@@ -238,6 +245,8 @@ export interface StoryGenerate {
     success_generated: string;
     success_copied: string;
     success_pdf_exported: string;
+    success_exported: string;
+    error_export_failed: string;
     creative_limit_reached: string;
     insufficient_credits: string;
     rate_limited: string;

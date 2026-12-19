@@ -67,7 +67,7 @@
     "name": "introduce",
     "title": "Was ist ein KI-Geschichtengenerator",
     "label": "Einführung",
-    "description": "Ein KI-Geschichtengenerator verwandelt eine kurze Idee in eine strukturierte, lesbare Geschichte. Starten Sie mit einem Genre-Tool wie dem [Fantasy-Geschichtengenerator](/fantasy-generator) oder beschreiben Sie Ihre eigene Prämisse und lassen Sie die KI Charaktere, Konflikt und Ende darum aufbauen. Wenn Sie vor dem Schreiben Struktur brauchen, ordnen Sie Akte und Wendepunkte mit dem [Plot-Generator](/plot-generator) und öffnen Sie dann die Schreibwerkstatt, um Format, Länge, Genre, Perspektive, Zielgruppe und Ton zu wählen. Ergebnisse werden in Echtzeit gestreamt und lassen sich weiterschreiben, in der Leseansicht öffnen oder als PDF exportieren.",
+    "description": "Ein KI-Geschichtengenerator verwandelt eine kurze Idee in eine strukturierte, lesbare Geschichte. Starten Sie mit einem Genre-Tool wie dem [Fantasy-Geschichtengenerator](/fantasy-generator) oder beschreiben Sie Ihre eigene Prämisse und lassen Sie die KI Charaktere, Konflikt und Ende darum aufbauen. Wenn Sie vor dem Schreiben Struktur brauchen, ordnen Sie Akte und Wendepunkte mit dem [Plot-Generator](/plot-generator) und öffnen Sie dann die Schreibwerkstatt, um Format, Länge, Genre, Perspektive, Zielgruppe und Ton zu wählen. Ergebnisse werden in Echtzeit gestreamt und lassen sich weiterschreiben, in der Leseansicht öffnen oder nach der Anmeldung als PDF exportieren.",
     "image": {
       "src": "/imgs/features/story2.avif"
     },
@@ -126,7 +126,7 @@
   "usage": {
     "name": "usage",
     "title": "Wie KI-Geschichtengeneratoren funktionieren",
-    "description": "Die meisten Story-Tools enden bei einem einzelnen Prompt. Dieser Workflow führt von der Idee bis zum fertigen Entwurf: Beginnen Sie mit einem Prompt oder Genre-Preset, ordnen Sie die Struktur mit einer Outline, schreiben Sie die Geschichte mit dem gewählten Format, der Länge, Perspektive und dem Ton und schreiben Sie den Entwurf bei Bedarf weiter. Jedes Ergebnis wird live gestreamt, öffnet sich in der Leseansicht und kann als PDF exportiert werden.",
+    "description": "Die meisten Story-Tools enden bei einem einzelnen Prompt. Dieser Workflow führt von der Idee bis zum fertigen Entwurf: Beginnen Sie mit einem Prompt oder Genre-Preset, ordnen Sie die Struktur mit einer Outline, schreiben Sie die Geschichte mit dem gewählten Format, der Länge, Perspektive und dem Ton und schreiben Sie den Entwurf bei Bedarf weiter. Jedes Ergebnis wird live gestreamt, öffnet sich in der Leseansicht und kann nach der Anmeldung als PDF exportiert werden.",
     "image": {
       "src": "/imgs/features/1.png"
     },
@@ -326,7 +326,7 @@
       },
       {
         "title": "Was macht diesen KI-Geschichtengenerator anders als andere?",
-        "description": "Unser Unterschied ist der durchgängige Story-Workflow statt eines einzelnen Textfelds: Starten Sie mit Story-Prompt-Generator oder Plot-Generator, ordnen Sie die Struktur mit dem Story-Outline-Generator, schreiben Sie den Entwurf im Haupt-Geschichtengenerator und erweitern Sie ihn mit Geschichte weiterschreiben oder in der [AI Write Workbench](/ai-write), die Story Bible und Schreibstil fortführt. Sie können Format, Länge, Genre, Perspektive, Zielgruppe und Ton anpassen, das Ergebnis in der Leseansicht prüfen und als PDF exportieren – inklusive kostenloser Tagesgenerierungen, mehrsprachiger Ausgabe und genauer Wortzählung für Englisch und CJK."
+        "description": "Unser Unterschied ist der durchgängige Story-Workflow statt eines einzelnen Textfelds: Starten Sie mit Story-Prompt-Generator oder Plot-Generator, ordnen Sie die Struktur mit dem Story-Outline-Generator, schreiben Sie den Entwurf im Haupt-Geschichtengenerator und erweitern Sie ihn mit Geschichte weiterschreiben oder in der [AI Write Workbench](/ai-write), die Story Bible und Schreibstil fortführt. Sie können Format, Länge, Genre, Perspektive, Zielgruppe und Ton anpassen, das Ergebnis in der Leseansicht prüfen und nach der Anmeldung als PDF exportieren – inklusive kostenloser Tagesgenerierungen, mehrsprachiger Ausgabe und genauer Wortzählung für Englisch und CJK."
       }
     ]
   },
@@ -599,7 +599,14 @@
       "button_continue": "Weiterschreiben",
       "button_export_pdf": "PDF exportieren",
       "button_exporting_pdf": "Exportiere...",
-      "loading": "KI erstellt Ihre Geschichte..."
+      "loading": "KI erstellt Ihre Geschichte...",
+      "button_continue_short": "Weiter",
+      "button_save_cloud": "In der Cloud speichern",
+      "button_saved_cloud": "Gespeichert",
+      "button_export": "Exportieren",
+      "button_export_txt": "TXT",
+      "button_export_markdown": "Markdown",
+      "button_export_login_hint": "Zum Exportieren anmelden"
     },
     "pdf": {
       "generated_at": "Erstellt am",
@@ -634,7 +641,9 @@
       "success_pdf_exported": "PDF erfolgreich exportiert!",
       "creative_limit_reached": "Die kostenlosen Nutzungen für heute sind aufgebraucht. Neue Nutzer erhalten bei der ersten Anmeldung 50 Credits.",
       "insufficient_credits": "Nicht genügend Guthaben",
-      "rate_limited": "Zu viele Anfragen heute. Bitte später erneut versuchen."
+      "rate_limited": "Zu viele Anfragen heute. Bitte später erneut versuchen.",
+      "success_exported": "Erfolgreich exportiert!",
+      "error_export_failed": "Export fehlgeschlagen. Bitte erneut versuchen."
     },
     "quota": {
       "remaining_today": "Heute verbleibend",

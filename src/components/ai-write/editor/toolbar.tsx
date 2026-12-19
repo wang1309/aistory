@@ -1,8 +1,14 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { useLocale } from "next-intl";
+import { useOpenPanel } from "@openpanel/nextjs";
+import {
+  buildPostAuthResumeTrackingPayload,
+  consumePendingAuthResume,
+  writePendingAuthResume,
+} from "@/lib/auth-resume";
 import { Toggle } from "@/components/ui/toggle";
 import {
   Tooltip,
@@ -60,6 +66,7 @@ import {
   RiFocusLine,
   RiFileWordLine,
   RiBookLine,
+  RiLockLine,
 } from "react-icons/ri";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -231,7 +238,7 @@ type ToolbarProps = {
   title?: string;
   plainText?: string;
   isAuthenticated?: boolean;
-  onSignIn?: () => void;
+  onSignIn?: (context?: "export") => void;
 };
 
 function ToolbarButton({
@@ -273,11 +280,20 @@ function Divider() {
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
+type ExportFormat = "markdown" | "txt" | "pdf" | "docx" | "epub";
+
+function requiresLoginForExport(format: ExportFormat) {
+  return format === "pdf" || format === "docx" || format === "epub";
+}
+
 export function Toolbar({ editor, autocompleteOn, onToggleAutocomplete, focusMode, onToggleFocusMode, title, plainText, isAuthenticated, onSignIn }: ToolbarProps) {
   const locale = useLocale();
   const copy = getCopy(locale);
+  const { track } = useOpenPanel();
 
-  const needLogin = locale.startsWith("zh") ? "请先登录后再导出" : "Please sign in to export";
+  const needLogin = locale.startsWith("zh")
+    ? "登录后免费导出 PDF / DOCX / EPUB"
+    : "Sign in to export PDF, DOCX, or EPUB for free";
 
   const [imageDialogOpen, setImageDialogOpen] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
@@ -379,32 +395,29 @@ export function Toolbar({ editor, autocompleteOn, onToggleAutocomplete, focusMod
     editor.chain().focus().extendMarkRange("link").unsetLink().run();
   }, [editor]);
 
-  const handleExport = useCallback(async (format: "markdown" | "txt" | "pdf" | "docx" | "epub") => {
-    if (!isAuthenticated) {
-      onSignIn?.();
-      toast.error(needLogin);
-      return;
-    }
-
-    const text = plainText ?? editor.getText();
-    if (!text.trim()) {
-      toast.error(copy.exportEmpty);
-      return;
-    }
-    const t = title ?? "";
-
-    try {
+  const runExport = useCallback(
+    async ({
+      format,
+      text,
+      html,
+      docTitle,
+    }: {
+      format: ExportFormat;
+      text: string;
+      html: string;
+      docTitle: string;
+    }) => {
       if (format === "markdown") {
         const TurndownService = (await import("turndown")).default;
         const turndown = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced" });
-        const md = turndown.turndown(editor.getHTML());
-        downloadFile(md, getExportFilename(t, "md"), "text/markdown;charset=utf-8");
+        const md = turndown.turndown(html);
+        downloadFile(md, getExportFilename(docTitle, "md"), "text/markdown;charset=utf-8");
       } else if (format === "txt") {
-        downloadFile(text, getExportFilename(t, "txt"), "text/plain;charset=utf-8");
+        downloadFile(text, getExportFilename(docTitle, "txt"), "text/plain;charset=utf-8");
       } else if (format === "pdf") {
         const { exportStoryToPdf } = await import("@/lib/pdf-export");
         await exportStoryToPdf(text, {
-          title: t || "Untitled",
+          title: docTitle || "Untitled",
           prompt: "",
           wordCount: text.length,
           generatedAt: new Date(),
@@ -421,16 +434,83 @@ export function Toolbar({ editor, autocompleteOn, onToggleAutocomplete, focusMod
         });
       } else if (format === "docx") {
         const { exportToDocx } = await import("@/lib/docx-export");
-        await exportToDocx({ title: t || "Untitled", html: editor.getHTML() });
+        await exportToDocx({ title: docTitle || "Untitled", html });
       } else if (format === "epub") {
         const { exportToEpub } = await import("@/lib/epub-export");
-        await exportToEpub({ title: t || "Untitled", html: editor.getHTML(), locale });
+        await exportToEpub({ title: docTitle || "Untitled", html, locale });
       }
+    },
+    [locale]
+  );
+
+  const handleExport = useCallback(async (format: ExportFormat) => {
+    const text = plainText ?? editor.getText();
+    if (!text.trim()) {
+      toast.error(copy.exportEmpty);
+      return;
+    }
+    const t = title ?? "";
+    const html = editor.getHTML();
+
+    track("export_clicked", {
+      format,
+      source_page: "ai-write",
+      logged_in: !!isAuthenticated,
+    });
+
+    if (requiresLoginForExport(format) && !isAuthenticated) {
+      writePendingAuthResume({
+        source: "story_export",
+        action: "export_file",
+        sourcePage: "ai-write",
+        startedAt: Date.now(),
+        payload: {
+          exportFormat: format,
+          text,
+          html,
+          title: t,
+        },
+      });
+      onSignIn?.("export");
+      toast.error(needLogin);
+      return;
+    }
+
+    try {
+      await runExport({ format, text, html, docTitle: t });
       toast.success(copy.exported);
     } catch {
       toast.error(copy.exportFailed);
     }
-  }, [copy, editor, plainText, title, locale, isAuthenticated, onSignIn, needLogin]);
+  }, [copy, editor, plainText, title, isAuthenticated, onSignIn, needLogin, runExport, track]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const resume = consumePendingAuthResume("export_file", {
+      sourcePage: "ai-write",
+    });
+    if (!resume || resume.source !== "story_export") return;
+
+    const payload = resume.payload;
+    const format = payload.exportFormat;
+    if (format !== "pdf" && format !== "docx" && format !== "epub") return;
+
+    const text = typeof payload.text === "string" ? payload.text : "";
+    const html = typeof payload.html === "string" ? payload.html : "";
+    const docTitle = typeof payload.title === "string" ? payload.title : "";
+    if (!text.trim() && !html.trim()) return;
+
+    track("post_auth_action_resumed", buildPostAuthResumeTrackingPayload(resume));
+    void (async () => {
+      try {
+        await runExport({ format, text, html, docTitle });
+        toast.success(copy.exported);
+      } catch {
+        toast.error(copy.exportFailed);
+      }
+    })();
+  }, [copy.exportFailed, copy.exported, isAuthenticated, runExport, track]);
 
   return (
     <TooltipProvider>
@@ -797,14 +877,23 @@ export function Toolbar({ editor, autocompleteOn, onToggleAutocomplete, focusMod
             <DropdownMenuItem onClick={() => void handleExport("pdf")}>
               <RiFilePdf2Line className="mr-2 size-4" />
               {copy.exportPdf}
+              {!isAuthenticated && (
+                <RiLockLine className="ml-auto size-3.5 text-muted-foreground" />
+              )}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => void handleExport("docx")}>
               <RiFileWordLine className="mr-2 size-4" />
               {copy.exportDocx}
+              {!isAuthenticated && (
+                <RiLockLine className="ml-auto size-3.5 text-muted-foreground" />
+              )}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => void handleExport("epub")}>
               <RiBookLine className="mr-2 size-4" />
               {copy.exportEpub}
+              {!isAuthenticated && (
+                <RiLockLine className="ml-auto size-3.5 text-muted-foreground" />
+              )}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

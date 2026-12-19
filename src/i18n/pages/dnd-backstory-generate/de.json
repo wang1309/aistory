@@ -43,7 +43,12 @@
       "generate_button": "DnD Hintergrund generieren",
       "generating": "Wird generiert...",
       "output_title": "Generierter DnD Hintergrund",
-      "theme_pills": ["Heroische Fantasy", "Düsteres Abenteuer", "Politische Intrige", "Dark Fantasy"]
+      "theme_pills": [
+        "Heroische Fantasy",
+        "Düsteres Abenteuer",
+        "Politische Intrige",
+        "Dark Fantasy"
+      ]
     },
     "placeholders": {
       "character_concept": "Beschreibe den D&D-Charakter, den du erstellen willst",
@@ -181,7 +186,10 @@
       "export": "Exportieren",
       "exporting": "Exportiere...",
       "generating_message": "Es wird ein spielbarer DnD-Hintergrund geschmiedet...",
-      "empty_message": "Hier erscheint ein strukturierter DnD-Hintergrund mit Traits, Flaws, Bonds, Secrets und DM Hooks."
+      "empty_message": "Hier erscheint ein strukturierter DnD-Hintergrund mit Traits, Flaws, Bonds, Secrets und DM Hooks.",
+      "continue_short": "Weiter",
+      "save_cloud": "In der Cloud speichern",
+      "export_login_hint": "Zum Exportieren anmelden"
     },
     "random_prompts": [
       "Ein Tiefling-Warlock mit einer geheimen Schuld gegenüber einem Erzfee-Patron",

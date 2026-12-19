@@ -43,7 +43,12 @@
       "generate_button": "生成 DnD 背景故事",
       "generating": "生成中...",
       "output_title": "生成的 DnD 背景故事",
-      "theme_pills": ["英雄奇幻", "严峻冒险", "政治阴谋", "黑暗奇幻"]
+      "theme_pills": [
+        "英雄奇幻",
+        "严峻冒险",
+        "政治阴谋",
+        "黑暗奇幻"
+      ]
     },
     "placeholders": {
       "character_concept": "描述你想创建的 D&D 角色，例如：'向邪精灵欠下契约债务并对队友隐瞒真相的提夫林术士'",
@@ -181,7 +186,10 @@
       "export": "导出",
       "exporting": "导出中...",
       "generating_message": "正在为你的角色锻造可直接跑团使用的 DnD 背景故事...",
-      "empty_message": "这里会显示结构化的 DnD 背景故事，包含性格、缺陷、羁绊、秘密与 DM hooks。"
+      "empty_message": "这里会显示结构化的 DnD 背景故事，包含性格、缺陷、羁绊、秘密与 DM hooks。",
+      "continue_short": "续写",
+      "save_cloud": "保存到云端",
+      "export_login_hint": "登录后导出"
     },
     "random_prompts": [
       "向邪精灵欠下契约债务并对队友隐瞒真相的提夫林术士",

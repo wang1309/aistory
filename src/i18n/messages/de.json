@@ -94,6 +94,13 @@
         "bullet1": "Sicher zur Kasse",
         "bullet2": "Neue Nutzer erhalten zusätzlich {credits} kostenlose Credits",
         "bullet3": "Cloud-Story-Bibliothek für alle Geräte"
+      },
+      "export_file": {
+        "title": "Anmelden und Geschichte kostenlos als PDF / DOCX / EPUB exportieren",
+        "description": "Erstelle ein kostenloses Konto, um eine ansprechend formatierte PDF-, DOCX- oder EPUB-Datei herunterzuladen. Neue Nutzer erhalten bei der ersten Anmeldung zusätzlich 50 kostenlose Credits.",
+        "bullet1": "Kostenloser PDF- / DOCX- / EPUB-Export nach der Anmeldung",
+        "bullet2": "50 kostenlose Credits für neue Nutzer (1 Jahr gültig)",
+        "bullet3": "Cloud-Story-Bibliothek – auf jedem Gerät weiterschreiben"
       }
     },
     "terms": "Mit dem Fortfahren stimmst du unseren <terms>Nutzungsbedingungen</terms> und unserer <privacy>Datenschutzerklärung</privacy> zu."
@@ -627,7 +634,7 @@
     },
     {
       "question": "Kann ich meine generierten Geschichten exportieren oder speichern?",
-      "answer": "Ja! Sie können Ihre generierten Geschichten einfach kopieren und in Ihrem bevorzugten Format speichern. Wir unterstützen auch den PDF-Export für Ihren Komfort."
+      "answer": "Ja! Sie können Ihre generierten Geschichten kostenlos kopieren und als TXT oder Markdown speichern. Nach der Anmeldung exportieren Sie sie kostenlos als PDF, DOCX oder EPUB."
     }
   ],
   "share_dialog": {

@@ -4,6 +4,7 @@ import { NEW_USER_CREDITS } from "@/lib/credit-config";
 export type SignModalVariant =
   | "quota_exhausted"
   | "save_story"
+  | "export_file"
   | "continue_writing"
   | "engagement"
   | "checkout"
@@ -34,6 +35,10 @@ const VARIANT_COPY_KEYS: Record<
     title: "sign_modal.variants.save_story.title",
     description: "sign_modal.variants.save_story.description",
   },
+  export_file: {
+    title: "sign_modal.variants.export_file.title",
+    description: "sign_modal.variants.export_file.description",
+  },
   continue_writing: {
     title: "sign_modal.continue_ai_write_title",
     description: "sign_modal.continue_ai_write_description",
@@ -56,6 +61,8 @@ function resolveActionFromSource(source?: AuthSource | null): AuthAction | undef
   switch (source) {
     case "story_save":
       return "save_story";
+    case "story_export":
+      return "export_file";
     case "story_like":
       return "like_story";
     case "story_comment":
@@ -85,6 +92,8 @@ export function resolveSignModalVariant({
       return "quota_exhausted";
     case "save_story":
       return "save_story";
+    case "export_file":
+      return "export_file";
     case "continue_writing":
       return "continue_writing";
     case "like_story":

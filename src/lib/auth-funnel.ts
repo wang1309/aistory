@@ -1,6 +1,7 @@
 export type AuthSource =
   | "header"
   | "story_save"
+  | "story_export"
   | "story_like"
   | "story_comment"
   | "ai_write"
@@ -10,6 +11,7 @@ export type AuthSource =
 export type AuthAction =
   | "sign_in"
   | "save_story"
+  | "export_file"
   | "like_story"
   | "comment_story"
   | "continue_writing"

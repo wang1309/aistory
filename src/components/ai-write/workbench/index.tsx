@@ -2458,8 +2458,14 @@ If no issues found, return: {"issues":[],"summary":"No significant consistency i
               title={title}
               plainText={plainText}
               isAuthenticated={!!user}
-              onSignIn={() =>
-                requireAuth({ source: "ai_write", action: "continue_writing" })
+              onSignIn={(context) =>
+                context === "export"
+                  ? requireAuth({
+                      source: "story_export",
+                      action: "export_file",
+                      sourcePage: "ai-write",
+                    })
+                  : requireAuth({ source: "ai_write", action: "continue_writing" })
               }
               reviewLabels={copy.reviewLabels}
               needLoginLabel={copy.needLoginAction}
