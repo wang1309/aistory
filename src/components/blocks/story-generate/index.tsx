@@ -1,7 +1,7 @@
 "use client";
 
 import GeneratorNavTabs from "@/components/generator-nav-tabs";
-import { Zap, Sparkles, Palette, Castle, Rocket, Heart, Search, PenTool } from "lucide-react";
+import { Zap, Sparkles, Palette, Castle, Rocket, Heart, Search, PenTool, Maximize2 } from "lucide-react";
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,10 @@ const StoryHistoryDropdown = dynamic(() => import("@/components/story-history-dr
   loading: () => null,
 });
 const StoryShareDialog = dynamic(() => import("@/components/story/story-share-dialog"), {
+  ssr: false,
+  loading: () => null,
+});
+const StoryReaderDialog = dynamic(() => import("@/components/story/story-reader-dialog"), {
   ssr: false,
   loading: () => null,
 });
@@ -200,6 +204,7 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
   const [turnstileToken, setTurnstileToken] = useState<string>("");
   // creative 每日免费额度(localStorage 镜像,用于 UI 即时反馈)
   const [shareDialogOpen, setShareDialogOpen] = useState(false);
+  const [readerDialogOpen, setReaderDialogOpen] = useState(false);
   const confettiModuleRef = useRef<((opts?: any) => void) | null>(null);
   const turnstileRef = useRef<TurnstileInvisibleHandle>(null);
   const promptRef = useRef<HTMLTextAreaElement | null>(null);
@@ -1617,6 +1622,17 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
                           <Icon name="download" className="size-3.5" />
                           PDF
                         </Button>
+
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setReaderDialogOpen(true)}
+                          aria-label={section.output.button_expand}
+                          className="gap-1.5 text-[11px]"
+                        >
+                          <Maximize2 className="size-3.5" />
+                          {section.output.button_expand}
+                        </Button>
                       </div>
                     )}
 
@@ -1664,6 +1680,21 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
           onSelect={handleConfirmSave}
           locale={locale}
           isSaving={isSavingStory}
+        />
+
+        <StoryReaderDialog
+          open={readerDialogOpen}
+          onOpenChange={setReaderDialogOpen}
+          label={section.output.title}
+          title={section.output.reader_title}
+          meta={`${section.output.word_count.replace("{count}", wordCount.toLocaleString())} · ${section.output.status_complete}`}
+          content={generatedStory}
+          closeLabel={section.output.button_close}
+          continueLabel={section.output.button_continue}
+          onContinue={() => {
+            setReaderDialogOpen(false);
+            handleContinueInAiWrite();
+          }}
         />
 
         <StoryShareDialog

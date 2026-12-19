@@ -593,6 +593,10 @@
       "word_count": "{count} Wörter",
       "button_copy": "Kopieren",
       "button_regenerate": "Neu generieren",
+      "button_expand": "Vergrößern",
+      "reader_title": "Leseansicht",
+      "button_close": "Schließen",
+      "button_continue": "Weiterschreiben",
       "button_export_pdf": "PDF exportieren",
       "button_exporting_pdf": "Exportiere...",
       "loading": "KI erstellt Ihre Geschichte..."

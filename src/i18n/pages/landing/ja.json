@@ -593,6 +593,10 @@
       "word_count": "{count}語",
       "button_copy": "コピー",
       "button_regenerate": "再生成",
+      "button_expand": "拡大",
+      "reader_title": "読書ビュー",
+      "button_close": "閉じる",
+      "button_continue": "続きを書く",
       "button_export_pdf": "PDF出力",
       "button_exporting_pdf": "出力中...",
       "loading": "AIがストーリーを作成しています..."

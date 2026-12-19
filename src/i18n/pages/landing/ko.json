@@ -593,6 +593,10 @@
       "word_count": "{count}단어",
       "button_copy": "복사",
       "button_regenerate": "재생성",
+      "button_expand": "확대",
+      "reader_title": "읽기 보기",
+      "button_close": "닫기",
+      "button_continue": "계속 쓰기",
       "button_export_pdf": "PDF 내보내기",
       "button_exporting_pdf": "내보내는 중...",
       "loading": "AI가 스토리를 만들고 있습니다..."

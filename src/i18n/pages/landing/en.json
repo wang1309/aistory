@@ -595,6 +595,10 @@
       "button_export_pdf": "Export PDF",
       "button_exporting_pdf": "Exporting...",
       "button_regenerate": "Regenerate",
+      "button_expand": "Expand",
+      "reader_title": "Reading View",
+      "button_close": "Close",
+      "button_continue": "Continue Writing",
       "loading": "AI is crafting your story..."
     },
     "pdf": {

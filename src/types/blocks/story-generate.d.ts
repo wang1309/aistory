@@ -201,6 +201,10 @@ export interface StoryGenerate {
     button_export_pdf: string;
     button_exporting_pdf: string;
     button_regenerate: string;
+    button_expand: string;
+    reader_title: string;
+    button_close: string;
+    button_continue: string;
     loading: string;
   };
   pdf: {

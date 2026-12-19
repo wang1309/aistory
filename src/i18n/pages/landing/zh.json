@@ -595,6 +595,10 @@
       "button_export_pdf": "导出PDF",
       "button_exporting_pdf": "导出中...",
       "button_regenerate": "重新生成",
+      "button_expand": "放大阅读",
+      "reader_title": "沉浸阅读",
+      "button_close": "关闭",
+      "button_continue": "继续写作",
       "loading": "AI 正在创作您的故事..."
     },
     "pdf": {

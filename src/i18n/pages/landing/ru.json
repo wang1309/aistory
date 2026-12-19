@@ -595,6 +595,10 @@
       "button_export_pdf": "Экспорт PDF",
       "button_exporting_pdf": "Экспорт...",
       "button_regenerate": "Перегенерировать",
+      "button_expand": "Увеличить",
+      "reader_title": "Режим чтения",
+      "button_close": "Закрыть",
+      "button_continue": "Продолжить писать",
       "loading": "ИИ создаёт вашу историю..."
     },
     "pdf": {
