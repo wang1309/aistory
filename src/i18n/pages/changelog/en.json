@@ -6,6 +6,20 @@
     "description": "Stay updated with our latest features, improvements, bug fixes, and security updates",
     "items": [
       {
+        "version": "v1.3.21",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "improvement",
+            "items": [
+              "Added credit value and usage estimates to pricing cards: each plan now shows its per-credit price, estimated Standard/Creative model generations, and an AI Writing note about token-based billing",
+              "Split the billing FAQ into separate entries for flat-rate generator tools and AI Writing token pricing ($0.15 per million input tokens, $0.30 per million output tokens)",
+              "The AI Writing note on each card now links directly to the matching billing FAQ and expands it automatically"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.20",
         "date": "2026-12-11",
         "changes": [

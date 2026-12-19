@@ -6,6 +6,20 @@
     "description": "Bleiben Sie auf dem Laufenden über unsere neuesten Funktionen, Verbesserungen, Fehlerbehebungen und Sicherheitsupdates",
     "items": [
       {
+        "version": "v1.3.21",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "improvement",
+            "items": [
+              "Preiskarten zeigen jetzt den Credit-Wert und geschätzte Nutzungen: Jeder Plan enthält den Preis pro Credit, geschätzte Generierungen mit Standard-/Kreativmodell sowie einen Hinweis zur Token-Abrechnung von AI Writing",
+              "Die Abrechnungs-FAQ wurde aufgeteilt: separate Erklärungen für feste Credit-Preise der Generator-Tools und für die AI-Writing-Token-Abrechnung ($0.15 pro Million Input-Tokens, $0.30 pro Million Output-Tokens)",
+              "Der AI-Writing-Hinweis auf jeder Karte verlinkt direkt auf die passende FAQ und klappt sie automatisch auf"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.20",
         "date": "2026-12-11",
         "changes": [

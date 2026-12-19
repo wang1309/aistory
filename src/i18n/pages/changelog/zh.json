@@ -6,6 +6,20 @@
     "description": "了解我们最新的功能改进、问题修复和安全更新",
     "items": [
       {
+        "version": "v1.3.21",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "improvement",
+            "items": [
+              "定价页新增积分价值与可用次数说明：每张套餐卡片展示每积分单价、基础/创意模型预计可用次数，以及 AI Writing 按实际输入输出 Token 扣减积分的提示",
+              "拆分计费 FAQ：分别说明生成器工具固定积分计费与 AI Writing Token 计费规则（输入 $0.15/百万 tokens，输出 $0.30/百万 tokens）",
+              "卡片中的 AI Writing 说明支持锚点跳转，点击即可定位并展开对应计费 FAQ"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.20",
         "date": "2026-12-11",
         "changes": [
