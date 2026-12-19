@@ -928,7 +928,6 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
 
   useGeneratorShortcuts({
     onGenerate: handleGenerate,
-    onFocusInput: () => promptRef.current?.focus(),
     onQuickSave: handleSaveClick,
   });
 

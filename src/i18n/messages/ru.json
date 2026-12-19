@@ -26,6 +26,7 @@
   "footer": {
     "name_generator": "Генераторы имён",
     "story_generator": "Генератор историй",
+    "new_tools": "Новые инструменты",
     "rewrite": "Инструменты перезаписи"
   },
   "sign_modal": {
@@ -483,6 +484,9 @@
     },
     "tab_story": "Генератор историй",
     "tab_creative": "Творчество",
+    "home_tab_genres": "Жанры",
+    "home_tab_plot_continuation": "Сюжет и продолжение",
+    "home_tab_characters_formats": "Персонажи и форматы",
     "search_placeholder": "Поиск инструмента по названию или сценарию...",
     "filter_all": "Все",
     "filter_story": "История",

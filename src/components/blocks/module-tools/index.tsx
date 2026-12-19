@@ -3,6 +3,8 @@ import {
   getAllTools,
   getToolGroup,
   getToolsByModule,
+  getToolsBySlugs,
+  type HomeStoryTab,
   type ModuleId,
 } from "@/services/tools";
 import { getTranslations } from "next-intl/server";
@@ -44,6 +46,13 @@ interface ModuleToolsSectionProps {
    * grouped:无搜索/筛选,按分类分组的静态目录(AI Write 目录页用)。
    */
   layout?: "explorer" | "grouped";
+  /** explorer 布局下是否渲染搜索框,默认 true。 */
+  showSearch?: boolean;
+  /**
+   * explorer 布局下的定制 Tab 分组(首页“故事闭环”用)。
+   * 传入后工具列表只保留这些分组里的 slug,并按分组顺序展示。
+   */
+  curatedTabs?: HomeStoryTab[];
 }
 
 export default async function ModuleToolsSection({
@@ -57,13 +66,20 @@ export default async function ModuleToolsSection({
   locale,
   variant = "media",
   layout = "explorer",
+  showSearch = true,
+  curatedTabs,
 }: ModuleToolsSectionProps) {
   const t = locale
     ? await getTranslations({ locale })
     : await getTranslations();
   const moduleTools =
     module === "all" ? getAllTools() : getToolsByModule(module);
-  const tools = moduleTools.filter((tool) =>
+  const baseTools = curatedTabs?.length
+    ? getToolsBySlugs([
+        ...new Set(curatedTabs.flatMap((tab) => tab.slugs)),
+      ]).filter((tool) => module === "all" || tool.module === module)
+    : moduleTools;
+  const tools = baseTools.filter((tool) =>
     excludeSlug ? tool.slug !== excludeSlug : true
   );
 
@@ -110,6 +126,8 @@ export default async function ModuleToolsSection({
         accent={accent}
         groupedChips={groupedChips}
         variant={variant}
+        showSearch={showSearch}
+        curatedTabs={curatedTabs}
       />
     );
   }

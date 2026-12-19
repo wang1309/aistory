@@ -26,6 +26,7 @@
   "footer": {
     "name_generator": "名字生成器",
     "story_generator": "故事生成器",
+    "new_tools": "最新工具",
     "rewrite": "改写工具"
   },
   "sign_modal": {
@@ -486,6 +487,9 @@
     },
     "tab_story": "故事生成器",
     "tab_creative": "创意",
+    "home_tab_genres": "故事类型",
+    "home_tab_plot_continuation": "情节与续写",
+    "home_tab_characters_formats": "角色与格式",
     "search_placeholder": "搜索工具名称或使用场景...",
     "filter_all": "全部",
     "filter_story": "故事",

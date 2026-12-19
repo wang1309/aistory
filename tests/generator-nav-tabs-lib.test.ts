@@ -38,14 +38,12 @@ test("getCenteredTabScrollLeft clamps to the scrollable bounds", () => {
   );
 });
 
-test("story generator hides the tool-directory nav on mobile", () => {
+test("story generator no longer renders the tool-directory nav above the workbench", () => {
   const generatorSource = readFileSync(
     "src/components/blocks/story-generate/index.tsx",
     "utf8"
   );
 
-  assert.match(
-    generatorSource,
-    /hidden border-y border-border\/70 bg-card md:block/
-  );
+  assert.doesNotMatch(generatorSource, /GeneratorNavTabs/);
+  assert.doesNotMatch(generatorSource, /generator-nav-tabs/);
 });

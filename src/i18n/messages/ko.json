@@ -26,6 +26,7 @@
   "footer": {
     "name_generator": "이름 생성기",
     "story_generator": "스토리 생성기",
+    "new_tools": "새 도구",
     "rewrite": "리라이트 도구"
   },
   "sign_modal": {
@@ -483,6 +484,9 @@
     },
     "tab_story": "스토리 생성기",
     "tab_creative": "크리에이티브",
+    "home_tab_genres": "장르",
+    "home_tab_plot_continuation": "플롯 & 이어쓰기",
+    "home_tab_characters_formats": "캐릭터 & 형식",
     "search_placeholder": "도구 이름이나 용도로 검색...",
     "filter_all": "전체",
     "filter_story": "스토리",

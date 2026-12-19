@@ -1,30 +1,24 @@
+import { Fragment } from "react";
 import { Footer as FooterType } from "@/types/blocks/footer";
 import Icon from "@/components/icon";
 import { useTranslations } from "next-intl";
 import { getToolsBySlugs, type Tool } from "@/services/tools";
 import FooterColumn, {
-  type FooterColumnGroup,
   type FooterColumnLink,
 } from "./footer-column";
 
-const NAME_GENERATOR_TOOL_SLUGS = [
-  "elf-name-generator",
-  "pen-name-generator",
-  "gang-name-generator",
-  "band-name-generator",
-  "middle-name-generator",
-  "city-nickname-generator",
-  "youtube-name-generator",
+// Footer 的 Story Generator 子分类只保留核心入口，避免全量工具链接稀释主页权重。
+const STORY_GENERATOR_FOOTER_SLUGS = [
+  "backstory-generator",
+  "fanfic-generator",
+  "romance-story-generator",
+  "fantasy-generator",
+  "dnd-backstory-generator",
+  "plot-generator",
 ];
 
-const REWRITE_TOOL_SLUGS = ["essay-extender", "paragraph-rewriter", "ai-humanizer"];
-
-const GENRE_STORY_TOOL_SLUGS = [
-  "horror-story-generator",
-  "mystery-story-generator",
-  "sci-fi-story-generator",
-  "adventure-story-generator",
-];
+// New Tools 列暂时只展示 Story Continuer。
+const NEW_TOOLS_FOOTER_SLUGS = ["story-continuer"];
 
 export default function Footer({ footer }: { footer: FooterType }) {
   const t = useTranslations();
@@ -38,13 +32,12 @@ export default function Footer({ footer }: { footer: FooterType }) {
     return null;
   }
 
-  const nameTools = getToolsBySlugs(NAME_GENERATOR_TOOL_SLUGS);
-  const rewriteTools = getToolsBySlugs(REWRITE_TOOL_SLUGS);
-  const genreStoryTools = getToolsBySlugs(GENRE_STORY_TOOL_SLUGS);
+  const storyTools = getToolsBySlugs(STORY_GENERATOR_FOOTER_SLUGS);
+  const newTools = getToolsBySlugs(NEW_TOOLS_FOOTER_SLUGS);
 
   const navItems = footer.nav?.items ?? [];
   // Creative 列没有稳定 id,标题又是多语言的,靠它独有的 /ai-tools/ 子链接
-  // 识别(locale 与列顺序无关);它现在作为子分类折叠进 AI Write。
+  // 识别(locale 与列顺序无关);该列不再在 footer 展示。
   const creativeItem = navItems.find((nav) =>
     nav.children?.some(
       (c) =>
@@ -112,10 +105,8 @@ export default function Footer({ footer }: { footer: FooterType }) {
             </div>
 
             {/* Link columns: independent accordion cells in a responsive grid.
-                AI Write keeps a static always-open title; its tool groups
-                (Story / Name Generators / Rewrite / Creative) nest as collapsed
-                sub-categories. About/Friend stay flat accordions. */}
-            <div className="grid min-w-0 grid-cols-1 gap-y-4 sm:grid-cols-2 lg:max-w-4xl lg:grid-cols-3 lg:gap-x-10">
+                AI Write/About/Friend stay flat, always-open columns. */}
+            <div className="grid min-w-0 grid-cols-1 gap-y-4 sm:grid-cols-2 xl:max-w-4xl xl:grid-cols-4 xl:gap-x-8">
               {navItems.map((item, i) => {
                 const navChildren = (item.children ?? []).map((iitem) => ({
                   title: iitem.title ?? "",
@@ -123,78 +114,33 @@ export default function Footer({ footer }: { footer: FooterType }) {
                   target: iitem.target,
                 }));
 
-                // First nav column (AI Write) hosts every tool group as a
-                // collapsible sub-category.
+                // First nav column (AI Write) renders its story tools flat.
                 if (i === 0) {
-                  const storyItems: FooterColumnLink[] = navChildren.map((item) => ({
-                    title: item.title,
-                    url: item.url,
-                    target: item.target,
-                  }));
-                  const existingUrls = new Set(
-                    storyItems.map((item) => item.url).filter(Boolean)
-                  );
-                  const genreLinks = toColumnLinks(genreStoryTools).filter(
-                    (link) => link.url && !existingUrls.has(link.url)
-                  );
-                  const fantasyIndex = storyItems.findIndex(
-                    (item) => item.url === "/fantasy-generator"
-                  );
-                  const allToolsIndex = storyItems.findIndex(
-                    (item) => item.url === "/ai-tools"
-                  );
-                  const insertAt =
-                    fantasyIndex >= 0
-                      ? fantasyIndex + 1
-                      : allToolsIndex >= 0
-                        ? allToolsIndex
-                        : storyItems.length;
-                  storyItems.splice(insertAt, 0, ...genreLinks);
-
-                  const groups: FooterColumnGroup[] = [
-                    {
-                      id: "story-generator",
-                      title: t("footer.story_generator"),
-                      items: storyItems,
-                    },
+                  const storyItems: FooterColumnLink[] = [
+                    ...toColumnLinks(storyTools),
+                    { title: t("ai_tools.tools_hub_nav"), url: "/ai-tools" },
                   ];
-                  if (nameTools.length > 0) {
-                    groups.push({
-                      id: "name-generators",
-                      title: t("footer.name_generator"),
-                      items: toColumnLinks(nameTools),
-                    });
-                  }
-                  if (rewriteTools.length > 0) {
-                    groups.push({
-                      id: "rewrite",
-                      title: t("footer.rewrite"),
-                      items: toColumnLinks(rewriteTools),
-                    });
-                  }
-                  if (creativeItem) {
-                    groups.push({
-                      id: "creative",
-                      title: creativeItem.title ?? "",
-                      items: (creativeItem.children ?? []).map((iitem) => ({
-                        title: iitem.title ?? "",
-                        url: iitem.url,
-                        target: iitem.target,
-                      })),
-                    });
-                  }
                   return (
-                    <FooterColumn
-                      key={`nav-${i}`}
-                      columnId={`nav-${i}`}
-                      title={item.title ?? ""}
-                      collapsible={false}
-                      groups={groups}
-                    />
+                    <Fragment key={`nav-${i}`}>
+                      <FooterColumn
+                        columnId={`nav-${i}`}
+                        title={item.title ?? ""}
+                        collapsible={false}
+                        items={storyItems}
+                      />
+                      {newTools.length > 0 && (
+                        <FooterColumn
+                          columnId="new-tools"
+                          title={t("footer.new_tools")}
+                          collapsible={false}
+                          items={toColumnLinks(newTools)}
+                        />
+                      )}
+                    </Fragment>
                   );
                 }
 
-                // Creative now nests under AI Write — not a top-level column.
+                // Creative is hidden from the footer.
                 if (item === creativeItem) {
                   return null;
                 }

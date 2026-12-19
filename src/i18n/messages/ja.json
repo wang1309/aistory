@@ -26,6 +26,7 @@
   "footer": {
     "name_generator": "ネームジェネレーター",
     "story_generator": "ストーリージェネレーター",
+    "new_tools": "新着ツール",
     "rewrite": "リライトツール"
   },
   "sign_modal": {
@@ -483,6 +484,9 @@
     },
     "tab_story": "ストーリージェネレーター",
     "tab_creative": "クリエイティブ",
+    "home_tab_genres": "ジャンル",
+    "home_tab_plot_continuation": "プロット＆続き",
+    "home_tab_characters_formats": "キャラクター＆フォーマット",
     "search_placeholder": "ツール名や用途で検索...",
     "filter_all": "すべて",
     "filter_story": "ストーリー",

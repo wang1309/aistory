@@ -1,6 +1,5 @@
 "use client";
 
-import GeneratorNavTabs from "@/components/generator-nav-tabs";
 import { Zap, Sparkles, Palette, Castle, Rocket, Heart, Search, PenTool, Maximize2 } from "lucide-react";
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
@@ -978,11 +977,6 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
 
   useGeneratorShortcuts({
     onGenerate: handleGenerateClick,
-    onFocusInput: () => {
-      if (promptRef.current) {
-        promptRef.current.focus();
-      }
-    },
     onQuickSave: () => {
       if (!isGenerating && !isSavingStory && !hasSavedCurrentStory) {
         handleSaveClick();
@@ -1244,10 +1238,6 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
             </p>
           </div>
 
-        </div>
-
-        <div className="hidden border-y border-border/70 bg-card md:block">
-          <GeneratorNavTabs autoMarquee={false} />
         </div>
 
         {/* Main Workbench Panel — two-column workspace */}

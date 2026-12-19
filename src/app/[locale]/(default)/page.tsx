@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import nextDynamic from "next/dynamic";
 import { getLandingPage } from "@/services/page";
+import { HOME_STORY_TABS } from "@/services/tools";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/lib/seo";
 // Shared section components (same as comic-generator page)
@@ -24,7 +25,6 @@ const Branding = nextDynamic(() => import("@/components/blocks/branding"));
 const Showcase = nextDynamic(() => import("@/components/blocks/showcase"));
 const Stats = nextDynamic(() => import("@/components/blocks/stats"));
 const Pricing = nextDynamic(() => import("@/components/blocks/pricing"));
-const Testimonial = nextDynamic(() => import("@/components/blocks/testimonial"));
 
 // Loading placeholder components
 function SectionSkeleton() {
@@ -150,6 +150,8 @@ export default async function LandingPage({
           accent="orange"
           locale={locale}
           variant="compact"
+          showSearch={false}
+          curatedTabs={HOME_STORY_TABS}
         />
       </Suspense>
 
@@ -169,7 +171,6 @@ export default async function LandingPage({
 
       <Suspense fallback={<SectionSkeleton />}>
         {page.pricing && <Pricing pricing={page.pricing} />}
-        {page.testimonial && <Testimonial section={page.testimonial} />}
         {page.faq && <SectionFAQ section={page.faq} accent="orange" />}
         {page.cta && <SectionCTA section={page.cta} accent="orange" />}
       </Suspense>

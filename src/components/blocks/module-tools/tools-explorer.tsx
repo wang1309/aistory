@@ -11,7 +11,7 @@ import {
   type ToolCardVariant,
 } from "./animated-tools-grid";
 import type { AccentColor } from "@/components/sections/accent";
-import type { ToolGroup } from "@/services/tools";
+import type { HomeStoryTab, ToolGroup } from "@/services/tools";
 import { useTranslations } from "next-intl";
 
 interface ToolsExplorerProps {
@@ -24,6 +24,13 @@ interface ToolsExplorerProps {
   groupedChips?: boolean;
   /** 卡片变体,透传给 AnimatedToolsGrid。首页传 "compact" 走无图紧凑卡。 */
   variant?: ToolCardVariant;
+  /** 是否渲染搜索框。默认 true,首页模块可传 false 隐藏。 */
+  showSearch?: boolean;
+  /**
+   * 传入后忽略分类筛选逻辑,只按这些分组展示 Tab(无计数徽标),
+   * 每个 Tab 的卡片按 slugs 顺序展示。首页“故事闭环”用。
+   */
+  curatedTabs?: HomeStoryTab[];
 }
 
 const FILTER_CHIPS: { id: string; labelKey: string }[] = [
@@ -50,21 +57,29 @@ export function ToolsExplorer({
   accent = "orange",
   groupedChips = false,
   variant = "media",
+  showSearch = true,
+  curatedTabs,
 }: ToolsExplorerProps) {
   const t = useTranslations();
   // compact(首页)走 tab 分类模式:无 all,默认 story,徽标显示数量;
   // media(工具目录/hub)保持原 chips + all + 统计行。
-  const isTabMode = variant === "compact";
+  // curatedTabs 模式强制走 tab 模式,且不显示计数徽标。
+  const isCurated = Boolean(curatedTabs?.length);
+  const isTabMode = variant === "compact" || isCurated;
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string>(() =>
-    isTabMode ? "story" : "all"
-  );
+  const fallbackTabId = curatedTabs?.[0]?.id ?? (isTabMode ? "story" : "all");
+  const [selectedId, setSelectedId] = useState<string>(() => fallbackTabId);
 
   const chips = groupedChips ? GROUP_CHIPS : FILTER_CHIPS;
 
   // 细分类目模式下只显示当前数据里存在的分类;大组模式下三组恒有值。
   // tab 模式去掉 all,只留数据里真实存在的细分类目。
   const availableChips = useMemo(() => {
+    if (curatedTabs?.length) {
+      return curatedTabs
+        .filter((tab) => tools.some((tool) => tab.slugs.includes(tool.slug)))
+        .map(({ id, labelKey }) => ({ id, labelKey }));
+    }
     if (groupedChips) return chips;
     const categoriesInTools = new Set(tools.map((tool) => tool.category));
     return chips.filter((chip) =>
@@ -72,7 +87,7 @@ export function ToolsExplorer({
         ? chip.id !== "all" && categoriesInTools.has(chip.id)
         : chip.id === "all" || categoriesInTools.has(chip.id)
     );
-  }, [chips, groupedChips, tools, isTabMode]);
+  }, [chips, curatedTabs, groupedChips, tools, isTabMode]);
 
   // 选中项不在可用列表时(tab 模式没有 all 兜底)回落到第一个可用分类
   const activeCategory = availableChips.some((chip) => chip.id === selectedId)
@@ -91,6 +106,14 @@ export function ToolsExplorer({
   }, [tools, groupedChips]);
 
   const filteredTools = useMemo(() => {
+    if (curatedTabs?.length) {
+      const activeTab = curatedTabs.find((tab) => tab.id === activeCategory);
+      if (!activeTab) return tools;
+      const bySlug = new Map(tools.map((tool) => [tool.slug, tool]));
+      return activeTab.slugs
+        .map((slug) => bySlug.get(slug))
+        .filter((tool): tool is ToolCardData => Boolean(tool));
+    }
     const q = query.trim().toLowerCase();
     return tools.filter((tool) => {
       if (
@@ -105,15 +128,17 @@ export function ToolsExplorer({
       }
       return true;
     });
-  }, [tools, query, activeCategory, groupedChips]);
+  }, [tools, query, activeCategory, groupedChips, curatedTabs]);
 
   return (
     <div className="mt-10">
-      <SearchInput
-        value={query}
-        onChange={setQuery}
-        placeholder={t("ai_tools.search_placeholder")}
-      />
+      {showSearch && (
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder={t("ai_tools.search_placeholder")}
+        />
+      )}
 
       {isTabMode && availableChips.length > 1 && (
         <CategoryTabs
@@ -122,6 +147,7 @@ export function ToolsExplorer({
           counts={categoryCounts}
           labelFor={(key) => t(key)}
           onSelect={setSelectedId}
+          showCounts={!isCurated}
         />
       )}
 
@@ -171,7 +197,7 @@ export function ToolsExplorer({
               message={t("ai_tools.no_results")}
               onReset={() => {
                 setQuery("");
-                setSelectedId(isTabMode ? "story" : "all");
+                setSelectedId(fallbackTabId);
               }}
               resetLabel={t("ai_tools.clear_filters")}
             />
@@ -284,12 +310,14 @@ function CategoryTabs({
   counts,
   labelFor,
   onSelect,
+  showCounts = true,
 }: {
   tabs: { id: string; labelKey: string }[];
   activeId: string;
   counts: Map<string, number>;
   labelFor: (labelKey: string) => string;
   onSelect: (id: string) => void;
+  showCounts?: boolean;
 }) {
   return (
     <div className="mt-5 flex justify-center">
@@ -317,16 +345,18 @@ function CategoryTabs({
                 )}
               >
                 <span>{labelFor(tab.labelKey)}</span>
-                <span
-                  className={cn(
-                    "inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
-                    isActive
-                      ? "bg-background/20 text-background"
-                      : "bg-foreground/[0.04] text-muted-foreground"
-                  )}
-                >
-                  {count}
-                </span>
+                {showCounts && (
+                  <span
+                    className={cn(
+                      "inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                      isActive
+                        ? "bg-background/20 text-background"
+                        : "bg-foreground/[0.04] text-muted-foreground"
+                    )}
+                  >
+                    {count}
+                  </span>
+                )}
               </button>
             );
           })}

@@ -343,11 +343,6 @@ export default function HeroPoemTitle({ section }: { section: HeroPoemTitleType 
 
     useGeneratorShortcuts({
         onGenerate: handleGenerate,
-        onFocusInput: () => {
-            if (contentRef.current) {
-                contentRef.current.focus();
-            }
-        },
     });
 
     // Copy title to clipboard

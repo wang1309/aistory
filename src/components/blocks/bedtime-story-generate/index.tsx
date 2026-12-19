@@ -504,7 +504,6 @@ export default function BedtimeStoryGenerate({ section }: BedtimeStoryGeneratePr
 
   useGeneratorShortcuts({
     onGenerate: handleGenerate,
-    onFocusInput: () => promptRef.current?.focus(),
   });
 
   return (

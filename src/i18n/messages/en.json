@@ -26,6 +26,7 @@
   "footer": {
     "name_generator": "Name Generators",
     "story_generator": "Story Generator",
+    "new_tools": "New Tools",
     "rewrite": "Rewrite Tools"
   },
   "sign_modal": {
@@ -486,6 +487,9 @@
     },
     "tab_story": "Story Generator",
     "tab_creative": "Creative",
+    "home_tab_genres": "Genres",
+    "home_tab_plot_continuation": "Plot & Continuation",
+    "home_tab_characters_formats": "Characters & Formats",
     "search_placeholder": "Search tools by name or scenario...",
     "filter_all": "All",
     "filter_story": "Story",

@@ -457,11 +457,6 @@ export default function HeroBooktitle({ section }: { section: HeroBooktitleType 
 
   useGeneratorShortcuts({
     onGenerate: handleGenerate,
-    onFocusInput: () => {
-      if (descriptionRef.current) {
-        descriptionRef.current.focus();
-      }
-    },
   });
 
   // Retry handler with exponential backoff

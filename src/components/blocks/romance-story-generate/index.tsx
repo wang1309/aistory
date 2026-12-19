@@ -462,7 +462,6 @@ export default function RomanceStoryGenerate({ section }: RomanceStoryGeneratePr
 
   useGeneratorShortcuts({
     onGenerate: handleGenerate,
-    onFocusInput: () => promptRef.current?.focus(),
   });
 
   return (

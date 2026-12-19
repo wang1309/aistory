@@ -447,7 +447,6 @@ export default function LiteratureReviewGenerate({ section }: LiteratureReviewGe
 
   useGeneratorShortcuts({
     onGenerate: handleGenerate,
-    onFocusInput: () => topicRef.current?.focus(),
   });
 
   return (

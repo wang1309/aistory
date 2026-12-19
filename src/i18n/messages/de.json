@@ -26,6 +26,7 @@
   "footer": {
     "name_generator": "Namensgeneratoren",
     "story_generator": "Geschichten-Generator",
+    "new_tools": "Neue Tools",
     "rewrite": "Umschreib-Tools"
   },
   "sign_modal": {
@@ -483,6 +484,9 @@
     },
     "tab_story": "Geschichtengenerator",
     "tab_creative": "Kreativ",
+    "home_tab_genres": "Genres",
+    "home_tab_plot_continuation": "Handlung & Fortsetzung",
+    "home_tab_characters_formats": "Charaktere & Formate",
     "search_placeholder": "Tools nach Name oder Szenario suchen...",
     "filter_all": "Alle",
     "filter_story": "Geschichte",

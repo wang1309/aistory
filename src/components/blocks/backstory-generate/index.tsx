@@ -718,7 +718,6 @@ export default function BackstoryGenerate({ section }: BackstoryGenerateProps) {
 
     useGeneratorShortcuts({
         onGenerate: handleGenerateClick,
-        onFocusInput: () => promptRef.current?.focus(),
         onQuickSave: handleSaveClick,
     });
 

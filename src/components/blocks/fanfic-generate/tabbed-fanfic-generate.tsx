@@ -708,11 +708,6 @@ export default function TabbedFanficGenerate({ section }: { section: FanficGener
 
   useGeneratorShortcuts({
     onGenerate: handleGenerate,
-    onFocusInput: () => {
-      if (promptRef.current) {
-        promptRef.current.focus();
-      }
-    },
     onQuickSave: () => {
       if (!isGenerating && !isSavingStory && !hasSavedCurrentStory) {
         handleSaveClick();

@@ -581,6 +581,53 @@ export const tools: Tool[] = [
   },
 ];
 
+/**
+ * 首页 AI Writing Tools 模块的“故事创作闭环”分组。
+ * 只保留 3 个 Tab 展示核心故事工具,社交/改写类工具留在 All Tools 聚合页。
+ */
+export interface HomeStoryTab {
+  id: string;
+  labelKey: string;
+  /** 工具 slug 列表,顺序即卡片展示顺序。 */
+  slugs: string[];
+}
+
+export const HOME_STORY_TABS: HomeStoryTab[] = [
+  {
+    id: "genres",
+    labelKey: "ai_tools.home_tab_genres",
+    slugs: [
+      "fantasy-generator",
+      "sci-fi-story-generator",
+      "horror-story-generator",
+      "mystery-story-generator",
+      "romance-story-generator",
+      "adventure-story-generator",
+    ],
+  },
+  {
+    id: "plot-continuation",
+    labelKey: "ai_tools.home_tab_plot_continuation",
+    slugs: [
+      "story-continuer",
+      "plot-generator",
+      "story-outline-generator",
+      "story-prompt-generator",
+    ],
+  },
+  {
+    id: "characters-formats",
+    labelKey: "ai_tools.home_tab_characters_formats",
+    slugs: [
+      "backstory-generator",
+      "dnd-backstory-generator",
+      "fanfic-generator",
+      "comic-generator",
+      "bedtime-story-generator",
+    ],
+  },
+];
+
 export function getToolsByModule(module: ModuleId): Tool[] {
   return tools
     .filter((tool) => tool.module === module)

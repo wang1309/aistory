@@ -2,13 +2,12 @@ import { useEffect } from "react";
 
 interface GeneratorShortcutsOptions {
   onGenerate?: () => void;
-  onFocusInput?: () => void;
   onQuickSave?: () => void;
   enabled?: boolean;
 }
 
 export function useGeneratorShortcuts(options: GeneratorShortcutsOptions) {
-  const { onGenerate, onFocusInput, onQuickSave, enabled = true } = options;
+  const { onGenerate, onQuickSave, enabled = true } = options;
 
   useEffect(() => {
     if (!enabled) return;
@@ -31,15 +30,9 @@ export function useGeneratorShortcuts(options: GeneratorShortcutsOptions) {
         onQuickSave();
         return;
       }
-
-      if ((key === "f" || key === "F") && onFocusInput) {
-        event.preventDefault();
-        onFocusInput();
-        return;
-      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [enabled, onGenerate, onFocusInput, onQuickSave]);
+  }, [enabled, onGenerate, onQuickSave]);
 }

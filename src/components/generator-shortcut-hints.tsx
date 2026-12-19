@@ -19,7 +19,6 @@ export function GeneratorShortcutHints({ showQuickSave = false, className }: Gen
 
   const prefix = isZh ? "快捷键：" : "Shortcuts:";
   const generate = isZh ? "生成" : "Generate";
-  const focus = isZh ? "聚焦输入框" : "Focus input";
   const quickSave = isZh ? "快速保存" : "Quick save";
 
   return (
@@ -27,9 +26,6 @@ export function GeneratorShortcutHints({ showQuickSave = false, className }: Gen
       <span className="font-semibold">{prefix}</span>
       <span>
         {generate} ⌘⏎ / Ctrl⏎
-      </span>
-      <span>
-        · {focus} ⌘F / CtrlF
       </span>
       {showQuickSave && (
         <span>

@@ -537,11 +537,6 @@ export default function PlotGenerate({ section }: PlotGenerateProps) {
 
   useGeneratorShortcuts({
     onGenerate: handleGenerateClick,
-    onFocusInput: () => {
-      if (promptRef.current) {
-        promptRef.current.focus();
-      }
-    },
     onQuickSave: () => {
       if (!isGenerating && !isSavingStory && !hasSavedCurrentStory) {
         handleSaveClick();

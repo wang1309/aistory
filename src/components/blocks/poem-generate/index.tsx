@@ -750,11 +750,6 @@ export default function PoemGenerate({ section }: { section: PoemGenerateType })
 
   useGeneratorShortcuts({
     onGenerate: handleGenerate,
-    onFocusInput: () => {
-      if (promptRef.current) {
-        promptRef.current.focus();
-      }
-    },
     onQuickSave: () => {
       if (!isGenerating && !isSavingStory && !hasSavedCurrentPoem) {
         handleSaveClick();
