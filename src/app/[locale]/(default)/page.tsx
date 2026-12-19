@@ -252,6 +252,8 @@ export default async function LandingPage({
           variant="compact"
           showSearch={false}
           curatedTabs={HOME_STORY_TABS}
+          hubHref="/ai-write-tool"
+          hubLabel={t("ai_tools.tools_hub_nav_write")}
         />
       </Suspense>
 

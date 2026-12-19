@@ -53,6 +53,10 @@ interface ModuleToolsSectionProps {
    * 传入后工具列表只保留这些分组里的 slug,并按分组顺序展示。
    */
   curatedTabs?: HomeStoryTab[];
+  /** explorer 布局底部聚合页入口链接,默认 /ai-tools。 */
+  hubHref?: string;
+  /** explorer 布局底部聚合页入口文案,默认 ai_tools.tools_hub_nav。 */
+  hubLabel?: string;
 }
 
 export default async function ModuleToolsSection({
@@ -68,6 +72,8 @@ export default async function ModuleToolsSection({
   layout = "explorer",
   showSearch = true,
   curatedTabs,
+  hubHref,
+  hubLabel,
 }: ModuleToolsSectionProps) {
   const t = locale
     ? await getTranslations({ locale })
@@ -128,6 +134,8 @@ export default async function ModuleToolsSection({
         variant={variant}
         showSearch={showSearch}
         curatedTabs={curatedTabs}
+        hubHref={hubHref}
+        hubLabel={hubLabel}
       />
     );
   }

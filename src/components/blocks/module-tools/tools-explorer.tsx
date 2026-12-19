@@ -31,6 +31,10 @@ interface ToolsExplorerProps {
    * 每个 Tab 的卡片按 slugs 顺序展示。首页“故事闭环”用。
    */
   curatedTabs?: HomeStoryTab[];
+  /** 底部聚合页入口链接,默认 /ai-tools。 */
+  hubHref?: string;
+  /** 底部聚合页入口文案,默认 ai_tools.tools_hub_nav。 */
+  hubLabel?: string;
 }
 
 const FILTER_CHIPS: { id: string; labelKey: string }[] = [
@@ -59,6 +63,8 @@ export function ToolsExplorer({
   variant = "media",
   showSearch = true,
   curatedTabs,
+  hubHref = "/ai-tools",
+  hubLabel,
 }: ToolsExplorerProps) {
   const t = useTranslations();
   // compact(首页)走 tab 分类模式:无 all,默认 story,徽标显示数量;
@@ -237,13 +243,13 @@ export function ToolsExplorer({
       {/* Hub entry: standalone centered button below the grid */}
       <div className="mt-10 flex justify-center">
         <Link
-          href="/ai-tools"
+          href={hubHref}
           className={cn(
             "group inline-flex items-center gap-1.5 rounded-[2px] border border-border bg-card px-5 py-2 text-[13px] font-semibold text-foreground transition-colors",
             "hover:border-primary/40 hover:bg-accent-sage/50"
           )}
         >
-          {t("ai_tools.tools_hub_nav")}
+          {hubLabel ?? t("ai_tools.tools_hub_nav")}
           <svg
             viewBox="0 0 16 16"
             className="size-3.5 text-muted-foreground/50 transition-colors duration-300 group-hover:text-foreground/70"
