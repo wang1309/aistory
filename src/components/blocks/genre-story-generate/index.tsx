@@ -1,5 +1,6 @@
 "use client";
 
+import AiWriteBreadcrumb from "@/components/blocks/breadcrumb/ai-write-breadcrumb";
 import GeneratorNavTabs from "@/components/generator-nav-tabs";
 import Icon from "@/components/icon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -685,6 +686,13 @@ export default function GenreStoryGenerate({
       />
 
       <main className="container relative z-10 mx-auto max-w-7xl px-4 py-14 sm:py-18 lg:py-24">
+        <div className="mb-10">
+          <AiWriteBreadcrumb
+            homeText={section.ui.breadcrumb_home ?? "Home"}
+            currentText={section.ui.breadcrumb_current ?? section.ui.title}
+          />
+        </div>
+
         <header className="relative mx-auto max-w-3xl text-center">
           <div
             aria-hidden="true"

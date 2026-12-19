@@ -73,7 +73,7 @@ export default async function BackstoryGeneratePage({
 
     // Load translations
     const messages = await import(`@/i18n/pages/backstory-generate/${locale}.json`);
-    const t = await getTranslations();
+    const t = await getTranslations({ locale });
     const section = messages.default.backstory_generate;
     const { feature_intro, how_to_use, feature1_section, feature_section, faq_section, cta_section } = section;
 
@@ -93,8 +93,14 @@ export default async function BackstoryGeneratePage({
                 "item": homeUrl,
             },
             {
+              "@type": "ListItem",
+              "position": 2,
+              "name": t("ai_tools.write_tools_hub"),
+              "item": `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+            },
+            {
                 "@type": "ListItem",
-                "position": 2,
+                "position": 3,
                 "name": section.ui.breadcrumb_current,
                 "item": currentUrl,
             },

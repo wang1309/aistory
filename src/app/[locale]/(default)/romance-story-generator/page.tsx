@@ -61,7 +61,7 @@ export default async function RomanceStoryGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/romance-story-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.romance_story_generate;
   const {
     feature_intro,
@@ -88,6 +88,12 @@ export default async function RomanceStoryGeneratorPage({
       {
         "@type": "ListItem",
         position: 2,
+        name: t("ai_tools.write_tools_hub"),
+        item: `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
         name: section.ui.breadcrumb_current,
         item: currentUrl,
       },

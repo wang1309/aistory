@@ -71,7 +71,7 @@ export default async function ComicGeneratorPage({
     setRequestLocale(locale);
 
     const messages = await import(`@/i18n/pages/comic-generate/${locale}.json`);
-    const t = await getTranslations();
+    const t = await getTranslations({ locale });
     const section = messages.default.comic_generate;
 
     const {
@@ -97,8 +97,14 @@ export default async function ComicGeneratorPage({
                 item: homeUrl,
             },
             {
+              "@type": "ListItem",
+              position: 2,
+              name: t("ai_tools.write_tools_hub"),
+              item: `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+            },
+            {
                 "@type": "ListItem",
-                position: 2,
+                position: 3,
                 name: section.ui.breadcrumb_current,
                 item: currentUrl,
             },

@@ -73,7 +73,7 @@ export default async function PlotGeneratePage({
 
   // Load translations
   const messages = await import(`@/i18n/pages/plot-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.plot_generate;
   const { feature_section, feature1_section, feature3_section, testimonial_section, faq_section, cta_section } = section;
 
@@ -95,6 +95,12 @@ export default async function PlotGeneratePage({
       {
         "@type": "ListItem",
         "position": 2,
+        "name": t("ai_tools.write_tools_hub"),
+        "item": `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "Plot Generator",
         "item": currentUrl,
       },

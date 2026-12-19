@@ -62,7 +62,7 @@ export default async function LiteratureReviewGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/literature-review-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.literature_review_generate;
   const {
     feature_intro,
@@ -90,6 +90,12 @@ export default async function LiteratureReviewGeneratorPage({
       {
         "@type": "ListItem",
         position: 2,
+        name: t("ai_tools.write_tools_hub"),
+        item: `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
         name: section.ui.breadcrumb_current,
         item: currentUrl,
       },

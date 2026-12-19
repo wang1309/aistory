@@ -62,7 +62,7 @@ export default async function PoemGeneratorPage({
 
   // Load translations
   const messages = await import(`@/i18n/pages/poem-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.poemGenerate;
   const { feature1_section, feature_section, feature3_section, poem_applications_section, testimonial_section, faq_section, cta_section } = section;
 
@@ -84,6 +84,12 @@ export default async function PoemGeneratorPage({
       {
         "@type": "ListItem",
         "position": 2,
+        "name": t("ai_tools.write_tools_hub"),
+        "item": `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "Poem Generator",
         "item": currentUrl,
       },

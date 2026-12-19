@@ -1,5 +1,6 @@
 "use client";
 
+import AiWriteBreadcrumb from "@/components/blocks/breadcrumb/ai-write-breadcrumb";
 import GeneratorNavTabs from "@/components/generator-nav-tabs";
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -674,6 +675,13 @@ export default function FantasyGenerate({ section }: { section: FantasyGenerateT
       </div>
 
       <div className="w-full max-w-6xl mx-auto px-6 py-24 sm:py-32 relative">
+        <div className="mb-10">
+          <AiWriteBreadcrumb
+            homeText={section.breadcrumb?.home ?? "Home"}
+            currentText={section.breadcrumb?.current ?? "Fantasy Story Generator"}
+          />
+        </div>
+
         {/* Header */}
         <div className="relative text-center mb-14 sm:mb-18">
           {/* Ambient: warm crystal motes */}

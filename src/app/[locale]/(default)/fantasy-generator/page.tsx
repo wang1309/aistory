@@ -48,7 +48,7 @@ export default async function FantasyGeneratorPage({
 
   // Load translations for the fantasy page
   const messages = await import(`@/i18n/pages/fantasy/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.hero_fantasy;
   const featureIntro = messages.default.feature_intro;
   const featureBenefits = messages.default.feature_benefits;
@@ -74,6 +74,12 @@ export default async function FantasyGeneratorPage({
       {
         "@type": "ListItem",
         "position": 2,
+        "name": t("ai_tools.write_tools_hub"),
+        "item": `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": section.breadcrumb.current,
         "item": currentUrl
       }

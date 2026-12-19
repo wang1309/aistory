@@ -1,6 +1,6 @@
 "use client";
 
-import PageBreadcrumb from "@/components/blocks/breadcrumb";
+import AiWriteBreadcrumb from "@/components/blocks/breadcrumb/ai-write-breadcrumb";
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -255,7 +255,7 @@ export default function EssayExtender({ section }: EssayExtenderProps) {
 
       <main className="relative container max-w-6xl mx-auto px-4 py-12 sm:py-16 lg:py-20">
         <div className="mb-10">
-          <PageBreadcrumb
+          <AiWriteBreadcrumb
             homeText={t("ui.breadcrumb_home")}
             currentText={t("ui.breadcrumb_current")}
           />

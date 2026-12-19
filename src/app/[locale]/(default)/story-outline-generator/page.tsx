@@ -74,7 +74,7 @@ export default async function StoryOutlineGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/story-outline-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.story_outline_generate;
 
   const homeUrl = process.env.NEXT_PUBLIC_WEB_URL || "";
@@ -88,7 +88,8 @@ export default async function StoryOutlineGeneratorPage({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: section.ui?.breadcrumb_home ?? "Home", item: homePath },
-          { "@type": "ListItem", position: 2, name: section.ui?.breadcrumb_current ?? "Story Outline Generator", item: currentUrl },
+          { "@type": "ListItem", position: 2, name: t("ai_tools.write_tools_hub"), item: `${homePath}/ai-write-tool` },
+          { "@type": "ListItem", position: 3, name: section.ui?.breadcrumb_current ?? "Story Outline Generator", item: currentUrl },
         ],
       },
       {

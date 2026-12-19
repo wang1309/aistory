@@ -71,7 +71,7 @@ export default async function TiktokCommentGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/tiktok-comment-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.tiktok_comment_generate;
 
   const homeUrl = process.env.NEXT_PUBLIC_WEB_URL || "";
@@ -101,6 +101,12 @@ export default async function TiktokCommentGeneratorPage({
           {
             "@type": "ListItem",
             position: 2,
+            name: t("ai_tools.write_tools_hub"),
+            item: `${homePath}/ai-write-tool`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: section.ui?.breadcrumb_current ?? "TikTok Comment Generator",
             item: currentUrl,
           },

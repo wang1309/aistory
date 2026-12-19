@@ -81,7 +81,7 @@ export default async function FanficGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/fanfic/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.hero_fanfic;
   const modern = section.modern;
   const featureData = modern?.fanfic_feature1;
@@ -129,6 +129,12 @@ export default async function FanficGeneratorPage({
       {
         "@type": "ListItem",
         position: 2,
+        name: t("ai_tools.write_tools_hub"),
+        item: `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
         name: section.breadcrumb.current,
         item: currentUrl,
       },

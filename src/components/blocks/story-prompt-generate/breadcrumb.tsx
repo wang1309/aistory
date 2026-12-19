@@ -1,6 +1,6 @@
 "use client";
 
-import PageBreadcrumb from "@/components/blocks/breadcrumb";
+import AiWriteBreadcrumb from "@/components/blocks/breadcrumb/ai-write-breadcrumb";
 
 interface WrapperProps {
   homeText: string;
@@ -8,5 +8,5 @@ interface WrapperProps {
 }
 
 export default function StoryPromptBreadcrumb({ homeText, currentText }: WrapperProps) {
-  return <PageBreadcrumb homeText={homeText} currentText={currentText} />;
+  return <AiWriteBreadcrumb homeText={homeText} currentText={currentText} />;
 }

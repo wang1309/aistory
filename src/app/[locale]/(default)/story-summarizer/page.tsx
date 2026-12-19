@@ -8,7 +8,7 @@ import FAQ from "@/components/sections/faq";
 import CTA from "@/components/sections/cta";
 import { buildLanguageAlternates } from "@/lib/seo";
 import type { StorySummarizerPage } from "@/types/blocks/story-summarizer";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export const revalidate = 60;
 export const dynamic = "force-static";
@@ -81,6 +81,7 @@ export default async function StorySummarizerPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale });
 
   const messages = await import(`@/i18n/pages/story-summarizer/${locale}.json`);
   const section = messages.default.story_summarizer as StorySummarizerPage;
@@ -104,6 +105,12 @@ export default async function StorySummarizerPage({
           {
             "@type": "ListItem",
             position: 2,
+            name: t("ai_tools.write_tools_hub"),
+            item: `${homePath}/ai-write-tool`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: section.ui?.breadcrumb_current ?? "Story Summarizer",
             item: currentUrl,
           },

@@ -70,7 +70,7 @@ export default async function DndBackstoryGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/dnd-backstory-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.dnd_backstory_generate;
   const ui = section.ui;
   const {
@@ -98,6 +98,12 @@ export default async function DndBackstoryGeneratorPage({
       {
         "@type": "ListItem",
         position: 2,
+        name: t("ai_tools.write_tools_hub"),
+        item: `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
         name: ui.breadcrumb_current,
         item: currentUrl,
       },

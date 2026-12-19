@@ -71,7 +71,7 @@ export default async function IncorrectQuoteGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/incorrect-quote/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.incorrect_quote_generate;
 
   const homeUrl = process.env.NEXT_PUBLIC_WEB_URL || "";
@@ -90,6 +90,12 @@ export default async function IncorrectQuoteGeneratorPage({
       {
         "@type": "ListItem",
         position: 2,
+        name: t("ai_tools.write_tools_hub"),
+        item: `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
         name: section.ui?.breadcrumb_current ?? "Incorrect Quote Generator",
         item: currentUrl,
       },

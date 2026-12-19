@@ -81,7 +81,7 @@ export default async function YoutubeNameGeneratorPage({
   setRequestLocale(locale);
 
   const messages = await import(`@/i18n/pages/youtube-name-generate/${locale}.json`);
-  const t = await getTranslations();
+  const t = await getTranslations({ locale });
   const section = messages.default.youtube_name_generate;
 
   const homeUrl = process.env.NEXT_PUBLIC_WEB_URL || "";
@@ -111,6 +111,12 @@ export default async function YoutubeNameGeneratorPage({
           {
             "@type": "ListItem",
             position: 2,
+            name: t("ai_tools.write_tools_hub"),
+            item: `${homePath}/ai-write-tool`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: section.ui?.breadcrumb_current ?? "YouTube Name Generator",
             item: currentUrl,
           },

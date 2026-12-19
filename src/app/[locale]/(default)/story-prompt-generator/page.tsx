@@ -61,7 +61,7 @@ export default async function StoryPromptGeneratorPage({
 
     // Load translations
     const messages = await import(`@/i18n/pages/story-prompt-generate/${locale}.json`);
-    const t = await getTranslations();
+    const t = await getTranslations({ locale });
     const section = messages.default.story_prompt_generate;
     const {
         feature_intro,
@@ -87,8 +87,14 @@ export default async function StoryPromptGeneratorPage({
                 "item": homeUrl,
             },
             {
+              "@type": "ListItem",
+              "position": 2,
+              "name": t("ai_tools.write_tools_hub"),
+              "item": `${homeUrl}${locale === "en" ? "" : `/${locale}`}/ai-write-tool`,
+            },
+            {
                 "@type": "ListItem",
-                "position": 2,
+                "position": 3,
                 "name": "Story Prompt Generator",
                 "item": currentUrl,
             },

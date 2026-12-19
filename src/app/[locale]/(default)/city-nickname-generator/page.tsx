@@ -7,7 +7,7 @@ import FAQ from "@/components/sections/faq";
 import CTA from "@/components/sections/cta";
 import RelatedTools from "@/components/blocks/related-tools";
 import { buildLanguageAlternates } from "@/lib/seo";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export const revalidate = 60;
 export const dynamic = "force-static";
@@ -73,6 +73,7 @@ export default async function CityNicknameGeneratorPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale });
 
   const messages = await import(`@/i18n/pages/city-nickname-generate/${locale}.json`);
   const section = messages.default.city_nickname_generate;
@@ -95,6 +96,12 @@ export default async function CityNicknameGeneratorPage({
           {
             "@type": "ListItem",
             position: 2,
+            name: t("ai_tools.write_tools_hub"),
+            item: `${homePath}/ai-write-tool`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: section.ui?.breadcrumb_current ?? "City Nickname Generator",
             item: currentUrl,
           },

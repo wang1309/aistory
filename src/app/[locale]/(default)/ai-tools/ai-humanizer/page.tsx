@@ -105,8 +105,8 @@ export default async function AiHumanizerPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: tAiTools("tools_hub_nav"),
-            item: `${homePath}/ai-tools`,
+            name: tAiTools("write_tools_hub"),
+            item: `${homePath}/ai-write-tool`,
           },
           {
             "@type": "ListItem",
