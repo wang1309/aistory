@@ -24,8 +24,14 @@ export interface LandingPage {
   story_generate: StoryGenerate
 }
 
+export interface PricingPageMetadata {
+  title: string;
+  description: string;
+  keywords: string;
+}
+
 export interface PricingPage {
-  pricing?: Pricing;
+  pricing?: Pricing & { metadata?: PricingPageMetadata };
 }
 
 export interface ShowcasePage {

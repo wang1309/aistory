@@ -4,6 +4,11 @@
     "label": "Preise",
     "title": "Preise",
     "description": "Wählen Sie den Plan, der zu Ihren kreativen Bedürfnissen passt. Generieren Sie unbegrenzte AI-Geschichten.",
+    "metadata": {
+      "title": "Preise — KI-Geschichtengenerator: Tarife ab $15/Monat",
+      "description": "Vergleiche die Preise des KI-Geschichtengenerators: Credit-Pakete ab $2 und Abos ab $15/Monat. 7.500–45.000 Credits monatlich, jederzeit kündbar.",
+      "keywords": "KI-Geschichtengenerator Preise, KI-Geschichtengenerator Tarife, KI-Geschichtengenerator Kosten, Story Generator Abo, Credits kaufen, KI Geschichte schreiben"
+    },
     "groups": [
       {
         "name": "trial",

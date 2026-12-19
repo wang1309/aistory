@@ -4,6 +4,11 @@
     "label": "Pricing",
     "title": "Pricing",
     "description": "Choose the plan that fits your creative needs. Generate unlimited AI stories.",
+    "metadata": {
+      "title": "Pricing — AI Story Generator Plans from $15/mo",
+      "description": "Compare AI Story Generator plans: credit packs from $2, subscriptions from $15/mo, or save up to 40% yearly. 7,500–45,000 credits, cancel anytime.",
+      "keywords": "AI story generator pricing, AI story generator plans, AI story generator cost, story generator subscription, AI writing credits, pricing"
+    },
     "groups": [
       {
         "name": "trial",
