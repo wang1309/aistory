@@ -65,16 +65,16 @@ export default function CompletionGuide({
         ? {
             title: isZh ? "把漫画分镜视觉化" : "Turn this comic script into visuals",
             body: isZh
-                ? "先复制图生图 Prompt，再打开 uimg 上传一张参考图并粘贴，即可生成漫画风格画面。"
-                : "Copy the panel-ready image-to-image prompt, then open uimg, upload one reference image, and paste it to create comic-style visuals.",
-            action: isZh ? "打开 uimg" : "Open uimg",
+                ? "先复制图生图 Prompt，再打开 AI Image 上传一张参考图并粘贴，即可生成漫画风格画面。"
+                : "Copy the panel-ready image-to-image prompt, then open AI Image, upload one reference image, and paste it to create comic-style visuals.",
+            action: isZh ? "打开 AI Image" : "Open AI Image",
         }
         : {
             title: isZh ? "把故事变成图片" : "Turn this story into an image",
             body: isZh
-                ? "先复制图生图 Prompt，再打开 uimg 上传一张参考图并粘贴，即可生成封面、角色或场景图。"
-                : "Copy the image-to-image prompt, then open uimg, upload one reference image, and paste it to create a cover, character, or scene visual.",
-            action: isZh ? "打开 uimg" : "Open uimg",
+                ? "先复制图生图 Prompt，再打开 AI Image 上传一张参考图并粘贴，即可生成封面、角色或场景图。"
+                : "Copy the image-to-image prompt, then open AI Image, upload one reference image, and paste it to create a cover, character, or scene visual.",
+            action: isZh ? "打开 AI Image" : "Open AI Image",
         };
 
     const handleCopyVisualPrompt = async () => {
