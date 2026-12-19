@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { SiGithub, SiGoogle } from "react-icons/si";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,7 +30,7 @@ import SignBenefits from "@/components/sign/sign-benefits";
 type SignFormContextMode = "default" | "continue-ai-write";
 
 const providerRowClassName =
-  "group relative flex h-14 w-full cursor-pointer items-center gap-3.5 border-b border-border px-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card";
+  "group relative flex h-14 w-full cursor-pointer items-center gap-3.5 border-b border-border px-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60 disabled:saturate-50";
 
 export default function SignForm({
   redirectTo,
@@ -54,6 +55,9 @@ export default function SignForm({
 }) {
   const t = useTranslations();
   const { track } = useOpenPanel();
+  const [pendingProvider, setPendingProvider] = useState<AuthProvider | null>(
+    null
+  );
 
   const isContinueContext = contextMode === "continue-ai-write";
   const resolvedVariant =
@@ -75,6 +79,16 @@ export default function SignForm({
     "bg-gradient-to-r from-accent-sage/55 via-accent-sage/20 to-transparent before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-accent-copper hover:from-accent-sage/75"
   );
   const githubRowClassName = cn(providerRowClassName, "hover:bg-accent-sage/30");
+
+  const beginProviderSignIn = (provider: AuthProvider) => {
+    if (pendingProvider) return false;
+    setPendingProvider(provider);
+    return true;
+  };
+
+  const resetPendingProvider = () => {
+    setPendingProvider(null);
+  };
 
   const trackSignInStart = (provider: AuthProvider) => {
     const resolvedSource =
@@ -123,9 +137,12 @@ export default function SignForm({
           <button
             type="button"
             className={googleRowClassName}
+            disabled={pendingProvider !== null}
+            aria-busy={pendingProvider === "google"}
             onClick={() => {
+              if (!beginProviderSignIn("google")) return;
               trackSignInStart("google");
-              signIn("google", { redirectTo });
+              void signIn("google", { redirectTo }).catch(resetPendingProvider);
             }}
           >
             <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -134,19 +151,29 @@ export default function SignForm({
             <span className="flex-1 text-sm font-semibold text-foreground">
               {googleLabel}
             </span>
-            <ArrowRight
-              className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
+            {pendingProvider === "google" ? (
+              <Loader2
+                className="size-4 animate-spin text-muted-foreground"
+                aria-hidden="true"
+              />
+            ) : (
+              <ArrowRight
+                className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            )}
           </button>
         )}
         {process.env.NEXT_PUBLIC_AUTH_GITHUB_ENABLED === "true" && (
           <button
             type="button"
             className={githubRowClassName}
+            disabled={pendingProvider !== null}
+            aria-busy={pendingProvider === "github"}
             onClick={() => {
+              if (!beginProviderSignIn("github")) return;
               trackSignInStart("github");
-              signIn("github", { redirectTo });
+              void signIn("github", { redirectTo }).catch(resetPendingProvider);
             }}
           >
             <span className="flex size-[26px] shrink-0 items-center justify-center text-foreground">
@@ -155,10 +182,17 @@ export default function SignForm({
             <span className="flex-1 text-sm font-semibold text-foreground">
               {githubLabel}
             </span>
-            <ArrowRight
-              className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
+            {pendingProvider === "github" ? (
+              <Loader2
+                className="size-4 animate-spin text-muted-foreground"
+                aria-hidden="true"
+              />
+            ) : (
+              <ArrowRight
+                className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            )}
           </button>
         )}
       </div>
