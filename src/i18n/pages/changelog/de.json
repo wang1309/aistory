@@ -6,6 +6,21 @@
     "description": "Bleiben Sie auf dem Laufenden über unsere neuesten Funktionen, Verbesserungen, Fehlerbehebungen und Sicherheitsupdates",
     "items": [
       {
+        "version": "v1.3.23",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "improvement",
+            "items": [
+              "Anmeldedialog neu gestaltet: aufgeräumtes redaktionelles Layout mit nummerierter Vorteilsliste, zeilenfüllenden Anmeldebuttons und lokalisierten Texten zu Nutzungsbedingungen und Datenschutz",
+              "Anmelde-Hintergrund abgeschwächt: dezenter getönter Weichzeichner, sodass die Seite hinter dem Dialog sichtbar bleibt",
+              "50-Credits-Bonus für neue Nutzer in Header, Seitenleiste, Kontingent-Hinweisen und Limit-Meldungen in allen sechs Sprachen hervorgehoben",
+              "Abstände im Desktop-Header korrigiert, sodass der Sprachumschalter nicht mehr den Pricing-Link überlappt"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.22",
         "date": "2026-12-19",
         "changes": [

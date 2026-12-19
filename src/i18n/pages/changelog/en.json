@@ -6,6 +6,21 @@
     "description": "Stay updated with our latest features, improvements, bug fixes, and security updates",
     "items": [
       {
+        "version": "v1.3.23",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "improvement",
+            "items": [
+              "Redesigned the sign-in modal with a cleaner editorial layout: numbered benefit list, full-row sign-in buttons, and localized Terms of Service and Privacy Policy copy",
+              "Lightened the sign-in backdrop to a subtle tinted blur so the page stays visible behind the dialog",
+              "Highlighted the 50-credit new-user bonus in the header, sidebar, quota hints, and quota-limit prompts across all six languages",
+              "Fixed desktop header spacing so the language switcher no longer overlaps the Pricing link"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.22",
         "date": "2026-12-19",
         "changes": [
