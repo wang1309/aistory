@@ -49,6 +49,7 @@ import {
 import { countEssayWords } from "@/app/api/essay-extender/_lib";
 import { computeHumanizerDiff } from "@/lib/humanizer-text-segment";
 import { LANGUAGE_OPTIONS } from "@/lib/language-options";
+import { notifyValueMoment } from "@/lib/value-moment";
 import type { AiHumanizerPage } from "@/types/blocks/ai-humanizer";
 import { Link } from "@/i18n/navigation";
 import { useAppContext } from "@/contexts/app";
@@ -263,6 +264,7 @@ export default function AiHumanizer({ section }: AiHumanizerProps) {
         setResult(body.data);
         setSelectedVariantId("option_a");
         if (selectedModel === "creative") creativeQuota.increment();
+        else notifyValueMoment({ sourcePage: "ai-humanizer", model: selectedModel });
         track("ai_humanizer_generation_succeeded", trackingPayload("generation_succeeded"));
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

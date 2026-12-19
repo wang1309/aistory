@@ -24,6 +24,7 @@ import {
 import { countEssayWords } from "@/app/api/essay-extender/_lib";
 import { computeParagraphDiff } from "@/components/ai-write/editor/text-diff";
 import { LANGUAGE_OPTIONS } from "@/lib/language-options";
+import { notifyValueMoment } from "@/lib/value-moment";
 import type { ParagraphRewriterPage } from "@/types/blocks/paragraph-rewriter";
 import { Link } from "@/i18n/navigation";
 import { useAppContext } from "@/contexts/app";
@@ -190,6 +191,7 @@ export default function ParagraphRewriter({ section }: ParagraphRewriterProps) {
         setResult(body.data);
         setSelectedVariantId("option_a");
         if (selectedModel === "creative") creativeQuota.increment();
+        else notifyValueMoment({ sourcePage: "paragraph-rewriter", model: selectedModel });
         track("paragraph_rewriter_generation_succeeded", trackingPayload("generation_succeeded"));
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

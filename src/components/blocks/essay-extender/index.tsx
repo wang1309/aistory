@@ -23,6 +23,7 @@ import {
   type EssayExtenderResult,
 } from "@/app/api/essay-extender/_lib";
 import { LANGUAGE_OPTIONS } from "@/lib/language-options";
+import { notifyValueMoment } from "@/lib/value-moment";
 import type { EssayExtenderPage } from "@/types/blocks/essay-extender";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useAppContext } from "@/contexts/app";
@@ -196,6 +197,7 @@ export default function EssayExtender({ section }: EssayExtenderProps) {
 
         setResult(body.data);
         if (selectedModel === "creative") creativeQuota.increment();
+        else notifyValueMoment({ sourcePage: "essay-extender", model: selectedModel });
         track(ACTIVATION_EVENTS.generationSucceeded, trackingPayload("generation_succeeded"));
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

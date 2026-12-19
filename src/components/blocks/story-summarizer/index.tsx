@@ -19,6 +19,7 @@ import {
   type StorySummaryResult,
 } from "@/app/api/story-summarizer/_lib";
 import { LANGUAGE_OPTIONS } from "@/lib/language-options";
+import { notifyValueMoment } from "@/lib/value-moment";
 import type { StorySummarizerPage } from "@/types/blocks/story-summarizer";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useAppContext } from "@/contexts/app";
@@ -170,6 +171,7 @@ export default function StorySummarizer({ section }: StorySummarizerProps) {
 
         setResult(body.data);
         if (selectedModel === "creative") creativeQuota.increment();
+        else notifyValueMoment({ sourcePage: "story-summarizer", model: selectedModel });
         track(ACTIVATION_EVENTS.generationSucceeded, trackingPayload("generation_succeeded"));
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -21,6 +21,7 @@ import {
   type QuotaTier,
 } from "@/lib/creative-quota-core";
 import { buildCreativeQuotaSignInTrackingPayload } from "@/lib/creative-tracking";
+import { notifyValueMoment } from "@/lib/value-moment";
 
 type TierServerState = {
   limit: number | null;
@@ -257,6 +258,7 @@ export function useCreativeQuotaPage(pageKey: CreativePageKey) {
         model === undefined
           ? lastGuardedModelRef.current ?? "creative"
           : model;
+      notifyValueMoment({ sourcePage: pageKey, model: requested });
       if (!isQuotaTier(requested)) return 0;
 
       const snapshot = forModel(requested);
@@ -278,7 +280,7 @@ export function useCreativeQuotaPage(pageKey: CreativePageKey) {
 
       return next;
     },
-    [forModel, mirror]
+    [forModel, mirror, pageKey]
   );
 
   const exhaust = useCallback(

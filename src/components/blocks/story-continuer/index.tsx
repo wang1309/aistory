@@ -42,6 +42,7 @@ import {
   buildActivationTrackingPayload,
   getWordCountBucket,
 } from "@/lib/activation-funnel";
+import { notifyValueMoment } from "@/lib/value-moment";
 
 interface StoryContinuerProps {
   section: StoryContinuerPage;
@@ -183,6 +184,7 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
 
         setResult(body.data);
         if (selectedModel === "creative") creativeQuota.increment();
+        else notifyValueMoment({ sourcePage: "story-continuer", model: selectedModel });
         track("story_continuer_generation_succeeded", trackingPayload("generation_succeeded"));
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

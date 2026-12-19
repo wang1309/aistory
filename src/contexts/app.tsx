@@ -41,24 +41,33 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
 };
 
 function AppContextProviderWithAuth({ children }: { children: ReactNode }) {
-  useOneTapLogin();
-
-  const { data: session } = useSession();
-  return <AppContextProviderInner session={session}>{children}</AppContextProviderInner>;
+  const { data: session, status } = useSession();
+  return (
+    <AppContextProviderInner session={session} sessionStatus={status}>
+      {children}
+    </AppContextProviderInner>
+  );
 }
 
 function AppContextProviderWithoutAuth({ children }: { children: ReactNode }) {
-  return <AppContextProviderInner session={null}>{children}</AppContextProviderInner>;
+  return (
+    <AppContextProviderInner session={null} sessionStatus="unauthenticated">
+      {children}
+    </AppContextProviderInner>
+  );
 }
 
 function AppContextProviderInner({
   children,
   session,
+  sessionStatus = "unauthenticated",
 }: {
   children: ReactNode;
   session: any;
+  sessionStatus?: "loading" | "authenticated" | "unauthenticated";
 }) {
   const [showSignModal, setShowSignModal] = useState<boolean>(false);
+  useOneTapLogin({ status: sessionStatus, suppressed: showSignModal });
   const [authIntent, setAuthIntent] = useState<AuthIntent | null>(null);
   const [signModalContext, setSignModalContext] = useState<SignModalContext>({
     mode: "default",
