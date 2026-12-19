@@ -79,6 +79,10 @@
             "title": "生成されたバックストーリー",
             "words": "語",
             "copy": "コピー",
+            "continue_short": "続き",
+            "reader_title": "リーダービュー",
+            "button_expand": "拡大表示",
+            "button_close": "閉じる",
             "generating_message": "AIがキャラクターのバックストーリーを作成しています...",
             "empty_message": "ここにキャラクターのバックストーリーが表示されます。コンセプトを入力して「生成」をクリックしてください。"
         },

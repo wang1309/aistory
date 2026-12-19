@@ -80,6 +80,10 @@
             "title": "Generated Backstory",
             "words": "words",
             "copy": "Copy",
+            "continue_short": "Continue",
+            "reader_title": "Reading View",
+            "button_expand": "Expand",
+            "button_close": "Close",
             "generating_message": "AI is crafting your character's backstory...",
             "empty_message": "Your character's backstory will appear here. Enter a concept and click Generate to begin."
         },

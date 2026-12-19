@@ -79,6 +79,10 @@
             "title": "生成的背景故事",
             "words": "字",
             "copy": "复制",
+            "continue_short": "续写",
+            "reader_title": "沉浸阅读",
+            "button_expand": "放大阅读",
+            "button_close": "关闭",
             "generating_message": "AI正在为你的角色创作背景故事...",
             "empty_message": "你的角色背景故事将显示在这里。输入概念并点击生成按钮开始。"
         },

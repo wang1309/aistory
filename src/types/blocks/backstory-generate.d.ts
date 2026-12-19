@@ -66,6 +66,10 @@ export interface BackstoryGenerate {
         title: string;
         words: string;
         copy: string;
+        continue_short: string;
+        reader_title: string;
+        button_expand: string;
+        button_close: string;
         generating_message: string;
         empty_message: string;
     };

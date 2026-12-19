@@ -4,6 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import Icon from "@/components/icon";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 const StoryShareDialog = dynamic(
@@ -26,6 +27,7 @@ export default function ShareResultButton({
   size = "sm",
   className = "gap-1.5 text-xs",
   disabled,
+  iconOnly = false,
 }: {
   content: string;
   prompt?: string;
@@ -36,21 +38,32 @@ export default function ShareResultButton({
   size?: React.ComponentProps<typeof Button>["size"];
   className?: string;
   disabled?: boolean;
+  iconOnly?: boolean;
 }) {
   const t = useTranslations("share_dialog");
   const [open, setOpen] = useState(false);
+  const shareLabel = label || t("button");
 
   return (
     <>
       <Button
         variant={variant}
-        size={size}
-        className={className}
+        size={iconOnly ? "icon" : size}
+        className={
+          iconOnly
+            ? cn(
+                "h-8 w-8 text-muted-foreground hover:bg-black/5 hover:text-foreground dark:hover:bg-white/10",
+                className
+              )
+            : className
+        }
         disabled={disabled || !content || !content.trim()}
         onClick={() => setOpen(true)}
+        aria-label={iconOnly ? shareLabel : undefined}
+        title={iconOnly ? shareLabel : undefined}
       >
         <Icon name="RiShareLine" className="size-3.5" />
-        {label || t("button")}
+        {!iconOnly && shareLabel}
       </Button>
 
       <StoryShareDialog

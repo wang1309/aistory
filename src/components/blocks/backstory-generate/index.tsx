@@ -1,6 +1,7 @@
 "use client";
 
 import GeneratorNavTabs from "@/components/generator-nav-tabs";
+import dynamic from "next/dynamic";
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import ShareResultButton from "@/components/story/share-result-button";
@@ -14,11 +15,15 @@ import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 import { LANGUAGE_OPTIONS } from "@/lib/language-options";
 import { StoryStorage } from "@/lib/story-storage";
-import { ChevronDown, ChevronUp, Settings2, Sparkles, Zap, Palette, Copy, RefreshCw, Wand2, BookOpen, Eraser, Castle, Rocket, Building2, Landmark, Scroll, Bot, Star, Skull, User } from "lucide-react";
+import { ChevronDown, ChevronUp, Settings2, Sparkles, Zap, Palette, Copy, RefreshCw, Wand2, BookOpen, Eraser, Castle, Rocket, Building2, Landmark, Scroll, Bot, Star, Skull, User, Maximize2 } from "lucide-react";
 import TurnstileInvisible, { TurnstileInvisibleHandle } from "@/components/TurnstileInvisible";
 import CompletionGuide from "@/components/story/completion-guide";
 import StorySaveDialog from "@/components/story/story-save-dialog";
 import StoryHistoryDropdown from "@/components/story-history-dropdown";
+const StoryReaderDialog = dynamic(() => import("@/components/story/story-reader-dialog"), {
+    ssr: false,
+    loading: () => null,
+});
 import { GeneratorShortcutHints } from "@/components/generator-shortcut-hints";
 import { useDraftAutoSave } from "@/hooks/useDraftAutoSave";
 import { useGeneratorShortcuts } from "@/hooks/useGeneratorShortcuts";
@@ -191,6 +196,7 @@ export default function BackstoryGenerate({ section }: BackstoryGenerateProps) {
     const [generatedBackstory, setGeneratedBackstory] = useState("");
     const [isSavingStory, setIsSavingStory] = useState(false);
     const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
+    const [readerDialogOpen, setReaderDialogOpen] = useState(false);
     const [showBackToTop, setShowBackToTop] = useState(false);
 
     useEffect(() => {
@@ -1146,7 +1152,7 @@ export default function BackstoryGenerate({ section }: BackstoryGenerateProps) {
                         )}>
                             
                             {/* Toolbar */}
-                            <div className="flex items-center justify-between px-6 py-4 border-b border-border/50 bg-muted/20">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-4 border-b border-border/50 bg-muted/20 sm:px-6">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2 rounded-lg bg-primary/10 text-primary">
                                         <BookOpen className="w-5 h-5" />
@@ -1160,29 +1166,61 @@ export default function BackstoryGenerate({ section }: BackstoryGenerateProps) {
                                         )}
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-2">
-                                    <StoryHistoryDropdown
-                                        onLoadStory={handleLoadStory}
-                                        locale={locale}
-                                    />
-                                    {generatedBackstory && (
-                                      <>
+                                <div className="flex items-center justify-end gap-2">
+                                    {generatedBackstory && !isGenerating ? (
+                                      <div className="inline-flex items-center gap-0.5 rounded-[3px] border border-border/75 bg-card/65 p-0.5">
+                                        <StoryHistoryDropdown
+                                            onLoadStory={handleLoadStory}
+                                            locale={locale}
+                                            iconOnly
+                                        />
                                         <Button
                                             variant="ghost"
-                                            size="sm"
+                                            size="icon"
                                             onClick={handleCopy}
-                                            className="h-8 text-xs gap-1.5 text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10"
+                                            aria-label={t('output.copy')}
+                                            title={t('output.copy')}
+                                            className="h-8 w-8 text-muted-foreground hover:bg-black/5 hover:text-foreground dark:hover:bg-white/10"
                                         >
                                             <Copy className="w-3.5 h-3.5" />
-                                            {t('output.copy')}
                                         </Button>
                                         <ShareResultButton
                                             content={generatedBackstory}
                                             prompt={prompt}
                                             sourceCategory="backstory"
                                             title={prompt.substring(0, 30) + (prompt.length > 30 ? "..." : "")}
+                                            variant="ghost"
+                                            iconOnly
                                         />
-                                      </>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            onClick={() => setReaderDialogOpen(true)}
+                                            aria-label={t('output.button_expand')}
+                                            title={t('output.button_expand')}
+                                            className="h-8 w-8 text-muted-foreground hover:bg-black/5 hover:text-foreground dark:hover:bg-white/10"
+                                        >
+                                            <Maximize2 className="w-3.5 h-3.5" />
+                                        </Button>
+                                      </div>
+                                    ) : (
+                                      <StoryHistoryDropdown
+                                          onLoadStory={handleLoadStory}
+                                          locale={locale}
+                                          iconOnly
+                                      />
+                                    )}
+                                    {generatedBackstory && !isGenerating && (
+                                      <Button
+                                          size="sm"
+                                          onClick={handleContinueInAiWrite}
+                                          title={getContinueActionLabel({ hasUser: !!user, locale })}
+                                          aria-label={getContinueActionLabel({ hasUser: !!user, locale })}
+                                          className="h-8 gap-1.5 rounded-[2px] text-xs"
+                                      >
+                                          <Sparkles className="w-3.5 h-3.5" />
+                                          <span>{t('output.continue_short')}</span>
+                                      </Button>
                                     )}
                                 </div>
                             </div>
@@ -1264,6 +1302,21 @@ export default function BackstoryGenerate({ section }: BackstoryGenerateProps) {
                 onSelect={handleConfirmSave}
                 locale={locale}
                 isSaving={isSavingStory}
+            />
+            <StoryReaderDialog
+                open={readerDialogOpen}
+                onOpenChange={setReaderDialogOpen}
+                label={t('output.title')}
+                title={t('output.reader_title')}
+                meta={`${wordCount} ${t('output.words')}`}
+                content={generatedBackstory}
+                closeLabel={t('output.button_close')}
+                continueLabel={getContinueActionLabel({ hasUser: !!user, locale })}
+                onContinue={() => {
+                    setReaderDialogOpen(false);
+                    handleContinueInAiWrite();
+                }}
+                markdown
             />
             <CreativeQuotaPaywall
                 open={creativeQuota.paywallOpen}

@@ -79,6 +79,10 @@
             "title": "Generierte Backstory",
             "words": "Wörter",
             "copy": "Kopieren",
+            "continue_short": "Weiter",
+            "reader_title": "Leseansicht",
+            "button_expand": "Vergrößern",
+            "button_close": "Schließen",
             "generating_message": "Die KI schreibt gerade die Backstory Ihres Charakters...",
             "empty_message": "Die Backstory Ihres Charakters wird hier erscheinen. Geben Sie ein Konzept ein und klicken Sie auf 'Generieren', um zu beginnen."
         },

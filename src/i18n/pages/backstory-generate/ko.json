@@ -79,6 +79,10 @@
             "title": "생성된 백스토리",
             "words": "자",
             "copy": "복사",
+            "continue_short": "계속",
+            "reader_title": "리더 보기",
+            "button_expand": "크게 보기",
+            "button_close": "닫기",
             "generating_message": "AI가 캐릭터의 백스토리를 작성하고 있습니다...",
             "empty_message": "여기에 캐릭터 백스토리가 표시됩니다. 컨셉을 입력하고 '생성' 버튼을 눌러 시작하세요."
         },

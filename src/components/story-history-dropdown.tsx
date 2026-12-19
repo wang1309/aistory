@@ -18,9 +18,10 @@ import { zhCN, enUS, ja, ko, de } from "date-fns/locale";
 interface Props {
   onLoadStory: (story: SavedStory) => void;
   locale: string;
+  iconOnly?: boolean;
 }
 
-export default function StoryHistoryDropdown({ onLoadStory, locale }: Props) {
+export default function StoryHistoryDropdown({ onLoadStory, locale, iconOnly = false }: Props) {
   const [stories, setStories] = useState<SavedStory[]>([]);
   const [open, setOpen] = useState(false);
 
@@ -100,17 +101,29 @@ export default function StoryHistoryDropdown({ onLoadStory, locale }: Props) {
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
-          <Clock className="h-4 w-4" />
-          <span className="hidden sm:inline">
-            {t('myStories')}
-          </span>
-          {stories.length > 0 && (
-            <span className="ml-1 rounded-full bg-primary/10 px-1.5 py-0.5 text-xs">
-              {stories.length}
+        {iconOnly ? (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:bg-black/5 hover:text-foreground dark:hover:bg-white/10"
+            aria-label={t('myStories')}
+            title={t('myStories')}
+          >
+            <Clock className="h-3.5 w-3.5" />
+          </Button>
+        ) : (
+          <Button variant="outline" size="sm" className="gap-2">
+            <Clock className="h-4 w-4" />
+            <span className="hidden sm:inline">
+              {t('myStories')}
             </span>
-          )}
-        </Button>
+            {stories.length > 0 && (
+              <span className="ml-1 rounded-full bg-primary/10 px-1.5 py-0.5 text-xs">
+                {stories.length}
+              </span>
+            )}
+          </Button>
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 max-w-[90vw]">
         <DropdownMenuLabel className="flex items-center justify-between">
