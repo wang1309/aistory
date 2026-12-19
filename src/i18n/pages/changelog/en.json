@@ -6,6 +6,24 @@
     "description": "Stay updated with our latest features, improvements, bug fixes, and security updates",
     "items": [
       {
+        "version": "v1.3.22",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "fix",
+            "items": [
+              "Fixed an issue where the fast model was unavailable and caused some tools to fail to generate"
+            ]
+          },
+          {
+            "type": "improvement",
+            "items": [
+              "Improved model output quality"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.21",
         "date": "2026-12-19",
         "changes": [

@@ -6,6 +6,24 @@
     "description": "了解我们最新的功能改进、问题修复和安全更新",
     "items": [
       {
+        "version": "v1.3.22",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "fix",
+            "items": [
+              "修复 fast 模型失效导致部分工具生成失败的问题"
+            ]
+          },
+          {
+            "type": "improvement",
+            "items": [
+              "优化模型输出质量"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.21",
         "date": "2026-12-19",
         "changes": [

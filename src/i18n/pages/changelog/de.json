@@ -6,6 +6,24 @@
     "description": "Bleiben Sie auf dem Laufenden über unsere neuesten Funktionen, Verbesserungen, Fehlerbehebungen und Sicherheitsupdates",
     "items": [
       {
+        "version": "v1.3.22",
+        "date": "2026-12-19",
+        "changes": [
+          {
+            "type": "fix",
+            "items": [
+              "Problem behoben, bei dem das Fast-Modell nicht verfügbar war und einige Tools keine Ausgabe erzeugen konnten"
+            ]
+          },
+          {
+            "type": "improvement",
+            "items": [
+              "Modell-Ausgabequalität verbessert"
+            ]
+          }
+        ]
+      },
+      {
         "version": "v1.3.21",
         "date": "2026-12-19",
         "changes": [
