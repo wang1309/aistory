@@ -13,7 +13,8 @@ export type AuthAction =
   | "like_story"
   | "comment_story"
   | "continue_writing"
-  | "checkout";
+  | "checkout"
+  | "unlock_quota";
 
 export type AuthProvider = "google" | "github" | "google-one-tap";
 
@@ -58,6 +59,7 @@ export type PendingAuthAttempt = {
   action: AuthAction;
   provider: AuthProvider;
   sourcePage?: AuthSourcePage;
+  variant?: string;
   startedAt: number;
 };
 
@@ -91,6 +93,7 @@ export function buildAuthTrackingPayload(
     provider?: AuthProvider;
     locale?: string;
     reason?: string;
+    modalVariant?: string;
     metadata?: Record<string, unknown>;
   }
 ) {
@@ -107,6 +110,7 @@ export function buildAuthTrackingPayload(
     ...(context ? { context } : {}),
     ...(intent.locale ? { locale: intent.locale } : {}),
     ...(intent.reason ? { reason: intent.reason } : {}),
+    ...(intent.modalVariant ? { modal_variant: intent.modalVariant } : {}),
   };
 }
 
@@ -146,6 +150,9 @@ export function readPendingAuthAttempt(): PendingAuthAttempt | null {
       action: parsed.action,
       provider: parsed.provider,
       ...(parsed.sourcePage ? { sourcePage: parsed.sourcePage } : {}),
+      ...(typeof parsed.variant === "string" && parsed.variant
+        ? { variant: parsed.variant }
+        : {}),
       startedAt: parsed.startedAt,
     } as PendingAuthAttempt;
   } catch {

@@ -50,7 +50,53 @@
     "cancel_title": "Cancel",
     "continue_ai_write_title": "Sign in to continue AI writing",
     "continue_ai_write_description": "Your generated content is saved. After sign-in, you'll go straight to AI Write and continue from this result.",
-    "continue_ai_write_safe_hint": "Your current content will not be lost."
+    "continue_ai_write_safe_hint": "Your current content will not be lost.",
+    "credits_badge": "New users get {credits} free credits on first sign-in",
+    "credits_fine_print": "New accounts only · Added automatically · Valid for 1 year",
+    "topbar_badge": "New users: {credits} credits",
+    "variants": {
+      "quota_exhausted": {
+        "title": "Keep creating — new users get {credits} free credits",
+        "description": "Your daily free uses are gone. Sign in to continue with credits on Standard (3 credits/use) or Creative (5 credits/use). New accounts get {credits} free credits, valid for 1 year.",
+        "bullet1": "{credits} credits added automatically, ready to use",
+        "bullet2": "Standard 3 credits/use · Creative 5 credits/use",
+        "bullet3": "Cloud story library — continue on any device"
+      },
+      "save_story": {
+        "title": "Sign in to save your story and continue anywhere",
+        "description": "Save to your cloud story library, edit later, and export anytime. New users also get {credits} free credits for AI Write and premium models.",
+        "bullet1": "Cloud story library across devices",
+        "bullet2": "Save the story you just created",
+        "bullet3": "AI Write continuation, editing & export"
+      },
+      "continue_writing": {
+        "bullet1": "Your current content is kept automatically",
+        "bullet2": "Go straight to AI Write after sign-in",
+        "bullet3": "New users also get {credits} free credits"
+      },
+      "default": {
+        "title": "Sign in to unlock the full writing experience",
+        "description": "New users get {credits} free credits on first sign-in. Save stories, continue on any device, and use AI Write.",
+        "bullet1": "{credits} free credits for new users (valid 1 year)",
+        "bullet2": "Cloud story library across devices",
+        "bullet3": "AI Write continuation, editing & export"
+      },
+      "engagement": {
+        "title": "Sign in to like & comment — new users get {credits} free credits",
+        "description": "Sign in to join the conversation. New users also get {credits} free credits to keep creating.",
+        "bullet1": "Like and comment on stories",
+        "bullet2": "New users also get {credits} free credits",
+        "bullet3": "Cloud story library across devices"
+      },
+      "checkout": {
+        "title": "Sign in to complete your purchase",
+        "description": "Sign in to check out securely. New users also get {credits} free credits to start creating.",
+        "bullet1": "Continue secure checkout",
+        "bullet2": "New users also get {credits} free credits",
+        "bullet3": "Cloud story library across devices"
+      }
+    },
+    "terms": "By clicking continue, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
   },
   "my_orders": {
     "title": "My Orders",
@@ -619,6 +665,7 @@
     "cta_button": "Start Creating"
   },
   "creative_quota": {
-    "credits_hint": "Free uses exhausted · Each generation costs {cost} credits"
+    "credits_hint": "Free uses exhausted · Each generation costs {cost} credits",
+    "anonymous_exhausted_cta": "Free uses exhausted · New users get {credits} credits after sign-in"
   }
 }

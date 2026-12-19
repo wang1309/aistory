@@ -632,13 +632,13 @@
       "success_generated": "ストーリーが正常に生成されました！",
       "success_copied": "ストーリーがクリップボードにコピーされました！",
       "success_pdf_exported": "PDFのエクスポートに成功しました！",
-      "creative_limit_reached": "今日の無料回数を使い切りました。ログインして続行。",
+      "creative_limit_reached": "本日の無料利用回数を使い切りました。新規ユーザーは初回ログインで50クレジット付与。",
       "insufficient_credits": "クレジット不足",
       "rate_limited": "本日のリクエストが多すぎます。後でもう一度お試しください。"
     },
     "quota": {
       "remaining_today": "今日の残り",
-      "creative_used_up": "使い切りました · 明日リセット",
+      "creative_used_up": "使い切りました · 新規ログインで50クレジット",
       "creative_credits_hint": "無料回数を使い切りました · 生成ごとに {cost} クレジット消費"
     },
     "completion_guide": {

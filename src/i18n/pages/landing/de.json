@@ -632,13 +632,13 @@
       "success_generated": "Geschichte erfolgreich generiert!",
       "success_copied": "Geschichte in die Zwischenablage kopiert!",
       "success_pdf_exported": "PDF erfolgreich exportiert!",
-      "creative_limit_reached": "Die heutigen kostenlosen Nutzungen sind aufgebraucht. Anmelden, um fortzufahren.",
+      "creative_limit_reached": "Die kostenlosen Nutzungen für heute sind aufgebraucht. Neue Nutzer erhalten bei der ersten Anmeldung 50 Credits.",
       "insufficient_credits": "Nicht genügend Guthaben",
       "rate_limited": "Zu viele Anfragen heute. Bitte später erneut versuchen."
     },
     "quota": {
       "remaining_today": "Heute verbleibend",
-      "creative_used_up": "Aufgebraucht · zurück morgen",
+      "creative_used_up": "Aufgebraucht · 50 Credits für Neukunden",
       "creative_credits_hint": "Freie Nutzungen aufgebraucht · Jede Generierung kostet {cost} Credits"
     },
     "completion_guide": {

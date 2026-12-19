@@ -170,7 +170,7 @@ export function useCreativeQuotaPage(pageKey: CreativePageKey) {
         toast.error(getCreativeQuotaLimitReachedMessage(locale));
         requireAuth({
           source: "ai_write",
-          action: "continue_writing",
+          action: "unlock_quota",
           sourcePage: pageKey,
         });
         return true;
@@ -218,7 +218,7 @@ export function useCreativeQuotaPage(pageKey: CreativePageKey) {
       toast.error(message);
       requireAuth({
         source: "ai_write",
-        action: "continue_writing",
+        action: "unlock_quota",
         sourcePage: pageKey,
       });
       return true;

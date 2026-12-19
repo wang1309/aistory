@@ -632,13 +632,13 @@
       "success_generated": "故事生成成功！",
       "success_copied": "故事已复制到剪贴板！",
       "success_pdf_exported": "PDF导出成功！",
-      "creative_limit_reached": "今日免费次数已用完,登录可获得更多积分。",
+      "creative_limit_reached": "今日免费次数已用完，新用户首次登录立送 50 积分继续创作。",
       "insufficient_credits": "积分不足",
       "rate_limited": "今日请求过多,请稍后再试。"
     },
     "quota": {
       "remaining_today": "今日剩余",
-      "creative_used_up": "已用完 · 明日恢复",
+      "creative_used_up": "已用完 · 新用户登录送 50 积分",
       "creative_credits_hint": "免费次数已用完 · 每次生成消耗 {cost} 积分"
     },
     "completion_guide": {

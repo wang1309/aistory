@@ -23,7 +23,7 @@ import {
 } from "@/lib/creative-quota-core";
 import { getQuotaDailyLimit } from "@/lib/free-quota";
 
-assert.equal(CREATIVE_PAGE_KEYS.length, 26);
+assert.equal(CREATIVE_PAGE_KEYS.length, 31);
 assert.deepEqual([...QUOTA_TIERS], ["standard", "creative"]);
 assert.equal(resolveQuotaTier("fast"), null);
 assert.equal(resolveQuotaTier("standard"), "standard");
@@ -171,11 +171,11 @@ assert.equal(
 );
 assert.equal(
   getCreativeQuotaLimitReachedMessage("en"),
-  "Daily free quota reached. Please sign in to continue."
+  "Daily free quota reached. New users get 50 credits on first sign-in."
 );
 assert.equal(
   getCreativeQuotaLimitReachedMessage("zh"),
-  "今日免费额度已用完，请登录后继续。"
+  "今日免费额度已用完，新用户首次登录立送 50 积分继续创作。"
 );
 assert.equal(
   shouldOptimisticallyGateCreativeAnonymousUsage({

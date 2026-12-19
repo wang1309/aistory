@@ -59,7 +59,7 @@
       "verification_failed": "Verifizierung fehlgeschlagen. Bitte erneut versuchen."
     },
     "toasts": {
-      "creative_limit_reached": "Die heutigen kostenlosen Nutzungen sind aufgebraucht. Anmelden, um fortzufahren."
+      "creative_limit_reached": "Die kostenlosen Nutzungen für heute sind aufgebraucht. Neue Nutzer erhalten bei der ersten Anmeldung 50 Credits."
     },
     "ai_models": {
       "fast": "Schnell",

@@ -47,7 +47,56 @@
     "google_sign_in": "Mit Google anmelden",
     "github_sign_in": "Mit GitHub anmelden",
     "close_title": "Schließen",
-    "cancel_title": "Abbrechen"
+    "cancel_title": "Abbrechen",
+    "continue_ai_write_title": "Anmelden, um mit AI Write weiterzuschreiben",
+    "continue_ai_write_description": "Dein generierter Inhalt wurde gespeichert. Nach der Anmeldung gelangst du direkt zu AI Write und schreibst an diesem Ergebnis weiter.",
+    "continue_ai_write_safe_hint": "Dein aktueller Inhalt geht nicht verloren.",
+    "credits_badge": "Neue Nutzer erhalten bei der ersten Anmeldung {credits} kostenlose Credits",
+    "credits_fine_print": "Nur für neue Konten · Automatisch gutgeschrieben · 1 Jahr gültig",
+    "topbar_badge": "{credits} Credits für Neukunden",
+    "variants": {
+      "quota_exhausted": {
+        "title": "Weiterschreiben – neue Nutzer erhalten {credits} kostenlose Credits",
+        "description": "Deine kostenlosen Nutzungen für heute sind aufgebraucht. Melde dich an, um mit Credits weiterzumachen: Standard (3 Credits/Nutzung) oder Creative (5 Credits/Nutzung). Neue Konten erhalten {credits} kostenlose Credits, 1 Jahr gültig.",
+        "bullet1": "{credits} Credits automatisch gutgeschrieben",
+        "bullet2": "Standard 3 Credits/Nutzung · Creative 5 Credits/Nutzung",
+        "bullet3": "Cloud-Story-Bibliothek für alle Geräte"
+      },
+      "save_story": {
+        "title": "Anmelden, um deine Geschichte zu speichern und überall weiterzuschreiben",
+        "description": "Speichere deine Geschichte in der Cloud, bearbeite sie später und exportiere sie jederzeit. Neue Nutzer erhalten zusätzlich {credits} kostenlose Credits für AI Write und Premium-Modelle.",
+        "bullet1": "Cloud-Story-Bibliothek für alle Geräte",
+        "bullet2": "Die gerade erstellte Geschichte speichern",
+        "bullet3": "AI Write: Weiterschreiben, Bearbeiten & Exportieren"
+      },
+      "continue_writing": {
+        "bullet1": "Dein aktueller Inhalt bleibt automatisch erhalten",
+        "bullet2": "Nach der Anmeldung direkt zu AI Write",
+        "bullet3": "Neue Nutzer erhalten zusätzlich {credits} kostenlose Credits"
+      },
+      "default": {
+        "title": "Anmelden für das vollständige Schreiberlebnis",
+        "description": "Neue Nutzer erhalten bei der ersten Anmeldung {credits} kostenlose Credits. Speichere Geschichten, schreibe auf jedem Gerät weiter und nutze AI Write.",
+        "bullet1": "{credits} kostenlose Credits für neue Nutzer (1 Jahr gültig)",
+        "bullet2": "Cloud-Story-Bibliothek für alle Geräte",
+        "bullet3": "AI Write: Weiterschreiben, Bearbeiten & Exportieren"
+      },
+      "engagement": {
+        "title": "Anmelden zum Liken & Kommentieren – neue Nutzer erhalten {credits} Credits",
+        "description": "Melde dich an, um mitzumachen. Neue Nutzer erhalten zusätzlich {credits} kostenlose Credits zum Weiterschreiben.",
+        "bullet1": "Geschichten liken und kommentieren",
+        "bullet2": "Neue Nutzer erhalten zusätzlich {credits} kostenlose Credits",
+        "bullet3": "Cloud-Story-Bibliothek für alle Geräte"
+      },
+      "checkout": {
+        "title": "Anmelden, um den Kauf abzuschließen",
+        "description": "Melde dich an, um sicher zur Kasse zu gehen. Neue Nutzer erhalten zusätzlich {credits} kostenlose Credits für den Start.",
+        "bullet1": "Sicher zur Kasse",
+        "bullet2": "Neue Nutzer erhalten zusätzlich {credits} kostenlose Credits",
+        "bullet3": "Cloud-Story-Bibliothek für alle Geräte"
+      }
+    },
+    "terms": "Mit dem Fortfahren stimmst du unseren <terms>Nutzungsbedingungen</terms> und unserer <privacy>Datenschutzerklärung</privacy> zu."
   },
   "my_orders": {
     "title": "Meine Bestellungen",
@@ -616,6 +665,7 @@
     "cta_button": "Jetzt starten"
   },
   "creative_quota": {
-    "credits_hint": "Freie Nutzungen aufgebraucht · Jede Generierung kostet {cost} Credits"
+    "credits_hint": "Freie Nutzungen aufgebraucht · Jede Generierung kostet {cost} Credits",
+    "anonymous_exhausted_cta": "Kostenlose Nutzungen aufgebraucht · Neue Nutzer erhalten nach der Anmeldung {credits} Credits"
   }
 }

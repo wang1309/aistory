@@ -1,3 +1,5 @@
+import { NEW_USER_CREDITS } from "@/lib/credit-config";
+
 export const CREATIVE_PAGE_KEYS = [
   "story-generator",
   "backstory-generator",
@@ -244,20 +246,20 @@ export function formatCreativeQuotaHint({
 
 export function getCreativeQuotaLimitReachedMessage(locale: string) {
   if (locale.startsWith("zh")) {
-    return "今日免费额度已用完，请登录后继续。";
+    return `今日免费额度已用完，新用户首次登录立送 ${NEW_USER_CREDITS} 积分继续创作。`;
   }
   if (locale.startsWith("de")) {
-    return "Tageslimit erreicht. Bitte melde dich an, um fortzufahren.";
+    return `Tageslimit erreicht. Neue Nutzer erhalten bei der ersten Anmeldung ${NEW_USER_CREDITS} Credits.`;
   }
   if (locale.startsWith("ko")) {
-    return "오늘의 무료 사용량을 모두 사용했습니다. 계속하려면 로그인하세요.";
+    return `오늘의 무료 사용량을 모두 사용했습니다. 신규 사용자는 첫 로그인 시 ${NEW_USER_CREDITS}크레딧을 받습니다.`;
   }
   if (locale.startsWith("ja")) {
-    return "本日の無料利用回数を使い切りました。続けるにはサインインしてください。";
+    return `本日の無料利用回数を使い切りました。新規ユーザーは初回ログインで${NEW_USER_CREDITS}クレジット付与。`;
   }
   if (locale.startsWith("ru")) {
-    return "Дневной бесплатный лимит исчерпан. Войдите, чтобы продолжить.";
+    return `Дневной бесплатный лимит исчерпан. Новые пользователи получат ${NEW_USER_CREDITS} кредитов при первом входе.`;
   }
 
-  return "Daily free quota reached. Please sign in to continue.";
+  return `Daily free quota reached. New users get ${NEW_USER_CREDITS} credits on first sign-in.`;
 }

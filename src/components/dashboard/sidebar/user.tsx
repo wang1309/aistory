@@ -27,6 +27,7 @@ import { useAppContext } from "@/contexts/app";
 import { useTranslations } from "next-intl";
 import { Account } from "@/types/blocks/base";
 import { Fragment } from "react";
+import { NEW_USER_CREDITS } from "@/lib/credit-config";
 
 export default function SidebarUser({ account }: { account?: Account }) {
   const t = useTranslations();
@@ -128,10 +129,13 @@ export default function SidebarUser({ account }: { account?: Account }) {
           {open ? (
             <div className="flex justify-center items-center h-full px-4 py-4">
               <Button
-                className="w-full"
+                className="h-auto w-full flex-col gap-0.5 py-2.5"
                 onClick={() => requireAuth({ source: "header", action: "sign_in" })}
               >
-                {t("user.sign_in")}
+                <span>{t("user.sign_in")}</span>
+                <span className="text-[10px] font-normal leading-none opacity-80">
+                  {t("sign_modal.topbar_badge", { credits: NEW_USER_CREDITS })}
+                </span>
               </Button>
             </div>
           ) : (

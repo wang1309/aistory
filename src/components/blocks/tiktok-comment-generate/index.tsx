@@ -341,7 +341,7 @@ export default function TiktokCommentGenerate({
         selectedModel: mode,
         message: t(
           "toasts.creative_limit_reached",
-          "Today's free uses are used up. Log in to get more credits."
+          "Today's free uses are used up. New users get 50 credits on first sign-in."
         ),
       }) || creativeQuota.guardCreativeCreditQuota({ selectedModel: mode })
     ) {

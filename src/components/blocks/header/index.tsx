@@ -48,6 +48,8 @@ export default function Header({ header }: { header: HeaderType }) {
   const { rows: toolRows, total: toolTotal } = useWritingToolsMenu();
   const mobileDrawerItemClassName =
     "mx-5 flex items-center gap-3 rounded-[2px] px-5 py-3 font-semibold transition-colors hover:bg-accent hover:text-accent-foreground";
+  const desktopNavItemClassName =
+    "px-2.5 text-[12px] uppercase tracking-[0.08em] text-muted-foreground";
 
   // 移动端抽屉受控：路由变化后自动关闭,避免点击导航项跳转后抽屉仍残留
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -63,8 +65,8 @@ export default function Header({ header }: { header: HeaderType }) {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
       <div className="container py-4">
-        <nav className="hidden justify-between xl:flex">
-          <div className="flex items-center gap-4">
+        <nav className="hidden items-center justify-between gap-4 xl:flex">
+          <div className="flex min-w-0 items-center gap-2">
             <Link
               href={(header.brand?.url as any) || "/"}
               className="flex shrink-0 items-center gap-2"
@@ -94,7 +96,7 @@ export default function Header({ header }: { header: HeaderType }) {
                           key={i}
                           className="text-muted-foreground"
                         >
-                          <NavigationMenuTrigger className="text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
+                          <NavigationMenuTrigger className={desktopNavItemClassName}>
                             {item.icon && (
                               <Icon
                                 name={item.icon}
@@ -118,11 +120,11 @@ export default function Header({ header }: { header: HeaderType }) {
                       <NavigationMenuItem key={i}>
                         <Link
                           className={cn(
-                            "text-[12px] uppercase tracking-[0.08em] text-muted-foreground",
                             navigationMenuTriggerStyle,
                             buttonVariants({
                               variant: "ghost",
-                            })
+                            }),
+                            desktopNavItemClassName
                           )}
                           href={item.url as any}
                           target={item.target}
@@ -141,11 +143,11 @@ export default function Header({ header }: { header: HeaderType }) {
                   <NavigationMenuItem>
                     <Link
                       className={cn(
-                        "text-[12px] uppercase tracking-[0.08em] text-muted-foreground",
                         navigationMenuTriggerStyle,
                         buttonVariants({
                           variant: "ghost",
-                        })
+                        }),
+                        desktopNavItemClassName
                       )}
                       href={"/community" as any}
                     >
@@ -156,11 +158,11 @@ export default function Header({ header }: { header: HeaderType }) {
                   <NavigationMenuItem>
                     <Link
                       className={cn(
-                        "text-[12px] uppercase tracking-[0.08em] text-muted-foreground",
                         navigationMenuTriggerStyle,
                         buttonVariants({
                           variant: "ghost",
-                        })
+                        }),
+                        desktopNavItemClassName
                       )}
                       href={"/ai-tools" as any}
                     >
@@ -171,11 +173,11 @@ export default function Header({ header }: { header: HeaderType }) {
                   <NavigationMenuItem>
                     <Link
                       className={cn(
-                        "text-[12px] uppercase tracking-[0.08em] text-muted-foreground",
                         navigationMenuTriggerStyle,
                         buttonVariants({
                           variant: "ghost",
-                        })
+                        }),
+                        desktopNavItemClassName
                       )}
                       href={"/pricing" as any}
                     >
@@ -187,9 +189,17 @@ export default function Header({ header }: { header: HeaderType }) {
               </NavigationMenu>
             </div>
           </div>
-          <div className="shrink-0 flex gap-2 items-center">
-            {header.show_locale && <LocaleToggle />}
-            {header.show_theme && <ThemeToggle />}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            {header.show_locale && (
+              <span className="[&_[data-slot=select-trigger]]:gap-1.5 [&_[data-slot=select-trigger]]:px-2">
+                <LocaleToggle />
+              </span>
+            )}
+            {header.show_theme && (
+              <span className="[&>div]:px-1">
+                <ThemeToggle />
+              </span>
+            )}
 
             {header.buttons?.map((item, i) => {
               return (

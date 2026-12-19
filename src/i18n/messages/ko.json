@@ -47,7 +47,56 @@
     "google_sign_in": "Google로 로그인",
     "github_sign_in": "GitHub로 로그인",
     "close_title": "닫기",
-    "cancel_title": "취소"
+    "cancel_title": "취소",
+    "continue_ai_write_title": "로그인하고 AI 글쓰기 계속하기",
+    "continue_ai_write_description": "생성한 내용은 저장되었습니다. 로그인하면 AI Write로 바로 이동해 이 결과에서 이어서 생성합니다.",
+    "continue_ai_write_safe_hint": "현재 내용은 사라지지 않습니다.",
+    "credits_badge": "신규 사용자는 첫 로그인 시 {credits} 무료 크레딧 지급",
+    "credits_fine_print": "신규 계정 전용 · 자동 지급 · 유효기간 1년",
+    "topbar_badge": "신규 {credits} 크레딧",
+    "variants": {
+      "quota_exhausted": {
+        "title": "계속 쓰기 — 신규 사용자는 {credits} 무료 크레딧 지급",
+        "description": "오늘의 무료 사용 횟수를 모두 사용했습니다. 로그인하면 크레딧으로 계속 생성할 수 있습니다(Standard 3크레딧/회, Creative 5크레딧/회). 신규 계정에는 {credits} 무료 크레딧이 지급되며 유효기간은 1년입니다.",
+        "bullet1": "{credits} 크레딧 자동 지급, 즉시 사용 가능",
+        "bullet2": "Standard 3크레딧/회 · Creative 5크레딧/회",
+        "bullet3": "클라우드 스토리 보관함, 모든 기기에서 이어쓰기"
+      },
+      "save_story": {
+        "title": "로그인하고 스토리를 저장해 어디서나 이어쓰세요",
+        "description": "클라우드 보관함에 저장하고 언제든 편집·내보내기하세요. 신규 사용자는 AI Write와 고급 모델에 쓸 수 있는 {credits} 무료 크레딧도 받습니다.",
+        "bullet1": "클라우드 스토리 보관함, 모든 기기에서 이어쓰기",
+        "bullet2": "방금 만든 스토리 저장",
+        "bullet3": "AI Write 이어쓰기·편집·내보내기"
+      },
+      "continue_writing": {
+        "bullet1": "현재 내용은 자동으로 보관됩니다",
+        "bullet2": "로그인 후 AI Write로 바로 이동",
+        "bullet3": "신규 사용자는 {credits} 무료 크레딧 추가 지급"
+      },
+      "default": {
+        "title": "로그인하고 더 완전한 창작 경험을",
+        "description": "신규 사용자는 첫 로그인 시 {credits} 무료 크레딧을 받습니다. 스토리를 저장하고 모든 기기에서 이어쓰며 AI Write를 사용하세요.",
+        "bullet1": "신규 사용자 {credits} 무료 크레딧 (유효기간 1년)",
+        "bullet2": "클라우드 스토리 보관함, 모든 기기에서 이어쓰기",
+        "bullet3": "AI Write 이어쓰기·편집·내보내기"
+      },
+      "engagement": {
+        "title": "로그인하고 좋아요·댓글 — 신규 사용자는 {credits} 크레딧",
+        "description": "로그인하면 참여할 수 있습니다. 신규 사용자는 계속 창작할 수 있는 {credits} 무료 크레딧도 받습니다.",
+        "bullet1": "스토리 좋아요·댓글",
+        "bullet2": "신규 사용자는 {credits} 무료 크레딧 추가 지급",
+        "bullet3": "클라우드 스토리 보관함, 모든 기기에서 이어쓰기"
+      },
+      "checkout": {
+        "title": "로그인하고 구매 완료하기",
+        "description": "로그인하고 안전하게 결제하세요. 신규 사용자는 첫 창작에 쓸 {credits} 무료 크레딧도 받습니다.",
+        "bullet1": "안전하게 결제 계속하기",
+        "bullet2": "신규 사용자는 {credits} 무료 크레딧 추가 지급",
+        "bullet3": "클라우드 스토리 보관함, 모든 기기에서 이어쓰기"
+      }
+    },
+    "terms": "계속을 클릭하면 <terms>서비스 약관</terms> 및 <privacy>개인정보 처리방침</privacy>에 동의하게 됩니다."
   },
   "my_orders": {
     "title": "내 주문",
@@ -616,6 +665,7 @@
     "cta_button": "시작하기"
   },
   "creative_quota": {
-    "credits_hint": "무료 횟수 소진 · 생성마다 {cost} 크레딧 차감"
+    "credits_hint": "무료 횟수 소진 · 생성마다 {cost} 크레딧 차감",
+    "anonymous_exhausted_cta": "무료 횟수 소진 · 신규 사용자는 로그인 후 {credits}크레딧 지급"
   }
 }

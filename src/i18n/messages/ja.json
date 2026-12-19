@@ -47,7 +47,56 @@
     "google_sign_in": "Googleでログイン",
     "github_sign_in": "GitHubでログイン",
     "close_title": "閉じる",
-    "cancel_title": "キャンセル"
+    "cancel_title": "キャンセル",
+    "continue_ai_write_title": "ログインしてAI執筆を続ける",
+    "continue_ai_write_description": "生成した内容は保存されています。ログイン後はAI Writeへ直接移動し、この結果から続けて生成できます。",
+    "continue_ai_write_safe_hint": "現在の内容は失われません。",
+    "credits_badge": "新規ユーザーは初回ログインで{credits}クレジット付与",
+    "credits_fine_print": "新規アカウント限定 · 自動付与 · 有効期間1年",
+    "topbar_badge": "新規{credits}クレジット",
+    "variants": {
+      "quota_exhausted": {
+        "title": "続けて生成 — 新規ユーザーは{credits}無料クレジット付与",
+        "description": "本日の無料利用回数を使い切りました。ログインするとクレジットで続けて生成できます（Standard 3クレジット/回、Creative 5クレジット/回）。新規アカウントには{credits}無料クレジットが付与され、有効期間は1年です。",
+        "bullet1": "{credits}クレジットを自動付与、すぐに利用可能",
+        "bullet2": "Standard 3クレジット/回 · Creative 5クレジット/回",
+        "bullet3": "クラウド作品ライブラリ、別の端末でも続きを執筆"
+      },
+      "save_story": {
+        "title": "ログインして作品を保存、どの端末からでも続きを",
+        "description": "クラウド作品ライブラリに保存し、いつでも編集・書き出しできます。新規ユーザーにはAI Writeや上位モデルに使える{credits}無料クレジットも付与されます。",
+        "bullet1": "クラウド作品ライブラリ、別の端末でも続きを執筆",
+        "bullet2": "作成した作品をそのまま保存",
+        "bullet3": "AI Writeの続き執筆・編集・書き出し"
+      },
+      "continue_writing": {
+        "bullet1": "現在の内容は自動的に保持されます",
+        "bullet2": "ログイン後はAI Writeへ直接移動",
+        "bullet3": "新規ユーザーには{credits}無料クレジットも付与"
+      },
+      "default": {
+        "title": "ログインして執筆体験をフルに",
+        "description": "新規ユーザーは初回ログインで{credits}無料クレジットを獲得。作品の保存、別端末での続き執筆、AI Writeが使えます。",
+        "bullet1": "新規ユーザー{credits}無料クレジット（有効期間1年）",
+        "bullet2": "クラウド作品ライブラリ、別の端末でも続きを執筆",
+        "bullet3": "AI Writeの続き執筆・編集・書き出し"
+      },
+      "engagement": {
+        "title": "ログインしていいね・コメント — 新規ユーザーは{credits}クレジット",
+        "description": "ログインして参加しましょう。新規ユーザーには続けて創作できる{credits}無料クレジットも付与されます。",
+        "bullet1": "作品にいいね・コメント",
+        "bullet2": "新規ユーザーには{credits}無料クレジットも付与",
+        "bullet3": "クラウド作品ライブラリ、別の端末でも続きを執筆"
+      },
+      "checkout": {
+        "title": "ログインして購入を完了",
+        "description": "ログインして安全に決済を続けましょう。新規ユーザーには最初の創作に使える{credits}無料クレジットも付与されます。",
+        "bullet1": "安全に決済を続ける",
+        "bullet2": "新規ユーザーには{credits}無料クレジットも付与",
+        "bullet3": "クラウド作品ライブラリ、別の端末でも続きを執筆"
+      }
+    },
+    "terms": "続行をクリックすると、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したことになります。"
   },
   "my_orders": {
     "title": "注文履歴",
@@ -616,6 +665,7 @@
     "cta_button": "作成を始める"
   },
   "creative_quota": {
-    "credits_hint": "無料回数を使い切りました · 生成ごとに {cost} クレジット消費"
+    "credits_hint": "無料回数を使い切りました · 生成ごとに {cost} クレジット消費",
+    "anonymous_exhausted_cta": "無料回数を使い切りました · 新規ユーザーはログインで{credits}クレジット付与"
   }
 }

@@ -15,6 +15,10 @@ import {
   incrementCreativeUsedCount,
   isQuotaTier,
 } from "@/lib/creative-quota-core";
+import {
+  CREATIVE_CREDIT_COST,
+  STANDARD_CREDIT_COST,
+} from "@/lib/credit-config";
 
 export const DEFAULT_QUOTA_LIMITS: Record<QuotaTier, number> = {
   standard: 3,
@@ -22,8 +26,8 @@ export const DEFAULT_QUOTA_LIMITS: Record<QuotaTier, number> = {
 };
 
 export const DEFAULT_QUOTA_CREDIT_COSTS: Record<QuotaTier, number> = {
-  standard: 3,
-  creative: 5,
+  standard: STANDARD_CREDIT_COST,
+  creative: CREATIVE_CREDIT_COST,
 };
 
 const DEFAULT_TIER: QuotaTier = "creative";

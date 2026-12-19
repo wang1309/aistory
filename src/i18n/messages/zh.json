@@ -50,7 +50,53 @@
     "cancel_title": "取消",
     "continue_ai_write_title": "登录后继续 AI 续写",
     "continue_ai_write_description": "当前生成内容已保留。登录后将直接进入 AI Write，基于这段内容继续生成。",
-    "continue_ai_write_safe_hint": "不会丢失当前内容"
+    "continue_ai_write_safe_hint": "不会丢失当前内容",
+    "credits_badge": "新用户首次登录立得 {credits} 免费积分",
+    "credits_fine_print": "仅限新注册账号 · 自动到账 · 有效期 1 年",
+    "topbar_badge": "新人送 {credits} 积分",
+    "variants": {
+      "quota_exhausted": {
+        "title": "登录继续创作，新用户立得 {credits} 积分",
+        "description": "今日免费次数已用完。登录后可用账户积分继续生成 Standard（3 积分/次）或 Creative（5 积分/次）模型；新注册账号自动赠送 {credits} 积分，有效期 1 年。",
+        "bullet1": "{credits} 积分自动到账，立即可用",
+        "bullet2": "Standard 3 积分/次 · Creative 5 积分/次",
+        "bullet3": "云端故事库，跨设备随时续写"
+      },
+      "save_story": {
+        "title": "登录后保存你的故事，换设备也能接着写",
+        "description": "登录即可保存到云端故事库，随时继续编辑与导出；新用户首次登录还送 {credits} 积分，续写与高级模型都能用。",
+        "bullet1": "云端故事库，跨设备随时续写",
+        "bullet2": "登录后即可保存当前故事",
+        "bullet3": "支持 AI Write 续写、编辑与导出"
+      },
+      "continue_writing": {
+        "bullet1": "当前内容自动保留",
+        "bullet2": "登录后直接进入 AI Write 继续生成",
+        "bullet3": "新用户另送 {credits} 积分"
+      },
+      "default": {
+        "title": "登录解锁完整创作体验",
+        "description": "新用户首次登录立得 {credits} 积分，登录后即可保存作品、跨设备续写。",
+        "bullet1": "新用户立得 {credits} 积分（有效期 1 年）",
+        "bullet2": "云端故事库，跨设备随时续写",
+        "bullet3": "AI Write 续写、编辑与导出"
+      },
+      "engagement": {
+        "title": "登录后点赞评论，新用户还能领 {credits} 积分",
+        "description": "登录即可参与互动，新用户首次登录另送 {credits} 积分，用来继续生成或续写。",
+        "bullet1": "登录后即可点赞与评论",
+        "bullet2": "新用户另送 {credits} 积分",
+        "bullet3": "云端故事库，跨设备随时续写"
+      },
+      "checkout": {
+        "title": "登录后完成购买",
+        "description": "登录以继续安全结账；新用户首次登录另送 {credits} 积分，首次创作直接用。",
+        "bullet1": "登录后继续安全结账",
+        "bullet2": "新用户另送 {credits} 积分",
+        "bullet3": "云端故事库，跨设备随时续写"
+      }
+    },
+    "terms": "点击继续即表示您同意我们的 <terms>服务条款</terms> 和 <privacy>隐私政策</privacy>。"
   },
   "my_orders": {
     "title": "我的订单",
@@ -619,6 +665,7 @@
     "cta_button": "开始创作"
   },
   "creative_quota": {
-    "credits_hint": "免费次数已用完 · 每次生成消耗 {cost} 积分"
+    "credits_hint": "免费次数已用完 · 每次生成消耗 {cost} 积分",
+    "anonymous_exhausted_cta": "免费次数已用完 · 新用户登录领 {credits} 积分继续"
   }
 }

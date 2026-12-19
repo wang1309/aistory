@@ -59,7 +59,7 @@
       "verification_failed": "인증에 실패했습니다. 다시 시도해 주세요."
     },
     "toasts": {
-      "creative_limit_reached": "오늘 무료 횟수가 모두 소진되었습니다. 로그인하여 계속하세요."
+      "creative_limit_reached": "오늘의 무료 사용 횟수를 모두 사용했습니다. 신규 사용자는 첫 로그인 시 50크레딧을 받습니다."
     },
     "ai_models": {
       "fast": "빠름",

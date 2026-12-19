@@ -16,6 +16,11 @@ import {
   isCreditExpired,
   sumAvailableCredits,
 } from "@/services/credit-utils";
+import {
+  CREATIVE_CREDIT_COST,
+  NEW_USER_CREDITS,
+  STANDARD_CREDIT_COST,
+} from "@/lib/credit-config";
 
 export enum CreditsTransType {
   NewUser = "new_user", // initial credits for new user
@@ -29,11 +34,11 @@ export enum CreditsTransType {
 }
 
 export enum CreditsAmount {
-  NewUserGet = 50,
+  NewUserGet = NEW_USER_CREDITS,
   PingCost = 1,
   StoryOutlineExpand = 5,
-  StoryGenerateCreativeCost = 5,
-  StoryGenerateStandardCost = 3,
+  StoryGenerateCreativeCost = CREATIVE_CREDIT_COST,
+  StoryGenerateStandardCost = STANDARD_CREDIT_COST,
 }
 
 export async function getUserCredits(user_uuid: string): Promise<UserCredits> {

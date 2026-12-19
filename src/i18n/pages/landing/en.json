@@ -632,13 +632,13 @@
       "success_generated": "Story generated successfully!",
       "success_copied": "Story copied to clipboard!",
       "success_pdf_exported": "PDF exported successfully!",
-      "creative_limit_reached": "Today's free uses are used up. Log in to get more credits.",
+      "creative_limit_reached": "Today's free uses are used up. New users get 50 credits on first sign-in.",
       "insufficient_credits": "Insufficient credits",
       "rate_limited": "Too many requests today. Please try again later."
     },
     "quota": {
       "remaining_today": "Today's uses",
-      "creative_used_up": "Used up · resets tomorrow",
+      "creative_used_up": "Used up · New users get 50 credits",
       "creative_credits_hint": "Free uses exhausted · Each generation costs {cost} credits"
     },
     "completion_guide": {

@@ -214,6 +214,7 @@ function AppContextProviderInner({
             action: attempt.action,
             sourcePage: attempt.sourcePage,
             provider: attempt.provider,
+            ...(attempt.variant ? { modalVariant: attempt.variant } : {}),
           })
         );
         clearPendingAuthAttempt();
