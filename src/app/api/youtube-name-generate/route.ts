@@ -1,4 +1,4 @@
-import { fetchChatCompletion } from "@/lib/llm";
+import { fetchChatCompletion, getModerationBlockedResponse } from "@/lib/llm";
 import "@/lib/logger";
 import { respErr } from "@/lib/resp";
 import {
@@ -71,6 +71,8 @@ export async function POST(req: Request) {
       } });
 
     if (!response.ok) {
+      const moderation = await getModerationBlockedResponse(response, req);
+      if (moderation) return moderation;
       console.error("YouTube name upstream API error", response.status);
       return respErr("Failed to generate YouTube names");
     }

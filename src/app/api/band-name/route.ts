@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { isModerationBlockedError, moderationBlockedResponse } from "@/lib/llm";
+
 import {
   generateBandNames,
   validateBandNameRequest,
@@ -69,6 +71,9 @@ export async function POST(req: Request) {
       await commitCreativeQuotaCharge(quotaGate);
       return withCreativeVisitorCookie(NextResponse.json(result), quotaGate);
     } catch (error) {
+      if (isModerationBlockedError(error)) {
+        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+      }
       // Do not log request fields, tokens, prompt, upstream body, or AI output.
       console.error("band name generation failed", error);
       return withCreativeVisitorCookie(
@@ -77,6 +82,9 @@ export async function POST(req: Request) {
       );
     }
   } catch (error) {
+    if (isModerationBlockedError(error)) {
+      return moderationBlockedResponse(req);
+    }
     // Do not log request fields, tokens, prompt, upstream body, or AI output.
     console.error("band name generation failed", error);
     return respErr("Unable to generate band names. Please try again.");

@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import Icon from "@/components/icon";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { PoemGenerate as PoemGenerateType } from "@/types/blocks/poem-generate";
 import { useLocale } from "next-intl";
 import { useAppContext } from "@/contexts/app";
@@ -344,6 +345,14 @@ export default function PoemGenerate({ section }: { section: PoemGenerateType })
       if (!response.ok) {
         const errorText = await response.text();
         console.error("Analysis API Error:", errorText);
+        let errorData: unknown = null;
+        try {
+          errorData = JSON.parse(errorText);
+        } catch {}
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, section.toasts.error_analyze_failed));
+          return;
+        }
         toast.error(section.toasts.error_analyze_failed);
         return;
       }
@@ -582,6 +591,10 @@ export default function PoemGenerate({ section }: { section: PoemGenerateType })
           errorData = await response.json();
         } catch {}
         if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, section.toasts.error_generate_failed));
+          return;
+        }
         toast.error(section.toasts.error_generate_failed);
         return;
       }

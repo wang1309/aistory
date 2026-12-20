@@ -5,6 +5,7 @@ import GeneratorNavTabs from "@/components/generator-nav-tabs";
 
 import { useCallback, useMemo, useRef, useState, type CSSProperties } from "react";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { ArrowRight, Check, Copy, CornerDownRight, FileText, RefreshCw, Sparkles, Zap } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -176,6 +177,10 @@ export default function StoryContinuer({ section }: StoryContinuerProps) {
 
         if (!response.ok) {
           if (creativeQuota.handleQuotaError(response.status, body)) return;
+          if (isContentModerationPayload(body)) {
+            toast.error(getContentModerationMessage(body, t("errors.generation_failed")));
+            return;
+          }
           throw new Error(body.message || `HTTP ${response.status}`);
         }
         if (body.code !== 0 || !body.data?.continuation) {

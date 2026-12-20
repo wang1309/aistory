@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Heart, MessageCircle, Settings2 } from "lucide-react";
 import GeneratorNavTabs from "@/components/generator-nav-tabs";
@@ -259,6 +260,10 @@ export default function TiktokCommentGenerate({
             // ignore parse failures
           }
           if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+          if (isContentModerationPayload(errorData)) {
+            toast.error(getContentModerationMessage(errorData, t("errors.generate_failed", "Failed to generate TikTok replies.")));
+            return;
+          }
           throw new Error("request failed");
         }
 

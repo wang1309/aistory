@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, isModerationBlockedError, isModerationBlockedText, moderationBlockedResponse, ModerationBlockedError, resolveModelTier } from "@/lib/llm";
 import "@/lib/logger";
 import { NextResponse } from "next/server";
 
@@ -71,6 +71,9 @@ async function callUpstream(prompt: string): Promise<string> {
 
   if (!response.ok) {
     const errorText = await response.text();
+    if (isModerationBlockedText(errorText)) {
+      throw new ModerationBlockedError();
+    }
     throw new Error(`API Error: ${response.status} - ${errorText}`);
   }
 
@@ -199,6 +202,9 @@ export async function POST(req: Request) {
 
     return respErr("Unknown operation");
   } catch (error: any) {
+    if (isModerationBlockedError(error)) {
+      return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+    }
     console.error("oc generate failed", error);
     return withCreativeVisitorCookie(
       respErr(error?.message || "Failed to generate OC"),

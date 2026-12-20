@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, isModerationBlockedText, moderationBlockedResponse, resolveModelTier } from "@/lib/llm";
 import { respErr } from "@/lib/resp";
 import type { PlotData } from "@/types/plot";
 import {
@@ -263,6 +263,9 @@ Please expand this outline into a full narrative story. Maintain the structure, 
 
     if (!response.ok) {
       const errorText = await response.text();
+      if (isModerationBlockedText(errorText)) {
+        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+      }
       console.log("AI API error:", response.status, errorText);
       return withCreativeVisitorCookie(
         respErr(`API request failed: ${response.status}`),

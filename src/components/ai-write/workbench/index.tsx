@@ -10,6 +10,7 @@ import { Separator } from "@/components/ui/separator";
 import Icon from "@/components/icon";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { useAppContext } from "@/contexts/app";
 import {
   buildContinueRoute,
@@ -1500,6 +1501,14 @@ export default function AiWriteWorkbench({
         });
 
         if (!response.ok || !response.body) {
+          let errorData: unknown = null;
+          try {
+            errorData = await response.json();
+          } catch {}
+          if (isContentModerationPayload(errorData)) {
+            toast.error(getContentModerationMessage(errorData, copy.continueFailed));
+            return "";
+          }
           throw new Error(`request failed with status: ${response.status}`);
         }
 
@@ -1958,6 +1967,14 @@ export default function AiWriteWorkbench({
       });
 
       if (!response.ok || !response.body) {
+        let errorData: unknown = null;
+        try {
+          errorData = await response.json();
+        } catch {}
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, copy.continueFailed));
+          throw new Error("content moderation blocked");
+        }
         throw new Error("request failed");
       }
 
@@ -1990,7 +2007,7 @@ export default function AiWriteWorkbench({
       void refreshUserCredits();
       return result.trim() || text;
     },
-    [user, copy.needLogin, refreshUserCredits, requireAuth]
+    [user, copy.continueFailed, copy.needLogin, refreshUserCredits, requireAuth]
   );
 
   const handleSlashAI = useCallback(
@@ -2125,6 +2142,14 @@ If no issues found, return: {"issues":[],"summary":"No significant consistency i
       });
 
       if (!response.ok || !response.body) {
+        let errorData: unknown = null;
+        try {
+          errorData = await response.json();
+        } catch {}
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, copy.checkFailed));
+          return;
+        }
         throw new Error(`request failed with status: ${response.status}`);
       }
 

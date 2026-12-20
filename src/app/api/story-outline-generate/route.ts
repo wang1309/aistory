@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, getModerationBlockedResponse, resolveModelTier } from "@/lib/llm";
 import "@/lib/logger";
 import { respErr } from "@/lib/resp";
 import type {
@@ -68,6 +68,8 @@ export async function POST(req: Request) {
       } });
 
     if (!upstream.ok) {
+      const moderation = await getModerationBlockedResponse(upstream, req);
+      if (moderation) return moderation;
       console.error("Story outline upstream API error", upstream.status);
       return respErr("Failed to generate story outline");
     }

@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, isModerationBlockedText, moderationBlockedResponse, resolveModelTier } from "@/lib/llm";
 import "@/lib/logger";
 import { respErr } from "@/lib/resp";
 import { isIdentityVerifiedInKv, markIdentityVerifiedInKv } from "@/lib/turnstile-kv";
@@ -236,6 +236,9 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const errorText = await response.text();
+      if (isModerationBlockedText(errorText)) {
+        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+      }
       console.log("API Error:", response.status, errorText);
       return withCreativeVisitorCookie(
         respErr(`API Error: ${response.status} - ${errorText}`),

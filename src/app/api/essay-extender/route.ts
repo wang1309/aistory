@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, getModerationBlockedResponse, resolveModelTier } from "@/lib/llm";
 import "@/lib/logger";
 import { respData, respErr } from "@/lib/resp";
 import { isIdentityVerifiedInKv, markIdentityVerifiedInKv } from "@/lib/turnstile-kv";
@@ -106,6 +106,8 @@ export async function POST(req: Request) {
       } });
 
     if (!response.ok) {
+      const moderation = await getModerationBlockedResponse(response, req);
+      if (moderation) return withCreativeVisitorCookie(moderation, quotaGate);
       console.log("AI API error (Essay Extender):", response.status);
       return withCreativeVisitorCookie(respErr(`API request failed: ${response.status}`), quotaGate);
     }

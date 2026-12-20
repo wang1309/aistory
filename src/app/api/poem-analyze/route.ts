@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, isModerationBlockedText, moderationBlockedResponse, resolveModelTier } from "@/lib/llm";
 import { respErr } from "@/lib/resp";
 import { rateLimit } from "@/lib/rate-limit";
 import { buildPoemAnalysisPrompt } from "@/lib/poem-prompt-builder";
@@ -64,6 +64,9 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const errorText = await response.text();
+      if (isModerationBlockedText(errorText)) {
+        return moderationBlockedResponse(req);
+      }
       console.log("API Error:", response.status, errorText);
       return respErr(`API Error: ${response.status} - ${errorText}`);
     }

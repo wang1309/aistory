@@ -13,6 +13,7 @@ import { Card } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import Icon from "@/components/icon";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { useLocale } from "next-intl";
 import confetti from "canvas-confetti";
 import { PlotStorage } from "@/lib/plot-storage";
@@ -385,6 +386,10 @@ export default function PlotGenerate({ section }: PlotGenerateProps) {
       if (!response.ok) {
         const errorData = await response.json();
         if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, t("errors.generation_failed")));
+          return;
+        }
         throw new Error(errorData.message || `HTTP ${response.status}`);
       }
 

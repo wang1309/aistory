@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, isModerationBlockedText, ModerationBlockedError, resolveModelTier } from "@/lib/llm";
 import type {
   MiddleNameCadence,
   MiddleNameDirection,
@@ -406,6 +406,10 @@ export async function generateMiddleNames(
     } });
 
   if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    if (isModerationBlockedText(errorText)) {
+      throw new ModerationBlockedError();
+    }
     throw new Error(`upstream responded with status ${response.status}`);
   }
 

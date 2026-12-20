@@ -4,6 +4,7 @@ import GeneratorNavTabs from "@/components/generator-nav-tabs";
 import { useState, useCallback, useMemo, useRef, useEffect, ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { motion, useReducedMotion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import { useDraftAutoSave } from "@/hooks/useDraftAutoSave";
@@ -339,6 +340,10 @@ export default function DialogueGenerate({ section }: DialogueGenerateProps) {
             errorData = await response.json();
           } catch {}
           if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+          if (isContentModerationPayload(errorData)) {
+            toast.error(getContentModerationMessage(errorData, t("errors.generation_failed")));
+            return;
+          }
           throw new Error("Generation failed");
         }
 

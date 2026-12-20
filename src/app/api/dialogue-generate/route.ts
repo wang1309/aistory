@@ -1,4 +1,4 @@
-import { fetchChatCompletion, isModelTier, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, isModelTier, isModerationBlockedText, moderationBlockedResponse, resolveModelTier } from "@/lib/llm";
 import { buildDialoguePrompt } from "@/lib/dialogue-prompt";
 import { DialogueGenerateRequest } from "@/types/dialogue";
 import {
@@ -108,6 +108,9 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const errorText = await response.text();
+      if (isModerationBlockedText(errorText)) {
+        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+      }
       console.error("AI API error:", errorText);
       return withCreativeVisitorCookie(new Response(
         JSON.stringify({ error: "Failed to generate dialogue" }),

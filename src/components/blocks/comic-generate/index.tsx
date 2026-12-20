@@ -26,6 +26,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
 import { LANGUAGE_OPTIONS } from "@/lib/language-options";
@@ -356,6 +357,10 @@ export default function ComicGenerate({ section }: ComicGenerateProps) {
         let errorData: unknown = null;
         try { errorData = await response.json(); } catch {}
         if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, t("errors.generation_failed")));
+          return;
+        }
         throw new Error("Generation failed");
       }
 

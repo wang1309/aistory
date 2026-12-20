@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { isModerationBlockedError, moderationBlockedResponse } from "@/lib/llm";
+
 import {
   generateCityNicknames,
   normalizeCityNicknameRequest,
@@ -65,6 +67,9 @@ export async function POST(req: Request) {
     const data = await generateCityNicknames(normalized);
     return NextResponse.json(data);
   } catch (error) {
+    if (isModerationBlockedError(error)) {
+      return moderationBlockedResponse(req);
+    }
     console.error("city nickname generate failed", error);
     return respErr("Failed to generate city nicknames.");
   }

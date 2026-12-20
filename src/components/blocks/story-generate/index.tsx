@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import Icon from "@/components/icon";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { StoryGenerate as StoryGenerateType } from "@/types/blocks/story-generate";
 import { useLocale } from "next-intl";
 import type { StoryMetadata } from "@/lib/pdf-export";
@@ -669,6 +670,10 @@ export default function StoryGenerate({ section }: { section: StoryGenerateType 
         }
         if (isVerificationError) {
           toast.error(section.toasts.error_verification_failed);
+          return;
+        }
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, section.toasts.error_generate_failed));
           return;
         }
         toast.error(section.toasts.error_generate_failed);

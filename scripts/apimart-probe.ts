@@ -220,6 +220,18 @@ async function probeResponseFormat() {
   console.log("body:", text.slice(0, 500));
 }
 
+async function probeModeration() {
+  console.log("\n=== 6) POST /v1/moderations ===");
+  const { response, text, latencyMs } = await post("/v1/moderations", {
+    model: "omni-moderation-latest",
+    input: "hello",
+    stream: false,
+  });
+
+  console.log("status:", response.status, `(${latencyMs}ms)`);
+  console.log("body:", text.slice(0, 800));
+}
+
 async function main() {
   console.log("APIMart compatibility probe");
   console.log("base:", baseUrl);
@@ -239,6 +251,7 @@ async function main() {
     ["non-stream /api/v1", () => probeNonStream("/api/v1/chat/completions", "3) POST /api/v1/chat/completions (stream:false)")],
     ["stream", probeStream],
     ["response_format", probeResponseFormat],
+    ["moderation", probeModeration],
   ] as const) {
     try {
       await step();

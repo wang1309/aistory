@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, isModerationBlockedText, ModerationBlockedError, resolveModelTier } from "@/lib/llm";
 import type {
   EmojiTranslatorMode,
   EmojiTranslatorResponse,
@@ -188,6 +188,10 @@ export async function generateEmojiTranslation(
     } });
 
   if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    if (isModerationBlockedText(errorText)) {
+      throw new ModerationBlockedError();
+    }
     throw new Error(`upstream responded with status ${response.status}`);
   }
 

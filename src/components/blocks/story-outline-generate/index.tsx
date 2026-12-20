@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles, Wand2, BookOpenText } from "lucide-react";
 import GeneratorNavTabs from "@/components/generator-nav-tabs";
@@ -157,6 +158,10 @@ export default function StoryOutlineGenerate({ section }: StoryOutlineGeneratePr
         });
 
         const data = await response.json();
+        if (isContentModerationPayload(data)) {
+          toast.error(getContentModerationMessage(data, t("errors.generate_failed", "Failed to generate story outline.")));
+          return;
+        }
         if (!response.ok || data?.code === -1 || !data?.outline) {
           throw new Error(data?.message || "request failed");
         }
@@ -206,6 +211,10 @@ export default function StoryOutlineGenerate({ section }: StoryOutlineGeneratePr
       });
 
       const data = await response.json();
+      if (isContentModerationPayload(data)) {
+        toast.error(getContentModerationMessage(data, t("errors.expand_failed", "Failed to expand outline into chapters.")));
+        return;
+      }
       if (!response.ok || data?.code === -1 || !data?.chapters?.length) {
         throw new Error(data?.message || "request failed");
       }

@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { useLocale } from "next-intl";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
@@ -383,6 +384,10 @@ export default function BackstoryGenerate({ section }: BackstoryGenerateProps) {
             if (!response.ok) {
                 const errorData = await response.json();
                 if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+                if (isContentModerationPayload(errorData)) {
+                  toast.error(getContentModerationMessage(errorData, t("errors.generation_failed")));
+                  return;
+                }
                 throw new Error(errorData.message || `HTTP ${response.status}`);
             }
 

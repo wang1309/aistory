@@ -178,7 +178,7 @@ export default function CityNicknameGenerate({ section }: Props) {
           }),
         });
         const json = await response.json();
-        if (json.code === -1) {
+        if (!response.ok || json.code === -1) {
           toast.error(json.message);
           return;
         }

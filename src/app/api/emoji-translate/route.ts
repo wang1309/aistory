@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { isModerationBlockedError, moderationBlockedResponse } from "@/lib/llm";
+
 import {
   generateEmojiTranslation,
   normalizeEmojiTranslatorRequest,
@@ -61,6 +63,9 @@ export async function POST(req: Request) {
 
     return NextResponse.json(await generateEmojiTranslation(normalized));
   } catch (error) {
+    if (isModerationBlockedError(error)) {
+      return moderationBlockedResponse(req);
+    }
     // Do not log source text, context, prompt, token, upstream body, or AI output.
     console.error("emoji translator generation failed", error);
     return respErr("Unable to generate emoji suggestions. Please try again.");

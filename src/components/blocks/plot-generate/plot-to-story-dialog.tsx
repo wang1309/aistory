@@ -15,6 +15,7 @@ import { Card } from "@/components/ui/card";
 import Icon from "@/components/icon";
 import { Zap, Sparkles, Palette } from "lucide-react";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { useLocale } from "next-intl";
 import { useAppContext } from "@/contexts/app";
 import { PlotStorage } from "@/lib/plot-storage";
@@ -155,6 +156,10 @@ export default function PlotToStoryDialog({
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
         if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+        if (isContentModerationPayload(errorData)) {
+          toast.error(getContentModerationMessage(errorData, t("errors.generation_failed")));
+          return;
+        }
         throw new Error(errorData?.message || `HTTP ${response.status}`);
       }
 

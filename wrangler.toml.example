@@ -19,3 +19,11 @@ FREE_IP_DAILY_HARD_CAP = "100"
 # Text generation provider: "grsai" (default) or "apimart".
 # APIMART_API_KEY must be set with `wrangler secret put APIMART_API_KEY`.
 AI_PROVIDER = "grsai"
+# Input moderation for APIMart text requests (enabled by default; "false" disables).
+# APIMART_MODERATION_ENABLED = "true"
+# Default blocks every flagged category; set a comma-separated list to narrow
+# (for NSFW only: "sexual,sexual/minors").
+# Categories: harassment, harassment/threatening, hate, hate/threatening,
+# illicit, illicit/violent, self-harm, self-harm/intent, self-harm/instructions,
+# sexual, sexual/minors, violence, violence/graphic
+# APIMART_MODERATION_BLOCKED_CATEGORIES = "all"

@@ -4,6 +4,7 @@ import AiWriteBreadcrumb from "@/components/blocks/breadcrumb/ai-write-breadcrum
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import {
   ArrowRight,
   Check,
@@ -255,6 +256,10 @@ export default function AiHumanizer({ section }: AiHumanizerProps) {
 
         if (!response.ok) {
           if (creativeQuota.handleQuotaError(response.status, body)) return;
+          if (isContentModerationPayload(body)) {
+            toast.error(getContentModerationMessage(body, t("errors.generation_failed")));
+            return;
+          }
           throw new Error(body.message || `HTTP ${response.status}`);
         }
         if (body.code !== 0 || !body.data) {

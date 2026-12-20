@@ -1,4 +1,4 @@
-import { fetchChatCompletion, resolveModelTier } from "@/lib/llm";
+import { fetchChatCompletion, getModerationBlockedResponse, resolveModelTier } from "@/lib/llm";
 import { respErr } from "@/lib/resp";
 import {
   CreditsAmount,
@@ -63,6 +63,8 @@ export function createStoryOutlineExpandHandler(deps: ExpandDeps = getDefaultDep
       const upstream = await deps.fetchModel(prompt);
 
       if (!upstream.ok) {
+        const moderation = await getModerationBlockedResponse(upstream, req);
+        if (moderation) return moderation;
         return respErr("Failed to expand story outline");
       }
 

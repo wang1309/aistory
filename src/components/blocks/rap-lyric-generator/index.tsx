@@ -5,6 +5,7 @@ import PageBreadcrumb from "@/components/blocks/breadcrumb";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import {
   Check,
   Copy,
@@ -139,6 +140,10 @@ export default function RapLyricGenerator({ section }: RapLyricGeneratorProps) {
         if (!response.ok) {
           const errorData = await response.json().catch(() => null);
           if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+          if (isContentModerationPayload(errorData)) {
+            toast.error(getContentModerationMessage(errorData, t("errors.generation_failed")));
+            return;
+          }
           toast.error(t("errors.generation_failed"));
           return;
         }

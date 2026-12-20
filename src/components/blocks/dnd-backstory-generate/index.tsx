@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import ReactMarkdown from "react-markdown";
 import {
   AlignLeft,
@@ -501,6 +502,10 @@ export default function DndBackstoryGenerate({ section }: DndBackstoryGeneratePr
         if (!response.ok) {
           const errorData = await response.json();
           if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+          if (isContentModerationPayload(errorData)) {
+            toast.error(getContentModerationMessage(errorData, t("errors.generation_failed")));
+            return;
+          }
           throw new Error(errorData.message || `HTTP ${response.status}`);
         }
 

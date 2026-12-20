@@ -9,6 +9,10 @@ import {
   resolveReasoningEffort,
 } from "./models";
 import {
+  buildModerationBlockedResponse,
+  moderateChatMessages,
+} from "./moderation";
+import {
   collapseSseText,
   createSseFromCompletion,
   extractLogicalError,
@@ -213,6 +217,14 @@ export async function fetchChatCompletion({
   }
 
   const payload = prepareChatRequestBody(body, config);
+
+  const moderation = await moderateChatMessages(payload.messages, config, {
+    signal,
+  });
+  if (moderation.blocked) {
+    return buildModerationBlockedResponse(moderation.categories);
+  }
+
   const clientWantsStream = payload.stream === true;
   const upstreamStream = clientWantsStream || config.streamNonStreamRequests;
   const upstreamPayload = upstreamStream

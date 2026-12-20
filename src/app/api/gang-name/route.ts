@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { isModerationBlockedError, moderationBlockedResponse } from "@/lib/llm";
+
 import {
   generateGangNames,
   validateGangNameRequest,
@@ -69,6 +71,9 @@ export async function POST(req: Request) {
         quotaGate
       );
     } catch (error) {
+      if (isModerationBlockedError(error)) {
+        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+      }
       // Do not log request fields, tokens, prompt, upstream body, or AI output.
       console.error("gang name generation failed", error);
       return withCreativeVisitorCookie(
@@ -77,6 +82,9 @@ export async function POST(req: Request) {
       );
     }
   } catch (error) {
+    if (isModerationBlockedError(error)) {
+      return moderationBlockedResponse(req);
+    }
     // Do not log request fields, tokens, prompt, upstream body, or AI output.
     console.error("gang name request failed", error);
     return respErr("Unable to generate gang names. Please try again.");

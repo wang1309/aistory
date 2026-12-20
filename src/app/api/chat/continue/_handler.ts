@@ -1,4 +1,5 @@
 import { fetchChatCompletion } from "@/lib/llm/client";
+import { isModerationBlockedText, moderationBlockedResponse } from "@/lib/llm/moderation";
 import { extractDeltaText, extractUsage } from "@/lib/llm/normalize";
 import { logger } from "@/lib/logger";
 import { respErr } from "@/lib/resp";
@@ -121,6 +122,9 @@ export function createContinueChatHandler(
       const upstream = await deps.fetchCompletion(upstreamPayload);
       if (!upstream.ok) {
         const errorText = await upstream.text();
+        if (isModerationBlockedText(errorText)) {
+          return moderationBlockedResponse(req);
+        }
         return respErr(`AI API error: ${upstream.status} ${errorText}`);
       }
 

@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { toast } from "sonner";
+import { getContentModerationMessage, isContentModerationPayload } from "@/lib/content-moderation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Settings2 } from "lucide-react";
 import { useOpenPanel } from "@openpanel/nextjs";
@@ -442,6 +443,10 @@ export default function IncorrectQuoteGenerate({
             // ignore parse failures
           }
           if (creativeQuota.handleQuotaError(response.status, errorData)) return;
+          if (isContentModerationPayload(errorData)) {
+            toast.error(getContentModerationMessage(errorData, t("errors.generate_failed", "Failed to generate incorrect quote.")));
+            return;
+          }
           throw new Error("request failed");
         }
 
