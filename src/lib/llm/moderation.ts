@@ -1,4 +1,8 @@
-import { CONTENT_MODERATION_ERROR_CODE } from "@/lib/content-moderation";
+import {
+  CONTENT_MODERATION_ERROR_CODE,
+  extractModerationCategories,
+  isModerationHitTrackingEnabled,
+} from "@/lib/content-moderation";
 import { logger } from "@/lib/logger";
 import type { ChatMessage, ChatProviderConfig } from "./types";
 
@@ -20,9 +24,12 @@ const MODERATION_BLOCKED_MESSAGES: Record<string, string> = {
 };
 
 export class ModerationBlockedError extends Error {
-  constructor() {
+  categories: string[];
+
+  constructor(categories: string[] = []) {
     super(MODERATION_ERROR_CODE);
     this.name = "ModerationBlockedError";
+    this.categories = categories;
   }
 }
 
@@ -100,25 +107,60 @@ export function getModerationBlockedMessage(locale?: string | null): string {
   );
 }
 
-export function moderationBlockedResponse(
+export type ModerationBlockedOptions = {
+  locale?: string;
+  categories?: string[];
+  errorText?: string;
+  userUuid?: string;
+  visitorId?: string;
+};
+
+export async function moderationBlockedResponse(
   req?: Request,
-  explicitLocale?: unknown
-): Response {
-  return Response.json(
+  options: ModerationBlockedOptions = {}
+): Promise<Response> {
+  const locale = resolveModerationLocale(req, options.locale);
+  const categories =
+    options.categories ?? extractModerationCategories(options.errorText ?? "");
+  const response = Response.json(
     {
       code: MODERATION_ERROR_CODE,
-      message: getModerationBlockedMessage(
-        resolveModerationLocale(req, explicitLocale)
-      ),
+      message: getModerationBlockedMessage(locale),
     },
     { status: 400 }
   );
+
+  if (isModerationHitTrackingEnabled()) {
+    try {
+      const { recordModerationHit } = await import("@/lib/moderation-hit");
+      const { setCookie } = await recordModerationHit({
+        req,
+        categories,
+        locale,
+        userUuid: options.userUuid,
+        visitorId: options.visitorId,
+      });
+      if (setCookie) {
+        response.headers.append("Set-Cookie", setCookie);
+      }
+    } catch (error) {
+      logger.error("[llm] failed to record moderation hit", {
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  return response;
 }
 
 export async function getModerationBlockedResponse(
   response: Response,
   req?: Request,
-  explicitLocale?: unknown
+  options: {
+    locale?: string;
+    userUuid?: string;
+    visitorId?: string;
+  } = {}
 ): Promise<Response | null> {
   if (response.ok) {
     return null;
@@ -135,7 +177,12 @@ export async function getModerationBlockedResponse(
     return null;
   }
 
-  return moderationBlockedResponse(req, explicitLocale);
+  return moderationBlockedResponse(req, {
+    locale: options.locale,
+    categories: extractModerationCategories(text),
+    userUuid: options.userUuid,
+    visitorId: options.visitorId,
+  });
 }
 
 export type ModerationConfig = {
@@ -469,6 +516,7 @@ export function buildModerationBlockedResponse(categories: string[]): Response {
         code: MODERATION_ERROR_CODE,
         type: MODERATION_ERROR_CODE,
         message: `Your request was rejected by content moderation.${suffix}`,
+        categories,
       },
     },
     { status: 400 }

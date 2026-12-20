@@ -27,3 +27,5 @@ AI_PROVIDER = "grsai"
 # illicit, illicit/violent, self-harm, self-harm/intent, self-harm/instructions,
 # sexual, sexual/minors, violence, violence/graphic
 # APIMART_MODERATION_BLOCKED_CATEGORIES = "all"
+# Write blocked hits to sg_moderation_hits for Admin stats ("false" disables).
+# MODERATION_HIT_TRACKING_ENABLED = "true"

@@ -264,7 +264,7 @@ Please expand this outline into a full narrative story. Maintain the structure, 
     if (!response.ok) {
       const errorText = await response.text();
       if (isModerationBlockedText(errorText)) {
-        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+        return withCreativeVisitorCookie(await moderationBlockedResponse(req, { errorText, userUuid: quotaGate.userUuid, visitorId: quotaGate.visitorId }), quotaGate);
       }
       console.log("AI API error:", response.status, errorText);
       return withCreativeVisitorCookie(

@@ -1,3 +1,4 @@
+import { extractModerationCategories } from "@/lib/content-moderation";
 import { fetchChatCompletion, isModerationBlockedError, isModerationBlockedText, moderationBlockedResponse, ModerationBlockedError, resolveModelTier } from "@/lib/llm";
 import "@/lib/logger";
 import { NextResponse } from "next/server";
@@ -72,7 +73,7 @@ async function callUpstream(prompt: string): Promise<string> {
   if (!response.ok) {
     const errorText = await response.text();
     if (isModerationBlockedText(errorText)) {
-      throw new ModerationBlockedError();
+      throw new ModerationBlockedError(extractModerationCategories(errorText));
     }
     throw new Error(`API Error: ${response.status} - ${errorText}`);
   }
@@ -203,7 +204,14 @@ export async function POST(req: Request) {
     return respErr("Unknown operation");
   } catch (error: any) {
     if (isModerationBlockedError(error)) {
-      return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+      return withCreativeVisitorCookie(
+        await moderationBlockedResponse(req, {
+          categories: error.categories,
+          userUuid: quotaGate.userUuid,
+          visitorId: quotaGate.visitorId,
+        }),
+        quotaGate
+      );
     }
     console.error("oc generate failed", error);
     return withCreativeVisitorCookie(

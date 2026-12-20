@@ -1,3 +1,4 @@
+import { extractModerationCategories } from "@/lib/content-moderation";
 import { fetchChatCompletion, isModerationBlockedText, ModerationBlockedError, resolveModelTier } from "@/lib/llm";
 import type {
   MiddleNameCadence,
@@ -408,7 +409,7 @@ export async function generateMiddleNames(
   if (!response.ok) {
     const errorText = await response.text().catch(() => "");
     if (isModerationBlockedText(errorText)) {
-      throw new ModerationBlockedError();
+      throw new ModerationBlockedError(extractModerationCategories(errorText));
     }
     throw new Error(`upstream responded with status ${response.status}`);
   }

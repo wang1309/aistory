@@ -80,6 +80,11 @@ export default async function AdminLayout({
           url: "/admin/story-shares",
           icon: "RiShareLine",
         },
+        {
+          title: "Moderation",
+          url: "/admin/moderation",
+          icon: "RiShieldCheckLine",
+        },
       ],
     },
     bottomNav: {

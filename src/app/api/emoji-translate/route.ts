@@ -64,7 +64,9 @@ export async function POST(req: Request) {
     return NextResponse.json(await generateEmojiTranslation(normalized));
   } catch (error) {
     if (isModerationBlockedError(error)) {
-      return moderationBlockedResponse(req);
+      return await moderationBlockedResponse(req, {
+        categories: error.categories,
+      });
     }
     // Do not log source text, context, prompt, token, upstream body, or AI output.
     console.error("emoji translator generation failed", error);

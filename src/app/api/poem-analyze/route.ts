@@ -65,7 +65,7 @@ export async function POST(req: Request) {
     if (!response.ok) {
       const errorText = await response.text();
       if (isModerationBlockedText(errorText)) {
-        return moderationBlockedResponse(req);
+        return await moderationBlockedResponse(req, { errorText });
       }
       console.log("API Error:", response.status, errorText);
       return respErr(`API Error: ${response.status} - ${errorText}`);

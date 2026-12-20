@@ -109,7 +109,7 @@ export async function POST(req: Request) {
     });
 
     if (!response.ok) {
-      const moderation = await getModerationBlockedResponse(response, req);
+      const moderation = await getModerationBlockedResponse(response, req, { userUuid: quotaGate.userUuid, visitorId: quotaGate.visitorId });
       if (moderation) return withCreativeVisitorCookie(moderation, quotaGate);
       console.log("AI API error (Genre Story):", response.status);
       return withCreativeVisitorCookie(

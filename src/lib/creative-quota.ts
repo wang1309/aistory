@@ -33,6 +33,7 @@ export type CreativeQuotaGate = {
   pageKey: CreativePageKey;
   tier: QuotaTier | null;
   userUuid: string;
+  visitorId: string;
   quota: CreativeQuotaStatus | null;
   cost: number;
   setCookie?: string;
@@ -67,6 +68,7 @@ export async function prepareCreativeQuota({
     pageKey,
     tier: null as QuotaTier | null,
     userUuid,
+    visitorId: visitor.visitorId,
     quota: null,
     cost: 0,
     setCookie: visitor.setCookie,

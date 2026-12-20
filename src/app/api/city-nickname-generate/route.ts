@@ -68,7 +68,9 @@ export async function POST(req: Request) {
     return NextResponse.json(data);
   } catch (error) {
     if (isModerationBlockedError(error)) {
-      return moderationBlockedResponse(req);
+      return await moderationBlockedResponse(req, {
+        categories: error.categories,
+      });
     }
     console.error("city nickname generate failed", error);
     return respErr("Failed to generate city nicknames.");

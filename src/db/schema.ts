@@ -357,6 +357,26 @@ export const sg_chat_summaries = pgTable(
   ]
 );
 
+// Moderation Hits: one row per blocked generation request (metadata only, no prompt content).
+export const sg_moderation_hits = pgTable(
+  "sg_moderation_hits",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    created_at: timestamp({ withTimezone: true }).notNull(),
+    user_uuid: varchar({ length: 255 }),
+    visitor_id: varchar({ length: 255 }),
+    route: varchar({ length: 255 }).notNull(),
+    categories: jsonb().$type<string[]>().notNull().default([]),
+    locale: varchar({ length: 20 }),
+  },
+  (table) => [
+    index("sg_moderation_hits_created_at_idx").on(table.created_at),
+    index("sg_moderation_hits_user_created_idx").on(table.user_uuid, table.created_at),
+    index("sg_moderation_hits_visitor_created_idx").on(table.visitor_id, table.created_at),
+    index("sg_moderation_hits_route_created_idx").on(table.route, table.created_at),
+  ]
+);
+
 // Story Share: public, read-only snapshot of a generated story.
 // Anonymous-friendly (user_uuid 可空), decoupled from sg_stories (which requires a logged-in owner).
 export const sg_story_shares = pgTable(

@@ -23,6 +23,73 @@ export function isContentModerationPayload(payload: unknown): boolean {
   );
 }
 
+function parseCategoriesFromMessage(message: string): string[] {
+  const match = message.match(/Flagged categories:\s*([^.\n]+)/i);
+  if (!match) {
+    return [];
+  }
+
+  return match[1]
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+export function extractModerationCategories(text: string): string[] {
+  if (!text) {
+    return [];
+  }
+
+  try {
+    const parsed = JSON.parse(text);
+    if (isRecord(parsed)) {
+      if (Array.isArray(parsed.categories)) {
+        return parsed.categories.filter(
+          (item): item is string => typeof item === "string"
+        );
+      }
+
+      if (isRecord(parsed.error)) {
+        if (Array.isArray(parsed.error.categories)) {
+          return parsed.error.categories.filter(
+            (item): item is string => typeof item === "string"
+          );
+        }
+        if (typeof parsed.error.message === "string") {
+          return parseCategoriesFromMessage(parsed.error.message);
+        }
+      }
+
+      if (typeof parsed.message === "string") {
+        return parseCategoriesFromMessage(parsed.message);
+      }
+    }
+  } catch {
+    // fall through to message parsing
+  }
+
+  return parseCategoriesFromMessage(text);
+}
+
+export function getModerationHitRoute(req?: Request): string {
+  if (!req) {
+    return "unknown";
+  }
+
+  try {
+    return new URL(req.url).pathname || "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+export function isModerationHitTrackingEnabled(
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  const raw = (env.MODERATION_HIT_TRACKING_ENABLED || "").trim().toLowerCase();
+  return !["false", "0", "off", "no"].includes(raw);
+}
+
 export function getContentModerationMessage(
   payload: unknown,
   fallback: string

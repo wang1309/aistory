@@ -63,7 +63,9 @@ export function createStoryOutlineExpandHandler(deps: ExpandDeps = getDefaultDep
       const upstream = await deps.fetchModel(prompt);
 
       if (!upstream.ok) {
-        const moderation = await getModerationBlockedResponse(upstream, req);
+        const moderation = await getModerationBlockedResponse(upstream, req, {
+          userUuid: user_uuid,
+        });
         if (moderation) return moderation;
         return respErr("Failed to expand story outline");
       }

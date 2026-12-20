@@ -314,7 +314,7 @@ Please ensure:
     if (!response.ok) {
       const errorText = await response.text();
       if (isModerationBlockedText(errorText)) {
-        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+        return withCreativeVisitorCookie(await moderationBlockedResponse(req, { errorText, userUuid: quotaGate.userUuid, visitorId: quotaGate.visitorId }), quotaGate);
       }
       console.log("API Error:", response.status, errorText);
       return withCreativeVisitorCookie(respErr(`API Error: ${response.status} - ${errorText}`), quotaGate);

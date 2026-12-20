@@ -123,7 +123,10 @@ export function createContinueChatHandler(
       if (!upstream.ok) {
         const errorText = await upstream.text();
         if (isModerationBlockedText(errorText)) {
-          return moderationBlockedResponse(req);
+          return await moderationBlockedResponse(req, {
+            errorText,
+            userUuid: user_uuid,
+          });
         }
         return respErr(`AI API error: ${upstream.status} ${errorText}`);
       }

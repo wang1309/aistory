@@ -72,7 +72,14 @@ export async function POST(req: Request) {
       );
     } catch (error) {
       if (isModerationBlockedError(error)) {
-        return withCreativeVisitorCookie(moderationBlockedResponse(req), quotaGate);
+        return withCreativeVisitorCookie(
+          await moderationBlockedResponse(req, {
+            categories: error.categories,
+            userUuid: quotaGate.userUuid,
+            visitorId: quotaGate.visitorId,
+          }),
+          quotaGate
+        );
       }
       // Do not log request fields, tokens, prompt, upstream body, or AI output.
       console.error("gang name generation failed", error);
@@ -83,7 +90,9 @@ export async function POST(req: Request) {
     }
   } catch (error) {
     if (isModerationBlockedError(error)) {
-      return moderationBlockedResponse(req);
+      return await moderationBlockedResponse(req, {
+        categories: error.categories,
+      });
     }
     // Do not log request fields, tokens, prompt, upstream body, or AI output.
     console.error("gang name request failed", error);
