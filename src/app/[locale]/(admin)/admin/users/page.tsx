@@ -15,9 +15,16 @@ export default async function AdminUsersPage() {
     {
       name: "avatar_url",
       title: "Avatar",
-      callback: (row) => (
-        <img src={row.avatar_url} className="w-10 h-10 rounded-full" />
-      ),
+      callback: (row) =>
+        row.avatar_url ? (
+          <img
+            src={row.avatar_url}
+            alt={row.nickname || row.email || "avatar"}
+            className="w-10 h-10 rounded-full"
+          />
+        ) : (
+          <span className="text-muted-foreground">-</span>
+        ),
     },
     {
       name: "created_at",
